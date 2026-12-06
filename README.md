@@ -1,6 +1,13 @@
-# 哈萨克斯坦燃机项目监控 · 站点 + 招标雷达采集器
+# 哈萨克斯坦能源投标监控平台（Kazakhstan Energy Tender Monitor）
+
+帮助来哈萨克斯坦投资的企业和哈方项目业主发现能源项目机会、对接投资方与总包商。先做燃气发电板块，之后扩展到油气田开发、传统发电和新能源。
+
+本仓库按 [HPT 项目模板](https://github.com/hanxi-misha/HPT) 管理：产品方向见 [product/](product/README.md)，决策与架构见 [docs/](docs/README.md)，AI 协作规则见 [AGENTS.md](AGENTS.md)。项目卡片和待办同步在个人平台 Hanxi Space。
+
+## 代码与数据
 
 ```
+product/  docs/  research/  design/  prompt/   HPT 管理文档
 site/                 静态站点（部署这个文件夹）
   index.html          三语界面：概览 / 项目库 / 撮合机会 / 存量电厂 / 企业库 / 招标雷达
   radar.json          采集器输出，站点启动时读取

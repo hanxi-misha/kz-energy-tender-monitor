@@ -1,0 +1,38 @@
+name: 功能需求
+description: 提议一个有明确用户价值的新能力
+title: "[功能] "
+labels: ["类型：功能", "状态：待评估"]
+body:
+  - type: markdown
+    attributes:
+      value: "请用用户问题和验收结果描述需求，避免直接指定未经讨论的实现。"
+  - type: textarea
+    id: problem
+    attributes:
+      label: 用户问题
+      description: 谁在什么场景遇到什么问题？
+      placeholder: "示例：创作者保存大量灵感后，无法快速找回某段内容。"
+    validations: {required: true}
+  - type: textarea
+    id: outcome
+    attributes:
+      label: 期望结果与价值
+      placeholder: "示例：用户可在 60 秒内通过关键词找回目标灵感。"
+    validations: {required: true}
+  - type: textarea
+    id: acceptance
+    attributes:
+      label: 验收标准
+      placeholder: "- [ ] 标题和正文可检索\n- [ ] 无结果时显示明确提示"
+    validations: {required: true}
+  - type: textarea
+    id: scope
+    attributes:
+      label: 范围与非目标
+      placeholder: "包含关键词检索；不包含语义搜索。"
+    validations: {required: true}
+  - type: textarea
+    id: evidence
+    attributes:
+      label: 证据、风险与补充材料
+      placeholder: "填写研究链接、草图、依赖或隐私风险。"

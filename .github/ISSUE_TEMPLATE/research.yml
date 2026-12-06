@@ -1,0 +1,29 @@
+name: 研究任务
+description: 验证用户、市场、技术或设计假设
+title: "[研究] "
+labels: ["类型：研究"]
+body:
+  - type: textarea
+    id: question
+    attributes:
+      label: 研究问题
+      placeholder: "示例：创作者会使用标签还是自然语言找回灵感？"
+    validations: {required: true}
+  - type: textarea
+    id: hypothesis
+    attributes:
+      label: 假设与已有证据
+      placeholder: "假设关键词检索更符合现有习惯；依据为访谈记录……"
+    validations: {required: true}
+  - type: textarea
+    id: method
+    attributes:
+      label: 方法、样本与伦理
+      placeholder: "5 位目标用户任务测试；取得同意并脱敏记录。"
+    validations: {required: true}
+  - type: textarea
+    id: output
+    attributes:
+      label: 交付物与完成标准
+      placeholder: "更新 research/users.md，并给出证据、限制与建议。"
+    validations: {required: true}

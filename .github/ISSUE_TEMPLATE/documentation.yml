@@ -1,0 +1,23 @@
+name: 文档任务
+description: 新增或修正文档、示例与指南
+title: "[文档] "
+labels: ["类型：文档"]
+body:
+  - type: textarea
+    id: need
+    attributes:
+      label: 文档问题
+      placeholder: "示例：部署说明缺少数据库迁移回滚步骤。"
+    validations: {required: true}
+  - type: textarea
+    id: audience
+    attributes:
+      label: 目标读者与使用场景
+      placeholder: "首次值班的发布负责人，在生产部署前查阅。"
+    validations: {required: true}
+  - type: textarea
+    id: changes
+    attributes:
+      label: 计划修改与验收标准
+      placeholder: "补充命令、前置条件、成功信号和回滚示例；链接检查通过。"
+    validations: {required: true}

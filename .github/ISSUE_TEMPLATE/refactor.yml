@@ -1,0 +1,28 @@
+name: 重构提案
+description: 在不改变外部行为的前提下改善结构
+title: "[重构] "
+labels: ["类型：重构"]
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: 当前问题
+      placeholder: "示例：同一校验逻辑在三个入口重复，修改容易遗漏。"
+    validations: {required: true}
+  - type: textarea
+    id: proposal
+    attributes:
+      label: 方案与边界
+      placeholder: "提取内部校验模块；不改变公共 API 和错误码。"
+    validations: {required: true}
+  - type: textarea
+    id: safety
+    attributes:
+      label: 行为保持与验证方式
+      placeholder: "现有契约测试保持通过，并新增三入口回归测试。"
+    validations: {required: true}
+  - type: textarea
+    id: risk
+    attributes:
+      label: 风险、依赖与回滚
+      placeholder: "风险为错误映射变化；可回退单一提交。"
