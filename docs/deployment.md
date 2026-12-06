@@ -7,7 +7,14 @@
 | 本地 | 改规则、离线测试 | `python collector/radar.py --fixtures collector/tests/fixtures` |
 | GitHub Actions | 每日实时采集 | `.github/workflows/radar.yml`，也可在 Actions 页手动运行 |
 | 预览 | 给自己看 | Claude 预览链接（快照，不自动更新） |
-| 生产（计划） | 正式站点 | Cloudflare Pages 连接本仓库，输出目录 `site`，绑定子域名 |
+| 生产 | 正式站点 | Cloudflare Pages 项目 `kz-energy-tender-monitor`，连接本仓库 `main`，无构建命令，输出目录 `site`；网址 https://tender.glintessel.com（备用 https://kz-energy-tender-monitor.pages.dev） |
+
+## 自动更新链路
+
+GitHub Actions 每天提交新的 `site/radar.json` → Cloudflare Pages 检测到 `main` 有新提交 → 自动重新部署。无需手动操作。
+
+- Cloudflare 账户里的 GitHub 应用（Cloudflare Workers and Pages）只授权了本仓库和 hanxi-space。
+- 子域名 tender.glintessel.com 是 Cloudflare 自动加的 CNAME（代理开启），指向 kz-energy-tender-monitor.pages.dev。证书由 Cloudflare 自动签发和续期。
 
 ## 访问限制
 

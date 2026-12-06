@@ -6,6 +6,8 @@
 
 ### 新增
 
+- 站点上线 https://tender.glintessel.com （Cloudflare Pages，每天随采集自动更新）。
+
 - 引入 HPT 项目管理模板：product/、docs/、research/、design/、AGENTS.md 等。
 - docs/hpt-feedback.md：记录模板在本项目的使用反馈。
 

@@ -6,7 +6,7 @@
 
 - 已有：三语站点小样（项目库、存量电厂、企业库、撮合机会、招标雷达）。
 - 已有：招标雷达每天在 GitHub Actions 自动采集 zakup.gov.kz、korem.kz、gov.kz。
-- 目标：站点接入 Cloudflare Pages 并绑定子域名，每天随采集结果自动更新。
+- 已上线：https://tender.glintessel.com ，每天随采集结果自动更新（2026-12-06）。
 
 ## 下一步：让信息自己找上门
 

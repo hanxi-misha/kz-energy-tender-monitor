@@ -2,7 +2,7 @@
 
 ## 现在的发布方式
 
-- 站点：`site/` 是静态文件。目前通过 Claude 的预览链接查看；计划由 Cloudflare Pages 连接本仓库，`main` 分支更新即发布。
+- 站点：`site/` 是静态文件，由 Cloudflare Pages 连接本仓库，`main` 分支每次更新即自动发布到 https://tender.glintessel.com 。
 - 数据：GitHub Actions 每天哈萨克斯坦时间 06:17 运行采集器，提交 `site/radar.json`。
 
 ## 发布前

@@ -4,6 +4,8 @@
 
 本仓库按 [HPT 项目模板](https://github.com/hanxi-misha/HPT) 管理：产品方向见 [product/](product/README.md)，决策与架构见 [docs/](docs/README.md)，AI 协作规则见 [AGENTS.md](AGENTS.md)。项目卡片和待办同步在个人平台 Hanxi Space。
 
+在线地址：**https://tender.glintessel.com**（每天自动更新）
+
 ## 代码与数据
 
 ```
