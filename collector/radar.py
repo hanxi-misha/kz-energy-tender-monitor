@@ -187,6 +187,7 @@ class Rules:
         self.cats = [(k, re.compile(v, re.I)) for k, v in cfg["categories"].items()]
         self.targets = [(k, re.compile(p, re.I)) for k, ps in targets.items() if not k.startswith("_") for p in ps]
         self.min_score = cfg["min_score"]
+        self.require = re.compile(t["require"], re.I)
 
     def score(self, it: dict) -> tuple[int, list[str]]:
         text = f'{it["title"] or ""}'
@@ -243,6 +244,23 @@ def upsert(db, it: dict, now: str) -> str:
     return first
 
 
+def merge_repeats(items: list[dict]) -> list[dict]:
+    """Buyers often re-announce the same purchase (failed rounds, single-source
+    follow-ups). Keep the newest notice per buyer + title and count the others."""
+    groups: dict[tuple, list[dict]] = {}
+    for it in items:
+        k = (re.sub(r"\W+", " ", (it["title"] or "").lower()).strip()[:160], (it["org"] or "").lower())
+        groups.setdefault(k, []).append(it)
+    out = []
+    for g in groups.values():
+        g.sort(key=lambda x: x["date"] or "", reverse=True)
+        head = dict(g[0])
+        head["repeats"] = len(g) - 1
+        head["first_seen"] = min(x["first_seen"] for x in g)
+        out.append(head)
+    return out
+
+
 # --------------------------------------------------------------------------- main
 def run(args) -> dict:
     cfg = json.loads((HERE / "config.json").read_text("utf-8"))
@@ -276,11 +294,13 @@ def run(args) -> dict:
         it["link"] = rules.link(it)
         if it["link"]:
             it["score"] += 2
-        if it["score"] < rules.min_score and not it["link"]:
+        # gas-power focus: an item must name gas generation, whatever else it scores
+        if it["score"] < rules.min_score or not rules.require.search(it["title"] or ""):
             continue
         it["first_seen"] = upsert(db, it, stamp)
         kept.append(it)
     db.commit()
+    kept = merge_repeats(kept)
 
     new_cut = (now - timedelta(days=7)).isoformat()
     for it in kept:
