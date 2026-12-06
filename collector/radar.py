@@ -1,0 +1,314 @@
+#!/usr/bin/env python3
+"""Kazakhstan gas-power tender radar.
+
+Collects procurement notices and news from:
+  * zakup.gov.kz  - unified procurement platform public API (state procurement,
+                    Samruk-Kazyna, Mitwork, quasi-state EPZ) - no login needed
+  * korem.kz      - auction operator news (flexible-capacity auctions)
+  * gov.kz        - Ministry of Energy and regional akimat press releases
+
+Each item is scored against keyword rules (config.json), tagged with a
+category (EPC / study / equipment / service / auction / policy), linked to a
+tracked project or plant (targets.json), stored in SQLite for de-duplication
+and first-seen dates, and written to radar.json for the website.
+
+Standard library only. Python 3.9+.
+
+  python radar.py                       # live run
+  python radar.py --fixtures tests/fixtures   # offline run on saved samples
+"""
+from __future__ import annotations
+
+import argparse
+import html
+import json
+import os
+import re
+import sqlite3
+import sys
+import time
+import urllib.parse
+import urllib.request
+from datetime import datetime, timedelta, timezone
+from pathlib import Path
+
+HERE = Path(__file__).resolve().parent
+UA = "Mozilla/5.0 (compatible; kz-energy-radar/1.0; +https://github.com/)"
+RU_MONTHS = {m: i + 1 for i, m in enumerate(
+    "января февраля марта апреля мая июня июля августа сентября октября ноября декабря".split())}
+
+
+# --------------------------------------------------------------------------- http
+def fetch(url: str, *, as_json: bool = False, tries: int = 3, pause: float = 0.6):
+    last = None
+    for i in range(tries):
+        try:
+            req = urllib.request.Request(url, headers={
+                "User-Agent": UA,
+                "Accept": "application/json" if as_json else "text/html,*/*",
+                "Accept-Language": "ru,en;q=0.8"})
+            with urllib.request.urlopen(req, timeout=30) as r:
+                body = r.read().decode("utf-8", "replace")
+            time.sleep(pause)
+            return json.loads(body) if as_json else body
+        except Exception as e:  # network errors, 5xx, bad json
+            last = e
+            time.sleep(2 * (i + 1))
+    raise RuntimeError(f"fetch failed: {url}: {last}")
+
+
+# --------------------------------------------------------------------------- sources
+def src_zakup(cfg: dict, since: datetime, fixtures: Path | None) -> list[dict]:
+    c = cfg["sources"]["zakup"]
+    rows: dict[str, dict] = {}
+
+    def pages(q: str):
+        if fixtures:
+            yield json.loads((fixtures / "zakup_announcements.json").read_text("utf-8"))
+            return
+        for p in range(c["max_pages"]):
+            qs = urllib.parse.urlencode({"limit": c["page_size"], "offset": p * c["page_size"], "q": q})
+            data = fetch(f'{c["base"]}?{qs}', as_json=True)
+            yield data
+            res = data.get("results") or []
+            oldest = min((parse_iso(r.get("publish_date")) for r in res if r.get("publish_date")), default=None)
+            if not data.get("next") or (oldest and oldest < since):
+                break
+
+    for q in (["fixture"] if fixtures else c["queries"]):
+        for data in pages(q):
+            for r in data.get("results") or []:
+                pd = parse_iso(r.get("publish_date"))
+                if pd and pd < since:
+                    continue
+                sysid = str(r.get("system_id") or "")
+                key = f'zakup:{sysid}:{r.get("announcement_number") or r.get("id")}'
+                item = {
+                    "key": key,
+                    "source": "zakup.gov.kz",
+                    "system": c["systems"].get(sysid, sysid),
+                    "title": clean(r.get("name")),
+                    "org": clean(r.get("organizer_name")),
+                    "date": pd.date().isoformat() if pd else None,
+                    "deadline": (parse_iso(r.get("offer_end_date")) or None) and parse_iso(r.get("offer_end_date")).date().isoformat(),
+                    "amount_kzt": r.get("total_price"),
+                    "method": r.get("purchase_method_name"),
+                    "status": r.get("status_name"),
+                    "url": f'{c["web"]}{r.get("id")}',
+                }
+                # the platform lists one notice several times (re-runs, amendments): keep the newest record
+                old = rows.get(key)
+                if not old or (r.get("id") or 0) > old["_id"]:
+                    item["_id"] = r.get("id") or 0
+                    rows[key] = item
+    out = list(rows.values())
+    for o in out:
+        o.pop("_id", None)
+    return out
+
+
+def src_korem(cfg: dict, since: datetime, fixtures: Path | None) -> list[dict]:
+    c = cfg["sources"]["korem"]
+    years = sorted({since.year, datetime.now(timezone.utc).year})
+    pages = ([(fixtures / "korem_ru.html").read_text("utf-8")] if fixtures
+             else [fetch(c["url"].format(year=y)) for y in years])
+    out = []
+    card = re.compile(r'<time[^>]*datetime="(\d{4}-\d{2}-\d{2})"[^>]*>.*?<a[^>]*href="([^"]+/news/novosti/\d+)"[^>]*>\s*<h3[^>]*>(.*?)</h3>', re.S)
+    for page in pages:
+        for d, href, title in card.findall(page):
+            dt = datetime.fromisoformat(d).replace(tzinfo=timezone.utc)
+            if dt < since:
+                continue
+            out.append({"key": "korem:" + href.rsplit("/", 1)[-1], "source": "korem.kz", "system": "KOREM",
+                        "title": clean(title), "org": "АО «KOREM»", "date": d, "deadline": None,
+                        "amount_kzt": None, "method": None, "status": None, "url": href})
+    return out
+
+
+def src_govkz(cfg: dict, since: datetime, fixtures: Path | None) -> list[dict]:
+    c = cfg["sources"]["govkz"]
+    out = []
+    li = re.compile(r"<li\b.*?</li>", re.S)
+    date_re = re.compile(r"<p[^>]*>\s*(\d{1,2}) ([а-я]+) (\d{4})\s*</p>")
+    link_re = re.compile(r'<a[^>]*title="([^"]+)"[^>]*href="(/org/([\w-]+)/press/news/details/(\d+)[^"]*)"')
+    orgs = ["energo"] if fixtures else c["orgs"]
+    for org in orgs:
+        try:
+            page = ((fixtures / "govkz_energo.html").read_text("utf-8") if fixtures
+                    else fetch(c["url"].format(org=org)))
+        except RuntimeError as e:
+            print(f"  ! gov.kz/{org}: {e}", file=sys.stderr)
+            continue
+        for block in li.findall(page):
+            m, d = link_re.search(block), date_re.search(block)
+            if not m:
+                continue
+            dt = None
+            if d and d.group(2) in RU_MONTHS:
+                dt = datetime(int(d.group(3)), RU_MONTHS[d.group(2)], int(d.group(1)), tzinfo=timezone.utc)
+            if dt and dt < since:
+                continue
+            out.append({"key": f"govkz:{m.group(4)}", "source": "gov.kz", "system": f"gov.kz/{m.group(3)}",
+                        "title": clean(m.group(1)), "org": m.group(3), "date": dt.date().isoformat() if dt else None,
+                        "deadline": None, "amount_kzt": None, "method": None, "status": None,
+                        "url": "https://www.gov.kz" + html.unescape(m.group(2))})
+    return out
+
+
+SOURCES = {"zakup": src_zakup, "korem": src_korem, "govkz": src_govkz}
+
+
+# --------------------------------------------------------------------------- scoring / linking
+def clean(s):
+    if s is None:
+        return None
+    s = html.unescape(re.sub(r"<[^>]+>", " ", str(s)))
+    # Samruk-Kazyna notices start with a boilerplate legal warning: drop it
+    s = re.sub(r"Внимание!.*?(закупок\.|выбора поставщика\.|источника\(ов\)\.)\s*/?\s*", "", s, flags=re.S)
+    return re.sub(r"\s+", " ", s).strip(" /")
+
+
+def parse_iso(s):
+    if not s:
+        return None
+    try:
+        return datetime.fromisoformat(s.replace("Z", "+00:00"))
+    except ValueError:
+        return None
+
+
+class Rules:
+    def __init__(self, cfg: dict, targets: dict):
+        t = cfg["terms"]
+        self.strong = [(re.compile(k, re.I), v) for k, v in t["strong"].items()]
+        self.neg = [(re.compile(k, re.I), v) for k, v in t["negative"].items()]
+        self.context = re.compile(t["context"], re.I)
+        self.energy_org = re.compile(t["energy_org"])
+        self.cats = [(k, re.compile(v, re.I)) for k, v in cfg["categories"].items()]
+        self.targets = [(k, re.compile(p, re.I)) for k, ps in targets.items() if not k.startswith("_") for p in ps]
+        self.min_score = cfg["min_score"]
+
+    def score(self, it: dict) -> tuple[int, list[str]]:
+        text = f'{it["title"] or ""}'
+        why, s = [], 0
+        for rx, w in self.strong:
+            if rx.search(text):
+                s += w
+                why.append(rx.pattern)
+        # ПГУ / ГТУ are also abbreviations for unrelated things (e.g. truck parts):
+        # count them only with a power-sector context word or an energy organiser
+        if re.search(r"\b(ПГУ|ГТУ)\b", text) and not (self.context.search(text) or self.energy_org.search(it["org"] or "")):
+            s -= 3
+        if self.energy_org.search(it["org"] or ""):
+            s += 2
+            why.append("org")
+        for rx, w in self.neg:
+            if rx.search(text):
+                s += w
+        amt = it.get("amount_kzt") or 0
+        if amt >= 1_000_000_000:
+            s += 2
+        elif amt and amt < 2_000_000 and it["source"] == "zakup.gov.kz":
+            s -= 1
+        return s, why
+
+    def category(self, it: dict) -> str:
+        if it["source"] == "korem.kz":
+            return "auction"
+        for k, rx in self.cats:
+            if rx.search(it["title"] or ""):
+                return k
+        return "news" if it["source"] == "gov.kz" else "other"
+
+    def link(self, it: dict) -> str | None:
+        text = f'{it["title"] or ""} | {it["org"] or ""}'
+        for k, rx in self.targets:
+            if rx.search(text):
+                return k
+        return None
+
+
+# --------------------------------------------------------------------------- store
+def open_db(path: Path) -> sqlite3.Connection:
+    db = sqlite3.connect(path)
+    db.execute("""create table if not exists items(
+        key text primary key, first_seen text, last_seen text, data text)""")
+    return db
+
+
+def upsert(db, it: dict, now: str) -> str:
+    row = db.execute("select first_seen from items where key=?", (it["key"],)).fetchone()
+    first = row[0] if row else now
+    db.execute("insert or replace into items values (?,?,?,?)", (it["key"], first, now, json.dumps(it, ensure_ascii=False)))
+    return first
+
+
+# --------------------------------------------------------------------------- main
+def run(args) -> dict:
+    cfg = json.loads((HERE / "config.json").read_text("utf-8"))
+    targets = json.loads((HERE / "targets.json").read_text("utf-8"))
+    rules = Rules(cfg, targets)
+    fixtures = Path(args.fixtures) if args.fixtures else None
+    now = datetime.now(timezone.utc)
+    since = now - timedelta(days=args.days or cfg["lookback_days"])
+    if fixtures:
+        since = datetime(2019, 1, 1, tzinfo=timezone.utc)
+
+    collected, errors = [], []
+    for name, fn in SOURCES.items():
+        if not cfg["sources"][name]["enabled"] or (args.only and name not in args.only):
+            continue
+        try:
+            got = fn(cfg, since, fixtures)
+            print(f"  {name}: {len(got)} raw", file=sys.stderr)
+            collected += got
+        except Exception as e:  # one broken source must not stop the others
+            errors.append(f"{name}: {e}")
+            print(f"  ! {name}: {e}", file=sys.stderr)
+
+    db = open_db(Path(args.db))
+    stamp = now.isoformat(timespec="seconds")
+    kept = []
+    for it in collected:
+        s, why = rules.score(it)
+        it["score"], it["why"] = s, why
+        it["category"] = rules.category(it)
+        it["link"] = rules.link(it)
+        if it["link"]:
+            it["score"] += 2
+        if it["score"] < rules.min_score and not it["link"]:
+            continue
+        it["first_seen"] = upsert(db, it, stamp)
+        kept.append(it)
+    db.commit()
+
+    new_cut = (now - timedelta(days=7)).isoformat()
+    for it in kept:
+        it["is_new"] = it["first_seen"] >= new_cut and not fixtures
+    kept.sort(key=lambda x: (x["date"] or "", x["score"]), reverse=True)
+    out = {
+        "generated": stamp,
+        "mode": "fixtures" if fixtures else "live",
+        "sources": [k for k in SOURCES if cfg["sources"][k]["enabled"]],
+        "errors": errors,
+        "count": len(kept),
+        "items": kept[: args.limit],
+    }
+    Path(args.out).write_text(json.dumps(out, ensure_ascii=False, indent=1), "utf-8")
+    print(f"wrote {args.out}: {len(kept)} relevant of {len(collected)} collected", file=sys.stderr)
+    return out
+
+
+def main(argv=None):
+    ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    ap.add_argument("--out", default=str(HERE.parent / "site" / "radar.json"))
+    ap.add_argument("--db", default=str(HERE / "radar.sqlite"))
+    ap.add_argument("--days", type=int, help="look-back window (default from config.json)")
+    ap.add_argument("--limit", type=int, default=300, help="max items written to radar.json")
+    ap.add_argument("--only", nargs="*", choices=list(SOURCES), help="run only these sources")
+    ap.add_argument("--fixtures", help="read saved samples from this folder instead of the network")
+    return run(ap.parse_args(argv))
+
+
+if __name__ == "__main__":
+    main()
