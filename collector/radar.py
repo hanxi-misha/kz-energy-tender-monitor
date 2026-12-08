@@ -1,16 +1,19 @@
 #!/usr/bin/env python3
-"""Kazakhstan gas-power tender radar.
+"""Kazakhstan energy tender radar (gas turbine power, well logging).
 
 Collects procurement notices and news from:
   * zakup.gov.kz  - unified procurement platform public API (state procurement,
                     Samruk-Kazyna, Mitwork, quasi-state EPZ) - no login needed
+  * tizilim.gov.kz- subsoil users' procurement register, public API (private
+                    oil and gas operators buy here since 2025-07-01)
   * korem.kz      - auction operator news (flexible-capacity auctions)
   * gov.kz        - Ministry of Energy and regional akimat press releases
 
-Each item is scored against keyword rules (config.json), tagged with a
-category (EPC / study / equipment / service / auction / policy), linked to a
-tracked project or plant (targets.json), stored in SQLite for de-duplication
-and first-seen dates, and written to radar.json for the website.
+Each item is scored against the keyword rules of every sector in config.json
+and kept under the sector where it scores best (if it passes that sector's
+threshold). It is tagged with a sector-specific category, linked to a tracked
+project or plant (targets.json, gas sector), stored in SQLite for
+de-duplication and first-seen dates, and written to radar.json for the website.
 
 Standard library only. Python 3.9+.
 
@@ -75,7 +78,7 @@ def src_zakup(cfg: dict, since: datetime, fixtures: Path | None) -> list[dict]:
             if not data.get("next") or (oldest and oldest < since):
                 break
 
-    for q in (["fixture"] if fixtures else c["queries"]):
+    for q in (["fixture"] if fixtures else sector_queries(cfg, "zakup")):
         for data in pages(q):
             for r in data.get("results") or []:
                 pd = parse_iso(r.get("publish_date"))
@@ -155,7 +158,57 @@ def src_govkz(cfg: dict, since: datetime, fixtures: Path | None) -> list[dict]:
     return out
 
 
-SOURCES = {"zakup": src_zakup, "korem": src_korem, "govkz": src_govkz}
+def src_tizilim(cfg: dict, since: datetime, fixtures: Path | None) -> list[dict]:
+    c = cfg["sources"]["tizilim"]
+    rows: dict[str, dict] = {}
+    for q in (["fixture"] if fixtures else sector_queries(cfg, "tizilim")):
+        for p in range(1, c["max_pages"] + 1):
+            if fixtures:
+                data = json.loads((fixtures / "tizilim_tenders.json").read_text("utf-8"))
+            else:
+                qs = urllib.parse.urlencode({"per_page": c["per_page"], "page": p, "search": q})
+                data = fetch(f'{c["base"]}?{qs}', as_json=True)
+            res = data.get("data") or []
+            for r in res:
+                start = parse_tz(r.get("start_date"))
+                if start and start < since:
+                    continue
+                end = parse_tz(r.get("end_date"))
+                num = str(r.get("number") or "")
+                amt = r.get("amount")
+                rows["tizilim:" + num] = {
+                    "key": "tizilim:" + num,
+                    "source": "tizilim.gov.kz",
+                    "system": "Реестр ТРУ недропользователей",
+                    "title": clean(r.get("name_ru") or r.get("name_kz")),
+                    "org": clean((r.get("customer") or {}).get("name_ru")),
+                    "date": start.date().isoformat() if start else None,
+                    "deadline": end.date().isoformat() if end else None,
+                    "amount_kzt": float(amt) if amt not in (None, "") else None,
+                    "method": (r.get("type") or {}).get("name_ru"),
+                    "status": (r.get("status") or {}).get("name_ru"),
+                    "ref": num,
+                    "url": c["web"],
+                }
+            meta = data.get("meta") or {}
+            if fixtures or p >= (meta.get("last_page") or 1):
+                break
+            # results come newest first: stop paging once a page is older than the window
+            if res and all((parse_tz(r.get("start_date")) or since) < since for r in res):
+                break
+    return list(rows.values())
+
+
+def sector_queries(cfg: dict, source: str) -> list[str]:
+    seen = []
+    for sc in cfg["sectors"].values():
+        for q in sc.get("queries", {}).get(source, []):
+            if q not in seen:
+                seen.append(q)
+    return seen
+
+
+SOURCES = {"zakup": src_zakup, "tizilim": src_tizilim, "korem": src_korem, "govkz": src_govkz}
 
 
 # --------------------------------------------------------------------------- scoring / linking
@@ -168,6 +221,16 @@ def clean(s):
     return re.sub(r"\s+", " ", s).strip(" /")
 
 
+def parse_tz(s):
+    """tizilim dates look like '2026-11-23 08:00:00+05'."""
+    if not s:
+        return None
+    s = str(s).strip()
+    if re.search(r"[+-]\d{2}$", s):
+        s += ":00"
+    return parse_iso(s.replace(" ", "T", 1))
+
+
 def parse_iso(s):
     if not s:
         return None
@@ -177,49 +240,76 @@ def parse_iso(s):
         return None
 
 
+NEWS_SOURCES = {"gov.kz", "korem.kz"}
+
+
 class Rules:
-    def __init__(self, cfg: dict, targets: dict):
-        t = cfg["terms"]
+    """Keyword rules of one sector (config.json -> sectors.<name>)."""
+
+    def __init__(self, cfg: dict, targets: dict, sector: str = "gas_turbine"):
+        sc = cfg["sectors"][sector]
+        t = sc["terms"]
+        self.sector = sector
         self.strong = [(re.compile(k, re.I), v) for k, v in t["strong"].items()]
+        self.news_strong = [(re.compile(k, re.I), v) for k, v in t.get("news_strong", {}).items()]
         self.neg = [(re.compile(k, re.I), v) for k, v in t["negative"].items()]
         self.context = re.compile(t["context"], re.I)
         self.energy_org = re.compile(t["energy_org"])
-        self.cats = [(k, re.compile(v, re.I)) for k, v in cfg["categories"].items()]
-        self.targets = [(k, re.compile(p, re.I)) for k, ps in targets.items() if not k.startswith("_") for p in ps]
-        self.min_score = cfg["min_score"]
+        self.org_weight = t.get("energy_org_weight", 2)
+        self.neg_org = re.compile(t["negative_org"], re.I) if t.get("negative_org") else None
+        self.cats = [(k, re.compile(v, re.I)) for k, v in sc["categories"].items()]
+        self.targets = ([(k, re.compile(p, re.I)) for k, ps in targets.items() if not k.startswith("_") for p in ps]
+                        if sector == "gas_turbine" else [])
+        self.min_score = sc["min_score"]
         self.require = re.compile(t["require"], re.I)
+        self.require_news = re.compile(t["require_news"], re.I) if t.get("require_news") else None
+
+    def is_news(self, it: dict) -> bool:
+        return it["source"] in NEWS_SOURCES
 
     def score(self, it: dict) -> tuple[int, list[str]]:
         text = f'{it["title"] or ""}'
         why, s = [], 0
-        for rx, w in self.strong:
+        strong = self.news_strong if (self.is_news(it) and self.news_strong) else self.strong
+        for rx, w in strong:
             if rx.search(text):
                 s += w
                 why.append(rx.pattern)
         # ПГУ / ГТУ are also abbreviations for unrelated things (e.g. truck parts):
         # count them only with a power-sector context word or an energy organiser
-        if re.search(r"\b(ПГУ|ГТУ)\b", text) and not (self.context.search(text) or self.energy_org.search(it["org"] or "")):
+        if self.sector == "gas_turbine" and re.search(r"\b(ПГУ|ГТУ)\b", text) and not (
+                self.context.search(text) or self.energy_org.search(it["org"] or "")):
             s -= 3
         if self.energy_org.search(it["org"] or ""):
-            s += 2
+            s += self.org_weight
             why.append("org")
+        if self.neg_org and self.neg_org.search(it["org"] or ""):
+            s -= 8
         for rx, w in self.neg:
             if rx.search(text):
                 s += w
         amt = it.get("amount_kzt") or 0
         if amt >= 1_000_000_000:
             s += 2
-        elif amt and amt < 2_000_000 and it["source"] == "zakup.gov.kz":
+        elif amt and amt < 2_000_000 and it["source"] in ("zakup.gov.kz", "tizilim.gov.kz"):
             s -= 1
         return s, why
 
+    def passes(self, it: dict, score: int) -> bool:
+        if score < self.min_score:
+            return False
+        title = it["title"] or ""
+        if self.require.search(title):
+            return True
+        return bool(self.is_news(it) and self.require_news and self.require_news.search(title))
+
     def category(self, it: dict) -> str:
-        if it["source"] == "korem.kz":
+        if it["source"] == "korem.kz" and self.sector == "gas_turbine":
             return "auction"
         for k, rx in self.cats:
             if rx.search(it["title"] or ""):
                 return k
-        return "news" if it["source"] == "gov.kz" else "other"
+        return "news" if self.is_news(it) else "other"
 
     def link(self, it: dict) -> str | None:
         text = f'{it["title"] or ""} | {it["org"] or ""}'
@@ -265,7 +355,7 @@ def merge_repeats(items: list[dict]) -> list[dict]:
 def run(args) -> dict:
     cfg = json.loads((HERE / "config.json").read_text("utf-8"))
     targets = json.loads((HERE / "targets.json").read_text("utf-8"))
-    rules = Rules(cfg, targets)
+    sectors = [Rules(cfg, targets, name) for name in cfg["sectors"]]
     fixtures = Path(args.fixtures) if args.fixtures else None
     now = datetime.now(timezone.utc)
     since = now - timedelta(days=args.days or cfg["lookback_days"])
@@ -288,15 +378,21 @@ def run(args) -> dict:
     stamp = now.isoformat(timespec="seconds")
     kept = []
     for it in collected:
-        s, why = rules.score(it)
-        it["score"], it["why"] = s, why
-        it["category"] = rules.category(it)
-        it["link"] = rules.link(it)
-        if it["link"]:
-            it["score"] += 2
-        # gas-power focus: an item must name gas generation, whatever else it scores
-        if it["score"] < rules.min_score or not rules.require.search(it["title"] or ""):
+        best = None
+        for rules in sectors:
+            s, why = rules.score(it)
+            link = rules.link(it)
+            if link:
+                s += 2
+            # each sector names its own field (gas generation, well logging):
+            # an item must name it, whatever else it scores
+            if rules.passes(it, s) and (best is None or s > best[1]):
+                best = (rules, s, why, link)
+        if not best:
             continue
+        rules, it["score"], it["why"], it["link"] = best
+        it["sector"] = rules.sector
+        it["category"] = rules.category(it)
         it["first_seen"] = upsert(db, it, stamp)
         kept.append(it)
     db.commit()
@@ -312,6 +408,7 @@ def run(args) -> dict:
         "sources": [k for k in SOURCES if cfg["sources"][k]["enabled"]],
         "errors": errors,
         "count": len(kept),
+        "by_sector": {name: sum(1 for i in kept if i["sector"] == name) for name in cfg["sectors"]},
         "items": kept[: args.limit],
     }
     Path(args.out).write_text(json.dumps(out, ensure_ascii=False, indent=1), "utf-8")

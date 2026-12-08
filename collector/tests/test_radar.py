@@ -43,6 +43,31 @@ class Offline(unittest.TestCase):
     def test_dedup_same_notice(self):
         self.assertEqual(len(self.has("Масло газотурбинное")), 1)
 
+    def test_gas_items_stay_in_gas_sector(self):
+        for frag in ["ПГУ мощностью 1000 МВт", "газопоршневой электростанции", "Масло газотурбинное"]:
+            self.assertEqual(self.has(frag)[0]["sector"], "gas_turbine", frag)
+
+    def test_logging_keeps_oilfield_services(self):
+        for frag in ["промысловому каротажу", "геофизических и гидродинамических", "участке Тайсойган",
+                     "геолого-технологических исследований (ГТИ)", "ГКМ Рожковское", "ПГИС на месторождении"]:
+            got = self.has(frag)
+            self.assertTrue(got, frag)
+            self.assertEqual(got[0]["sector"], "well_logging", frag)
+
+    def test_logging_drops_mining_water_and_noise(self):
+        for frag in ["РПП-12", "карьера Долинное", "Подъемник каротажный", "Тряпки", "сейсморазведочных данных"]:
+            self.assertFalse(self.has(frag), frag)
+
+    def test_logging_categories_and_tizilim_fields(self):
+        it = self.has("промысловому каротажу")[0]
+        self.assertEqual((it["category"], it["source"], it["ref"]), ("integrated", "tizilim.gov.kz", "2026.ОК-45050"))
+        self.assertEqual((it["date"], it["deadline"]), ("2026-11-23", "2026-12-22"))
+        self.assertEqual(self.has("ГТИ")[0]["category"], "mudlog")
+        self.assertEqual(self.has("гидродинамических")[0]["category"], "welltest")
+        self.assertEqual(self.has("Рожковское")[0]["category"], "cased")
+        # two notices of one buyer with the same title are merged and counted
+        self.assertEqual(self.has("гидродинамических")[0]["repeats"], 1)
+
     def test_boilerplate_removed(self):
         self.assertFalse(self.has("Внимание!"))
 
