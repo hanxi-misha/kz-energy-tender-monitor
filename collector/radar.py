@@ -81,8 +81,9 @@ def src_zakup(cfg: dict, since: datetime, fixtures: Path | None) -> list[dict]:
     for q in (["fixture"] if fixtures else sector_queries(cfg, "zakup")):
         for data in pages(q):
             for r in data.get("results") or []:
-                pd = parse_iso(r.get("publish_date"))
-                if pd and pd < since:
+                # some old notices carry no dates at all: they cannot be placed in the window, skip them
+                pd = parse_iso(r.get("publish_date")) or parse_iso(r.get("offer_start_date")) or parse_iso(r.get("offer_end_date"))
+                if not pd or pd < since:
                     continue
                 sysid = str(r.get("system_id") or "")
                 key = f'zakup:{sysid}:{r.get("announcement_number") or r.get("id")}'

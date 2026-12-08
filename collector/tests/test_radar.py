@@ -56,7 +56,7 @@ class Offline(unittest.TestCase):
             self.assertEqual(got[0]["sector"], "well_logging", frag)
 
     def test_logging_drops_mining_water_and_noise(self):
-        for frag in ["РПП-12", "карьера Долинное", "Подъемник каротажный", "Тряпки", "сейсморазведочных данных"]:
+        for frag in ["тест без дат", "РПП-12", "карьера Долинное", "Подъемник каротажный", "Тряпки", "сейсморазведочных данных"]:
             self.assertFalse(self.has(frag), frag)
 
     def test_logging_categories_and_tizilim_fields(self):

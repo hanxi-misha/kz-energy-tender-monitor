@@ -388,6 +388,19 @@
    "total_price": 23000000,
    "purchase_method_name": "Открытый конкурс",
    "status_name": "Отказ от закупки"
+  },
+  {
+   "id": 25360820,
+   "system_id": 3,
+   "announcement_number": "T-NODATE",
+   "name": "Работы по проведению промыслово - геофизических работ в процессе КПРС: перфорации для интенсификации притока (тест без дат)",
+   "organizer_name": "Акционерное общество \"Каражанбасмунай\"",
+   "publish_date": null,
+   "offer_start_date": null,
+   "offer_end_date": null,
+   "total_price": 86000000,
+   "purchase_method_name": null,
+   "status_name": "Завершено"
   }
  ]
 }

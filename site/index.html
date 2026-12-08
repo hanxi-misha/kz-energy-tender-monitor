@@ -470,9 +470,10 @@ const $v=id=>document.getElementById(id);
 function saveF(){const o={};FIDS.forEach(k=>o[k]=$v(k).value);try{localStorage.setItem("kzgt-f-"+SEC,JSON.stringify(o))}catch(e){}}
 function restoreF(){let o={};try{o=JSON.parse(localStorage.getItem("kzgt-f-"+SEC)||"{}")}catch(e){}FIDS.forEach(k=>{if(!["rCat","rF","rS","rDF"].includes(k))$v(k).value=o[k]||""});FPEND={rCat:o.rCat||"",rF:o.rF||"",rS:o.rS||"",rDF:o.rDF||""}}
 const isToday=i=>!!i.is_new&&!!RJ&&(i.first_seen||"").slice(0,10)===String(RJ.generated||"").slice(0,10);
-const SORTS={date:(a,b)=>cmpS(b.date,a.date),amtD:(a,b)=>cmpN(b.amount_kzt,a.amount_kzt),amtA:(a,b)=>cmpN(a.amount_kzt,b.amount_kzt,1),openA:(a,b)=>cmpS(a.open_date,b.open_date,1),openD:(a,b)=>cmpS(b.open_date,a.open_date),dlA:(a,b)=>cmpS(a.deadline,b.deadline,1),dlD:(a,b)=>cmpS(b.deadline,a.deadline)};
-function cmpS(x,y,asc){if(!x&&!y)return 0;if(!x)return asc?1:1;if(!y)return -1;return x<y?-1:x>y?1:0}
-function cmpN(x,y,asc){const a=x==null||x==="",b=y==null||y==="";if(a&&b)return 0;if(a)return 1;if(b)return -1;return x-y}
+// items lacking the sort field always go last, whatever the direction
+const by=(f,dir)=>(a,b)=>{const x=a[f],y=b[f],nx=x==null||x==="",ny=y==null||y==="";if(nx||ny)return nx-ny;return (x<y?-1:x>y?1:0)*dir};
+const SORTS={date:by("date",-1),amtD:by("amount_kzt",-1),amtA:by("amount_kzt",1),openA:by("open_date",1),openD:by("open_date",-1),dlA:by("deadline",1),dlD:by("deadline",-1)};
+const cmpS=(x,y)=>by("v",1)({v:x},{v:y});
 function autoR(){if(!RJ)return;const c=document.getElementById("rCat"),f=document.getElementById("rF"),so=$v("rS"),dfs=$v("rDF"),P=FPEND||{rCat:c.value,rF:f.value,rS:so.value,rDF:dfs.value};FPEND=null;const cv=P.rCat,fv=P.rF,LOG=SEC==="log",SI=secItems();
  so.innerHTML=Object.keys(SORTS).map(k=>`<option value="${k}">${esc(t().sorts[k])}</option>`).join("");so.value=SORTS[P.rS]?P.rS:"date";so.setAttribute("aria-label",t().sortL);
  dfs.innerHTML=["date","open_date","deadline"].map(k=>`<option value="${k}">${esc(t().dfs[k])}</option>`).join("");dfs.value=["date","open_date","deadline"].includes(P.rDF)?P.rDF:"date";
