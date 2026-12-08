@@ -2,6 +2,8 @@
 
 帮助来哈萨克斯坦投资的企业和哈方项目业主发现能源项目机会、对接投资方与总包商。先做燃气发电板块，之后扩展到油气田开发、传统发电和新能源。
 
+目前有两个行业：**燃机发电**（项目跟踪与撮合）和**石油测井**（2026-12-08 起：测井招标、客户汇总、信息来源）。站点顶部可切换。
+
 本仓库按 [HPT 项目模板](https://github.com/hanxi-misha/HPT) 管理：产品方向见 [product/](product/README.md)，决策与架构见 [docs/](docs/README.md)，AI 协作规则见 [AGENTS.md](AGENTS.md)。项目卡片和待办同步在个人平台 Hanxi Space。
 
 在线地址：**https://tender.glintessel.com**（每天自动更新）

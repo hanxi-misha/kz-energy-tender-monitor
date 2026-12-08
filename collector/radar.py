@@ -400,13 +400,16 @@ def run(args) -> dict:
 
     new_cut = (now - timedelta(days=7)).isoformat()
     for it in kept:
-        it["is_new"] = it["first_seen"] >= new_cut and not fixtures
+        # "new" = first seen this week and published recently (a new source's back catalogue is not new)
+        recent = (now - timedelta(days=14)).date().isoformat()
+        it["is_new"] = it["first_seen"] >= new_cut and (it["date"] or recent) >= recent and not fixtures
     kept.sort(key=lambda x: (x["date"] or "", x["score"]), reverse=True)
     out = {
         "generated": stamp,
         "mode": "fixtures" if fixtures else "live",
         "sources": [k for k in SOURCES if cfg["sources"][k]["enabled"]],
         "errors": errors,
+        "window_days": args.days or cfg["lookback_days"],
         "count": len(kept),
         "by_sector": {name: sum(1 for i in kept if i["sector"] == name) for name in cfg["sectors"]},
         "items": kept[: args.limit],

@@ -8,6 +8,11 @@
 - 已有：招标雷达每天在 GitHub Actions 自动采集 zakup.gov.kz、korem.kz、gov.kz。
 - 已上线：https://tender.glintessel.com ，每天随采集结果自动更新（2026-12-06）。
 
+## 现在：石油测井板块可用（2026-12-08）
+
+- 已有：测井招标雷达（zakup.gov.kz + tizilim.gov.kz）、客户汇总、市场信号、信息来源。
+- 用户：在哈外资测井服务公司，用于开拓和维护客户。
+
 ## 下一步：让信息自己找上门
 
 - 新出现的建设 / EPC 类条目推送（邮件或 Telegram）。
