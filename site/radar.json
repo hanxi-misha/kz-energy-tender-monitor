@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-08T08:16:59+00:00",
+ "generated": "2026-12-08T11:51:26+00:00",
  "mode": "live",
  "sources": [
   "zakup",
@@ -382,7 +382,7 @@
    "deadline": "2026-12-08",
    "amount_kzt": 34140000.0,
    "method": "Открытый конкурс",
-   "status": "Опубликован",
+   "status": "Рассмотрение заявок",
    "ref": "2026.ОК-45359",
    "url": "https://tizilim.gov.kz/",
    "score": 9,
@@ -410,7 +410,7 @@
    "deadline": "2026-12-08",
    "amount_kzt": 45051500.0,
    "method": "Открытый конкурс",
-   "status": "Опубликован",
+   "status": "Рассмотрение заявок",
    "ref": "2026.ОК-45353",
    "url": "https://tizilim.gov.kz/",
    "score": 8,
