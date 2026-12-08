@@ -39,6 +39,9 @@
 
 - `mode`：`live` 为实时采集，`fixtures` 为离线样本。
 - `sector`：`gas_turbine` 燃机发电，`well_logging` 石油测井。旧数据没有此字段时按燃机处理（2026-12-08 起有）。
+- `open_date`：开始受理投标的日期（zakup 的 `offer_start_date`，tizilim 的 `start_date`），站点上称「开标日」。2026-12-08 起有。
+- `is_new`：首次见到不超过 7 天，且发布日期在 14 天内。站点的「今日新增」= `is_new` 且 `first_seen` 与 `generated` 同一天。
+- RSS：采集器同时写出 `site/feeds/<sector>.xml`，收录 7 天内首次见到的条目；测井只收录仍在受理的招标。
 - `ref`：tizilim.gov.kz 公告编号。tizilim 详情需电子签名登录，`url` 指向门户首页。
 - `category`（测井）：`integrated` 综合（裸眼+套管/射孔）、`openhole` 测井、`cased` 生产测井/射孔、`welltest` 试井、`mudlog` 录井、`interp` 解释处理、`eqp` 设备仪器。
 - `category`（燃机）：`epc` 建设、`study` 可研设计咨询、`eqp` 设备备件、`svc` 运维维修、`auction` 拍卖、`policy` 政策、`news` 新闻、`other` 其他。

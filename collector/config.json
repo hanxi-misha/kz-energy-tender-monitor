@@ -1,4 +1,5 @@
 {
+  "site_url": "https://tender.glintessel.com",
   "lookback_days": 400,
   "sources": {
     "zakup": {

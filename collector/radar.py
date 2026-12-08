@@ -93,7 +93,8 @@ def src_zakup(cfg: dict, since: datetime, fixtures: Path | None) -> list[dict]:
                     "title": clean(r.get("name")),
                     "org": clean(r.get("organizer_name")),
                     "date": pd.date().isoformat() if pd else None,
-                    "deadline": (parse_iso(r.get("offer_end_date")) or None) and parse_iso(r.get("offer_end_date")).date().isoformat(),
+                    "open_date": day(r.get("offer_start_date")),
+                    "deadline": day(r.get("offer_end_date")),
                     "amount_kzt": r.get("total_price"),
                     "method": r.get("purchase_method_name"),
                     "status": r.get("status_name"),
@@ -183,6 +184,7 @@ def src_tizilim(cfg: dict, since: datetime, fixtures: Path | None) -> list[dict]
                     "title": clean(r.get("name_ru") or r.get("name_kz")),
                     "org": clean((r.get("customer") or {}).get("name_ru")),
                     "date": start.date().isoformat() if start else None,
+                    "open_date": start.date().isoformat() if start else None,
                     "deadline": end.date().isoformat() if end else None,
                     "amount_kzt": float(amt) if amt not in (None, "") else None,
                     "method": (r.get("type") or {}).get("name_ru"),
@@ -219,6 +221,11 @@ def clean(s):
     # Samruk-Kazyna notices start with a boilerplate legal warning: drop it
     s = re.sub(r"Внимание!.*?(закупок\.|выбора поставщика\.|источника\(ов\)\.)\s*/?\s*", "", s, flags=re.S)
     return re.sub(r"\s+", " ", s).strip(" /")
+
+
+def day(s):
+    d = parse_iso(s)
+    return d.date().isoformat() if d else None
 
 
 def parse_tz(s):
@@ -402,7 +409,7 @@ def run(args) -> dict:
     for it in kept:
         # "new" = first seen this week and published recently (a new source's back catalogue is not new)
         recent = (now - timedelta(days=14)).date().isoformat()
-        it["is_new"] = it["first_seen"] >= new_cut and (it["date"] or recent) >= recent and not fixtures
+        it["is_new"] = it["first_seen"] >= new_cut and (it["date"] or "") >= recent and not fixtures
     kept.sort(key=lambda x: (x["date"] or "", x["score"]), reverse=True)
     out = {
         "generated": stamp,
@@ -415,8 +422,49 @@ def run(args) -> dict:
         "items": kept[: args.limit],
     }
     Path(args.out).write_text(json.dumps(out, ensure_ascii=False, indent=1), "utf-8")
+    write_feeds(cfg, kept, Path(args.out).parent / "feeds", now)
     print(f"wrote {args.out}: {len(kept)} relevant of {len(collected)} collected", file=sys.stderr)
     return out
+
+
+FEED_TITLES = {"gas_turbine": "Kazakhstan gas turbine power — new tenders",
+               "well_logging": "Kazakhstan well logging — new open tenders"}
+FEED_PAGES = {"gas_turbine": "#radar", "well_logging": "#lg-radar"}
+
+
+def is_open(it: dict, today: str) -> bool:
+    return bool(it.get("deadline")) and it["deadline"] >= today and "Опубликов" in (it.get("status") or "")
+
+
+def write_feeds(cfg: dict, items: list[dict], folder: Path, now: datetime) -> None:
+    """One RSS 2.0 feed per sector: items first seen in the last 7 days.
+    Logging keeps only tenders still open for bids; gas keeps every new signal."""
+    from email.utils import format_datetime
+    from xml.sax.saxutils import escape as x
+    folder.mkdir(parents=True, exist_ok=True)
+    site = cfg.get("site_url", "").rstrip("/")
+    today = now.date().isoformat()
+    for name in cfg["sectors"]:
+        rows = [i for i in items if i.get("sector") == name and i.get("is_new")
+                and (name != "well_logging" or is_open(i, today))]
+        rows.sort(key=lambda i: (i.get("first_seen") or "", i.get("date") or ""), reverse=True)
+        out = ['<?xml version="1.0" encoding="UTF-8"?>', '<rss version="2.0"><channel>',
+               f"<title>{x(FEED_TITLES.get(name, name))}</title>",
+               f"<link>{x(site + '/' + FEED_PAGES.get(name, ''))}</link>",
+               "<description>tender.glintessel.com — zakup.gov.kz, tizilim.gov.kz</description>",
+               f"<lastBuildDate>{format_datetime(now)}</lastBuildDate>"]
+        for i in rows[:100]:
+            amt = f'{i["amount_kzt"] / 1e6:,.1f} m KZT' if i.get("amount_kzt") else ""
+            desc = " · ".join(v for v in [i.get("org"), amt, i.get("category"),
+                                          f'открытие {i["open_date"]}' if i.get("open_date") else "",
+                                          f'срок {i["deadline"]}' if i.get("deadline") else "",
+                                          f'№ {i["ref"]}' if i.get("ref") else "", i.get("source")] if v)
+            fs = parse_iso(i.get("first_seen")) or now
+            out += ["<item>", f"<title>{x(i.get('title') or '')}</title>", f"<link>{x(i.get('url') or site)}</link>",
+                    f'<guid isPermaLink="false">{x(i["key"])}</guid>', f"<pubDate>{format_datetime(fs)}</pubDate>",
+                    f"<description>{x(desc)}</description>", "</item>"]
+        out.append("</channel></rss>")
+        (folder / f"{name}.xml").write_text("\n".join(out) + "\n", "utf-8")
 
 
 def main(argv=None):
@@ -424,7 +472,7 @@ def main(argv=None):
     ap.add_argument("--out", default=str(HERE.parent / "site" / "radar.json"))
     ap.add_argument("--db", default=str(HERE / "radar.sqlite"))
     ap.add_argument("--days", type=int, help="look-back window (default from config.json)")
-    ap.add_argument("--limit", type=int, default=300, help="max items written to radar.json")
+    ap.add_argument("--limit", type=int, default=1000, help="max items written to radar.json")
     ap.add_argument("--only", nargs="*", choices=list(SOURCES), help="run only these sources")
     ap.add_argument("--fixtures", help="read saved samples from this folder instead of the network")
     return run(ap.parse_args(argv))

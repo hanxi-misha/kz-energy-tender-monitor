@@ -12,6 +12,7 @@ class Offline(unittest.TestCase):
         d = tempfile.mkdtemp()
         cls.out = radar.main(["--fixtures", str(HERE / "fixtures"), "--db", f"{d}/t.sqlite", "--out", f"{d}/r.json"])
         cls.by_title = {i["title"]: i for i in cls.out["items"]}
+        cls.cfg = json.loads((HERE.parent / "config.json").read_text("utf-8"))
 
     def has(self, frag):
         return [i for i in self.out["items"] if frag in (i["title"] or "")]
@@ -67,6 +68,25 @@ class Offline(unittest.TestCase):
         self.assertEqual(self.has("Рожковское")[0]["category"], "cased")
         # two notices of one buyer with the same title are merged and counted
         self.assertEqual(self.has("гидродинамических")[0]["repeats"], 1)
+
+    def test_feed_keeps_new_open_logging_tenders(self):
+        import tempfile, xml.etree.ElementTree as ET
+        from datetime import datetime, timezone
+        now = datetime(2026, 12, 8, 6, 0, tzinfo=timezone.utc)
+        base = {"sector": "well_logging", "is_new": True, "status": "Опубликован", "deadline": "2026-12-20",
+                "first_seen": "2026-12-08T06:00:00+00:00", "date": "2026-12-07", "url": "https://tizilim.gov.kz/",
+                "org": "ТОО «Тест»", "amount_kzt": 5e7, "category": "cased", "ref": "2026.ОК-1", "source": "tizilim.gov.kz"}
+        items = [dict(base, key="a", title="Открытая <перфорация> & ГИС"),
+                 dict(base, key="b", title="Закрыта", deadline="2026-12-01"),
+                 dict(base, key="c", title="Старая", is_new=False),
+                 dict(base, key="d", title="Газ", sector="gas_turbine")]
+        with tempfile.TemporaryDirectory() as d:
+            radar.write_feeds(self.cfg, items, Path(d), now)
+            log = ET.parse(Path(d) / "well_logging.xml").getroot()
+            self.assertEqual([i.findtext("title") for i in log.iter("item")], ["Открытая <перфорация> & ГИС"])
+            self.assertIn("№ 2026.ОК-1", log.find(".//item/description").text)
+            gas = ET.parse(Path(d) / "gas_turbine.xml").getroot()
+            self.assertEqual([i.findtext("guid") for i in gas.iter("item")], ["d"])
 
     def test_boilerplate_removed(self):
         self.assertFalse(self.has("Внимание!"))
