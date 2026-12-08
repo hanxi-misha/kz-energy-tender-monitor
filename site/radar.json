@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-08T04:50:47+00:00",
+ "generated": "2026-12-08T05:01:36+00:00",
  "mode": "live",
  "sources": [
   "zakup",
@@ -8,6 +8,7 @@
   "govkz"
  ],
  "errors": [],
+ "window_days": 400,
  "count": 291,
  "by_sector": {
   "gas_turbine": 21,
@@ -406,7 +407,7 @@
    ],
    "link": null,
    "sector": "well_logging",
-   "category": "openhole",
+   "category": "cased",
    "first_seen": "2026-12-08T04:50:47+00:00",
    "repeats": 0,
    "is_new": true
@@ -421,7 +422,7 @@
    "deadline": "2026-12-08",
    "amount_kzt": 94067650.0,
    "method": "Открытый конкурс",
-   "status": "Опубликован",
+   "status": "Рассмотрение заявок",
    "ref": "2026.ОК-45243",
    "url": "https://tizilim.gov.kz/",
    "score": 8,
@@ -464,7 +465,7 @@
    "category": "integrated",
    "first_seen": "2026-12-08T04:50:47+00:00",
    "repeats": 0,
-   "is_new": true
+   "is_new": false
   },
   {
    "key": "tizilim:2026.ОК-45050",
@@ -491,7 +492,7 @@
    "category": "integrated",
    "first_seen": "2026-12-08T04:50:47+00:00",
    "repeats": 0,
-   "is_new": true
+   "is_new": false
   },
   {
    "key": "tizilim:2026.ОКП-45140",
@@ -515,10 +516,10 @@
    ],
    "link": null,
    "sector": "well_logging",
-   "category": "openhole",
+   "category": "cased",
    "first_seen": "2026-12-08T04:50:47+00:00",
    "repeats": 0,
-   "is_new": true
+   "is_new": false
   },
   {
    "key": "tizilim:2026.ОК-44964",
@@ -542,10 +543,10 @@
    ],
    "link": null,
    "sector": "well_logging",
-   "category": "openhole",
+   "category": "cased",
    "first_seen": "2026-12-08T04:50:47+00:00",
    "repeats": 2,
-   "is_new": true
+   "is_new": false
   },
   {
    "key": "tizilim:2026.ОКП-44817",
@@ -571,7 +572,7 @@
    "category": "welltest",
    "first_seen": "2026-12-08T04:50:47+00:00",
    "repeats": 0,
-   "is_new": true
+   "is_new": false
   },
   {
    "key": "tizilim:2026.ОК-44733",
@@ -598,7 +599,7 @@
    "category": "mudlog",
    "first_seen": "2026-12-08T04:50:47+00:00",
    "repeats": 0,
-   "is_new": true
+   "is_new": false
   },
   {
    "key": "tizilim:2026.ОКП-44816",
@@ -622,10 +623,10 @@
    ],
    "link": null,
    "sector": "well_logging",
-   "category": "openhole",
+   "category": "cased",
    "first_seen": "2026-12-08T04:50:47+00:00",
    "repeats": 0,
-   "is_new": true
+   "is_new": false
   },
   {
    "key": "tizilim:2026.ОКП-44861",
@@ -649,10 +650,10 @@
    ],
    "link": null,
    "sector": "well_logging",
-   "category": "openhole",
+   "category": "cased",
    "first_seen": "2026-12-08T04:50:47+00:00",
    "repeats": 0,
-   "is_new": true
+   "is_new": false
   },
   {
    "key": "tizilim:2026.ОК-44886",
@@ -677,7 +678,7 @@
    "category": "welltest",
    "first_seen": "2026-12-08T04:50:47+00:00",
    "repeats": 1,
-   "is_new": true
+   "is_new": false
   },
   {
    "key": "tizilim:2026.ОИ-44968",
@@ -703,7 +704,7 @@
    "category": "cased",
    "first_seen": "2026-12-08T04:50:47+00:00",
    "repeats": 0,
-   "is_new": true
+   "is_new": false
   },
   {
    "key": "tizilim:2026.ОИ (П)-44737",
@@ -730,7 +731,7 @@
    "category": "cased",
    "first_seen": "2026-12-08T04:50:47+00:00",
    "repeats": 1,
-   "is_new": true
+   "is_new": false
   },
   {
    "key": "zakup:3:1270960",
@@ -756,7 +757,7 @@
    "category": "openhole",
    "first_seen": "2026-12-08T04:50:47+00:00",
    "repeats": 1,
-   "is_new": true
+   "is_new": false
   },
   {
    "key": "tizilim:2026.ОК-44030",
@@ -783,7 +784,7 @@
    "category": "welltest",
    "first_seen": "2026-12-08T04:50:47+00:00",
    "repeats": 0,
-   "is_new": true
+   "is_new": false
   },
   {
    "key": "zakup:4:17946627-1",
@@ -807,7 +808,7 @@
    "category": "eqp",
    "first_seen": "2026-12-06T08:09:36+00:00",
    "repeats": 4,
-   "is_new": true
+   "is_new": false
   },
   {
    "key": "zakup:3:1258594",
@@ -834,7 +835,7 @@
    "category": "epc",
    "first_seen": "2026-12-06T08:09:36+00:00",
    "repeats": 0,
-   "is_new": true
+   "is_new": false
   },
   {
    "key": "tizilim:2026.ОК-43887",
@@ -862,7 +863,7 @@
    "category": "integrated",
    "first_seen": "2026-12-08T04:50:47+00:00",
    "repeats": 0,
-   "is_new": true
+   "is_new": false
   },
   {
    "key": "tizilim:2026.ОК-43630",
@@ -890,7 +891,7 @@
    "category": "cased",
    "first_seen": "2026-12-08T04:50:47+00:00",
    "repeats": 0,
-   "is_new": true
+   "is_new": false
   },
   {
    "key": "zakup:3:1264414",
@@ -915,7 +916,7 @@
    "category": "epc",
    "first_seen": "2026-12-06T08:09:36+00:00",
    "repeats": 1,
-   "is_new": true
+   "is_new": false
   },
   {
    "key": "tizilim:2026.ОК-43757",
@@ -940,7 +941,7 @@
    "category": "welltest",
    "first_seen": "2026-12-08T04:50:47+00:00",
    "repeats": 0,
-   "is_new": true
+   "is_new": false
   },
   {
    "key": "zakup:3:1266804",
@@ -964,7 +965,7 @@
    "category": "cased",
    "first_seen": "2026-12-08T04:50:47+00:00",
    "repeats": 3,
-   "is_new": true
+   "is_new": false
   },
   {
    "key": "zakup:3:1266428",
@@ -991,7 +992,7 @@
    "category": "openhole",
    "first_seen": "2026-12-08T04:50:47+00:00",
    "repeats": 0,
-   "is_new": true
+   "is_new": false
   },
   {
    "key": "tizilim:2026.ОК-43363",
@@ -1016,7 +1017,7 @@
    "category": "welltest",
    "first_seen": "2026-12-08T04:50:47+00:00",
    "repeats": 0,
-   "is_new": true
+   "is_new": false
   },
   {
    "key": "tizilim:2026.ОИ-43333",
@@ -1043,7 +1044,7 @@
    "category": "mudlog",
    "first_seen": "2026-12-08T04:50:47+00:00",
    "repeats": 0,
-   "is_new": true
+   "is_new": false
   },
   {
    "key": "tizilim:2026.ОК-42992",
@@ -1072,7 +1073,7 @@
    "category": "integrated",
    "first_seen": "2026-12-08T04:50:47+00:00",
    "repeats": 0,
-   "is_new": true
+   "is_new": false
   },
   {
    "key": "tizilim:2026.ОК-42922",
@@ -1099,7 +1100,7 @@
    "category": "integrated",
    "first_seen": "2026-12-08T04:50:47+00:00",
    "repeats": 0,
-   "is_new": true
+   "is_new": false
   },
   {
    "key": "tizilim:2026.ОК-43078",
@@ -1127,7 +1128,7 @@
    "category": "openhole",
    "first_seen": "2026-12-08T04:50:47+00:00",
    "repeats": 0,
-   "is_new": true
+   "is_new": false
   },
   {
    "key": "tizilim:2026.ОК-42830",
@@ -1153,7 +1154,7 @@
    "category": "mudlog",
    "first_seen": "2026-12-08T04:50:47+00:00",
    "repeats": 0,
-   "is_new": true
+   "is_new": false
   },
   {
    "key": "tizilim:2026.ОК-42743",
@@ -1181,7 +1182,7 @@
    "category": "cased",
    "first_seen": "2026-12-08T04:50:47+00:00",
    "repeats": 0,
-   "is_new": true
+   "is_new": false
   },
   {
    "key": "tizilim:2026.ОК-42809",
@@ -1207,7 +1208,7 @@
    "category": "cased",
    "first_seen": "2026-12-08T04:50:47+00:00",
    "repeats": 1,
-   "is_new": true
+   "is_new": false
   },
   {
    "key": "tizilim:2026.ОК-42267",
@@ -1233,7 +1234,7 @@
    "category": "welltest",
    "first_seen": "2026-12-08T04:50:47+00:00",
    "repeats": 0,
-   "is_new": true
+   "is_new": false
   },
   {
    "key": "tizilim:2026.ОК-42197",
@@ -1259,7 +1260,7 @@
    "category": "cased",
    "first_seen": "2026-12-08T04:50:47+00:00",
    "repeats": 0,
-   "is_new": true
+   "is_new": false
   },
   {
    "key": "tizilim:2026.ОИ-42355",
@@ -1284,7 +1285,7 @@
    "category": "mudlog",
    "first_seen": "2026-12-08T04:50:47+00:00",
    "repeats": 1,
-   "is_new": true
+   "is_new": false
   },
   {
    "key": "zakup:3:1261588",
@@ -1308,7 +1309,7 @@
    "category": "svc",
    "first_seen": "2026-12-06T08:09:36+00:00",
    "repeats": 0,
-   "is_new": true
+   "is_new": false
   },
   {
    "key": "zakup:3:1260684",
@@ -1332,7 +1333,7 @@
    "category": "cased",
    "first_seen": "2026-12-08T04:50:47+00:00",
    "repeats": 1,
-   "is_new": true
+   "is_new": false
   },
   {
    "key": "zakup:3:1264007",
@@ -1357,7 +1358,7 @@
    "category": "svc",
    "first_seen": "2026-12-06T08:09:36+00:00",
    "repeats": 1,
-   "is_new": true
+   "is_new": false
   },
   {
    "key": "tizilim:2026.ОИ-42086",
@@ -1384,7 +1385,7 @@
    "category": "openhole",
    "first_seen": "2026-12-08T04:50:47+00:00",
    "repeats": 2,
-   "is_new": true
+   "is_new": false
   },
   {
    "key": "zakup:3:1262168",
@@ -1409,7 +1410,7 @@
    "category": "openhole",
    "first_seen": "2026-12-08T04:50:47+00:00",
    "repeats": 1,
-   "is_new": true
+   "is_new": false
   },
   {
    "key": "tizilim:2026.ОК-41780",
@@ -1435,7 +1436,7 @@
    "category": "mudlog",
    "first_seen": "2026-12-08T04:50:47+00:00",
    "repeats": 0,
-   "is_new": true
+   "is_new": false
   },
   {
    "key": "tizilim:2026.ОК-41730",
@@ -1462,7 +1463,7 @@
    "category": "cased",
    "first_seen": "2026-12-08T04:50:47+00:00",
    "repeats": 3,
-   "is_new": true
+   "is_new": false
   },
   {
    "key": "tizilim:2026.ОК-41681",
@@ -1488,7 +1489,7 @@
    "category": "welltest",
    "first_seen": "2026-12-08T04:50:47+00:00",
    "repeats": 0,
-   "is_new": true
+   "is_new": false
   },
   {
    "key": "tizilim:2026.ОИ-41698",
@@ -1514,7 +1515,7 @@
    "category": "mudlog",
    "first_seen": "2026-12-08T04:50:47+00:00",
    "repeats": 0,
-   "is_new": true
+   "is_new": false
   },
   {
    "key": "tizilim:2026.ОКП-41624",
@@ -1538,10 +1539,10 @@
    ],
    "link": null,
    "sector": "well_logging",
-   "category": "eqp",
+   "category": "cased",
    "first_seen": "2026-12-08T04:50:47+00:00",
    "repeats": 2,
-   "is_new": true
+   "is_new": false
   },
   {
    "key": "zakup:3:1260677",
@@ -1565,7 +1566,7 @@
    "category": "other",
    "first_seen": "2026-12-06T08:09:36+00:00",
    "repeats": 0,
-   "is_new": true
+   "is_new": false
   },
   {
    "key": "tizilim:2026.ОК-41387",
@@ -1592,7 +1593,7 @@
    "category": "cased",
    "first_seen": "2026-12-08T04:50:47+00:00",
    "repeats": 0,
-   "is_new": true
+   "is_new": false
   },
   {
    "key": "tizilim:2026.ОК-41354",
@@ -1619,7 +1620,7 @@
    "category": "cased",
    "first_seen": "2026-12-08T04:50:47+00:00",
    "repeats": 0,
-   "is_new": true
+   "is_new": false
   },
   {
    "key": "tizilim:2026.ОИ-41163",
@@ -1645,7 +1646,7 @@
    "category": "mudlog",
    "first_seen": "2026-12-08T04:50:47+00:00",
    "repeats": 0,
-   "is_new": true
+   "is_new": false
   },
   {
    "key": "tizilim:2026.ОИ-41110",
@@ -1671,7 +1672,7 @@
    "category": "openhole",
    "first_seen": "2026-12-08T04:50:47+00:00",
    "repeats": 0,
-   "is_new": true
+   "is_new": false
   },
   {
    "key": "tizilim:2026.ОК-40911",
@@ -1697,7 +1698,7 @@
    "category": "openhole",
    "first_seen": "2026-12-08T04:50:47+00:00",
    "repeats": 0,
-   "is_new": true
+   "is_new": false
   },
   {
    "key": "tizilim:2026.ОК-36843 (П)",
@@ -1724,7 +1725,7 @@
    "category": "welltest",
    "first_seen": "2026-12-08T04:50:47+00:00",
    "repeats": 3,
-   "is_new": true
+   "is_new": false
   },
   {
    "key": "tizilim:2026.ОКП-40498",
@@ -1751,7 +1752,7 @@
    "category": "welltest",
    "first_seen": "2026-12-08T04:50:47+00:00",
    "repeats": 0,
-   "is_new": true
+   "is_new": false
   },
   {
    "key": "zakup:3:1254888",
@@ -1777,7 +1778,7 @@
    "category": "study",
    "first_seen": "2026-12-06T08:09:36+00:00",
    "repeats": 0,
-   "is_new": true
+   "is_new": false
   },
   {
    "key": "tizilim:2026.ОИ-40247",
@@ -1804,7 +1805,7 @@
    "category": "openhole",
    "first_seen": "2026-12-08T04:50:47+00:00",
    "repeats": 0,
-   "is_new": true
+   "is_new": false
   },
   {
    "key": "tizilim:2026.ОКП-40056",
@@ -1833,7 +1834,7 @@
    "category": "cased",
    "first_seen": "2026-12-08T04:50:47+00:00",
    "repeats": 0,
-   "is_new": true
+   "is_new": false
   },
   {
    "key": "zakup:3:1258392",
@@ -1859,7 +1860,7 @@
    "category": "study",
    "first_seen": "2026-12-06T08:09:36+00:00",
    "repeats": 0,
-   "is_new": true
+   "is_new": false
   },
   {
    "key": "tizilim:2026.ОИ-39208",
@@ -1885,7 +1886,7 @@
    "category": "openhole",
    "first_seen": "2026-12-08T04:50:47+00:00",
    "repeats": 1,
-   "is_new": true
+   "is_new": false
   },
   {
    "key": "tizilim:2026.ОИ-39247",
@@ -1911,7 +1912,7 @@
    "category": "mudlog",
    "first_seen": "2026-12-08T04:50:47+00:00",
    "repeats": 0,
-   "is_new": true
+   "is_new": false
   },
   {
    "key": "tizilim:2026.ОК-38973",
@@ -1939,7 +1940,7 @@
    "category": "openhole",
    "first_seen": "2026-12-08T04:50:47+00:00",
    "repeats": 0,
-   "is_new": true
+   "is_new": false
   },
   {
    "key": "tizilim:2026.ОК-39061",
@@ -1966,7 +1967,7 @@
    "category": "openhole",
    "first_seen": "2026-12-08T04:50:47+00:00",
    "repeats": 0,
-   "is_new": true
+   "is_new": false
   },
   {
    "key": "tizilim:2026.ОК-39014",
@@ -1992,7 +1993,7 @@
    "category": "mudlog",
    "first_seen": "2026-12-08T04:50:47+00:00",
    "repeats": 0,
-   "is_new": true
+   "is_new": false
   },
   {
    "key": "zakup:3:1251361",
@@ -2018,7 +2019,7 @@
    "category": "openhole",
    "first_seen": "2026-12-08T04:50:47+00:00",
    "repeats": 0,
-   "is_new": true
+   "is_new": false
   },
   {
    "key": "tizilim:2026.ОИ-38261",
@@ -2042,7 +2043,7 @@
    "category": "openhole",
    "first_seen": "2026-12-08T04:50:47+00:00",
    "repeats": 0,
-   "is_new": true
+   "is_new": false
   },
   {
    "key": "zakup:3:1251632",
@@ -2065,7 +2066,7 @@
    "category": "openhole",
    "first_seen": "2026-12-08T04:50:47+00:00",
    "repeats": 0,
-   "is_new": true
+   "is_new": false
   },
   {
    "key": "tizilim:2026.ОК-37884",
@@ -2093,7 +2094,7 @@
    "category": "openhole",
    "first_seen": "2026-12-08T04:50:47+00:00",
    "repeats": 0,
-   "is_new": true
+   "is_new": false
   },
   {
    "key": "tizilim:2026.ОК-37649",
@@ -2120,7 +2121,7 @@
    "category": "openhole",
    "first_seen": "2026-12-08T04:50:47+00:00",
    "repeats": 0,
-   "is_new": true
+   "is_new": false
   },
   {
    "key": "tizilim:2026.ОК-37608",
@@ -2146,7 +2147,7 @@
    "category": "welltest",
    "first_seen": "2026-12-08T04:50:47+00:00",
    "repeats": 0,
-   "is_new": true
+   "is_new": false
   },
   {
    "key": "tizilim:2026.ОИ-37641",
@@ -2171,7 +2172,7 @@
    "category": "openhole",
    "first_seen": "2026-12-08T04:50:47+00:00",
    "repeats": 1,
-   "is_new": true
+   "is_new": false
   },
   {
    "key": "tizilim:2026.ОИ-37146",
@@ -2201,7 +2202,7 @@
    "category": "integrated",
    "first_seen": "2026-12-08T04:50:47+00:00",
    "repeats": 0,
-   "is_new": true
+   "is_new": false
   },
   {
    "key": "zakup:3:1250182",
@@ -2224,7 +2225,7 @@
    "category": "eqp",
    "first_seen": "2026-12-08T04:50:47+00:00",
    "repeats": 0,
-   "is_new": true
+   "is_new": false
   },
   {
    "key": "tizilim:2026.ОКП-36446",
@@ -2248,10 +2249,10 @@
    ],
    "link": null,
    "sector": "well_logging",
-   "category": "eqp",
+   "category": "cased",
    "first_seen": "2026-12-08T04:50:47+00:00",
    "repeats": 0,
-   "is_new": true
+   "is_new": false
   },
   {
    "key": "zakup:3:1248257",
@@ -2275,7 +2276,7 @@
    "category": "study",
    "first_seen": "2026-12-06T08:09:36+00:00",
    "repeats": 1,
-   "is_new": true
+   "is_new": false
   },
   {
    "key": "tizilim:2026.ОКП-36023",
@@ -2303,7 +2304,7 @@
    "category": "cased",
    "first_seen": "2026-12-08T04:50:47+00:00",
    "repeats": 0,
-   "is_new": true
+   "is_new": false
   },
   {
    "key": "zakup:3:1243302",
@@ -2328,7 +2329,7 @@
    "category": "other",
    "first_seen": "2026-12-06T08:09:36+00:00",
    "repeats": 0,
-   "is_new": true
+   "is_new": false
   },
   {
    "key": "tizilim:2026.ОИ-36074",
@@ -2355,7 +2356,7 @@
    "category": "cased",
    "first_seen": "2026-12-08T04:50:47+00:00",
    "repeats": 1,
-   "is_new": true
+   "is_new": false
   },
   {
    "key": "tizilim:2026.ОИ-36001",
@@ -2380,7 +2381,7 @@
    "category": "welltest",
    "first_seen": "2026-12-08T04:50:47+00:00",
    "repeats": 1,
-   "is_new": true
+   "is_new": false
   },
   {
    "key": "tizilim:2026.ОК-35898",
@@ -2407,7 +2408,7 @@
    "category": "cased",
    "first_seen": "2026-12-08T04:50:47+00:00",
    "repeats": 0,
-   "is_new": true
+   "is_new": false
   },
   {
    "key": "tizilim:2026.ОК-35654",
@@ -2433,7 +2434,7 @@
    "category": "cased",
    "first_seen": "2026-12-08T04:50:47+00:00",
    "repeats": 2,
-   "is_new": true
+   "is_new": false
   },
   {
    "key": "tizilim:2026.ОИ-35647",
@@ -2461,7 +2462,7 @@
    "category": "cased",
    "first_seen": "2026-12-08T04:50:47+00:00",
    "repeats": 0,
-   "is_new": true
+   "is_new": false
   },
   {
    "key": "tizilim:2026.ОИ-35432",
@@ -2488,7 +2489,7 @@
    "category": "openhole",
    "first_seen": "2026-12-08T04:50:47+00:00",
    "repeats": 1,
-   "is_new": true
+   "is_new": false
   },
   {
    "key": "zakup:3:1243188",
@@ -2512,7 +2513,7 @@
    "category": "epc",
    "first_seen": "2026-12-06T08:09:36+00:00",
    "repeats": 0,
-   "is_new": true
+   "is_new": false
   },
   {
    "key": "tizilim:2026.ОИ-34847",
@@ -2537,7 +2538,7 @@
    "category": "cased",
    "first_seen": "2026-12-08T04:50:47+00:00",
    "repeats": 1,
-   "is_new": true
+   "is_new": false
   },
   {
    "key": "zakup:3:1239366",
@@ -2562,7 +2563,7 @@
    "category": "openhole",
    "first_seen": "2026-12-08T04:50:47+00:00",
    "repeats": 0,
-   "is_new": true
+   "is_new": false
   },
   {
    "key": "zakup:3:1240175",
@@ -2585,10 +2586,10 @@
    ],
    "link": null,
    "sector": "well_logging",
-   "category": "eqp",
+   "category": "openhole",
    "first_seen": "2026-12-08T04:50:47+00:00",
    "repeats": 0,
-   "is_new": true
+   "is_new": false
   },
   {
    "key": "zakup:3:1239906",
@@ -2615,7 +2616,7 @@
    "category": "openhole",
    "first_seen": "2026-12-08T04:50:47+00:00",
    "repeats": 0,
-   "is_new": true
+   "is_new": false
   },
   {
    "key": "tizilim:2026.ОК-34051",
@@ -2642,7 +2643,7 @@
    "category": "openhole",
    "first_seen": "2026-12-08T04:50:47+00:00",
    "repeats": 0,
-   "is_new": true
+   "is_new": false
   },
   {
    "key": "tizilim:2026.ОИ-33655",
@@ -2668,7 +2669,7 @@
    "category": "openhole",
    "first_seen": "2026-12-08T04:50:47+00:00",
    "repeats": 2,
-   "is_new": true
+   "is_new": false
   },
   {
    "key": "tizilim:2026.ОИ-33649",
@@ -2694,7 +2695,7 @@
    "category": "openhole",
    "first_seen": "2026-12-08T04:50:47+00:00",
    "repeats": 2,
-   "is_new": true
+   "is_new": false
   },
   {
    "key": "tizilim:2026.ОИ-33652",
@@ -2719,7 +2720,7 @@
    "category": "mudlog",
    "first_seen": "2026-12-08T04:50:47+00:00",
    "repeats": 0,
-   "is_new": true
+   "is_new": false
   },
   {
    "key": "tizilim:2026.ОИ-33510",
@@ -2748,7 +2749,7 @@
    "category": "integrated",
    "first_seen": "2026-12-08T04:50:47+00:00",
    "repeats": 0,
-   "is_new": true
+   "is_new": false
   },
   {
    "key": "tizilim:2026.ОИ-33505",
@@ -2773,7 +2774,7 @@
    "category": "openhole",
    "first_seen": "2026-12-08T04:50:47+00:00",
    "repeats": 0,
-   "is_new": true
+   "is_new": false
   },
   {
    "key": "zakup:3:1235137",
@@ -2796,7 +2797,7 @@
    "category": "eqp",
    "first_seen": "2026-12-08T04:50:47+00:00",
    "repeats": 0,
-   "is_new": true
+   "is_new": false
   },
   {
    "key": "tizilim:2026.ОИ-33358",
@@ -2822,7 +2823,7 @@
    "category": "mudlog",
    "first_seen": "2026-12-08T04:50:47+00:00",
    "repeats": 0,
-   "is_new": true
+   "is_new": false
   },
   {
    "key": "tizilim:2026.ОК-33123",
@@ -2847,7 +2848,7 @@
    "category": "openhole",
    "first_seen": "2026-12-08T04:50:47+00:00",
    "repeats": 0,
-   "is_new": true
+   "is_new": false
   },
   {
    "key": "tizilim:2026.ОИ-32703",
@@ -2873,7 +2874,7 @@
    "category": "openhole",
    "first_seen": "2026-12-08T04:50:47+00:00",
    "repeats": 0,
-   "is_new": true
+   "is_new": false
   },
   {
    "key": "tizilim:2026.ОК-32363",
@@ -2899,7 +2900,7 @@
    "category": "openhole",
    "first_seen": "2026-12-08T04:50:47+00:00",
    "repeats": 1,
-   "is_new": true
+   "is_new": false
   },
   {
    "key": "tizilim:2026.ОИ-31481",
@@ -2929,7 +2930,7 @@
    "category": "cased",
    "first_seen": "2026-12-08T04:50:47+00:00",
    "repeats": 0,
-   "is_new": true
+   "is_new": false
   },
   {
    "key": "tizilim:2026.ОИ-31491",
@@ -2956,7 +2957,7 @@
    "category": "mudlog",
    "first_seen": "2026-12-08T04:50:47+00:00",
    "repeats": 0,
-   "is_new": true
+   "is_new": false
   },
   {
    "key": "tizilim:2026.ОИ-31536",
@@ -2978,10 +2979,10 @@
    ],
    "link": null,
    "sector": "well_logging",
-   "category": "eqp",
+   "category": "welltest",
    "first_seen": "2026-12-08T04:50:47+00:00",
    "repeats": 3,
-   "is_new": true
+   "is_new": false
   },
   {
    "key": "zakup:3:1233241",
@@ -3005,7 +3006,7 @@
    "category": "openhole",
    "first_seen": "2026-12-08T04:50:47+00:00",
    "repeats": 0,
-   "is_new": true
+   "is_new": false
   },
   {
    "key": "tizilim:2026.ОИ-30877",
@@ -3031,7 +3032,7 @@
    "category": "cased",
    "first_seen": "2026-12-08T04:50:47+00:00",
    "repeats": 1,
-   "is_new": true
+   "is_new": false
   },
   {
    "key": "tizilim:2026.ОИ-30556",
@@ -3058,7 +3059,7 @@
    "category": "openhole",
    "first_seen": "2026-12-08T04:50:47+00:00",
    "repeats": 0,
-   "is_new": true
+   "is_new": false
   },
   {
    "key": "zakup:3:1221063",
@@ -3083,7 +3084,7 @@
    "category": "interp",
    "first_seen": "2026-12-08T04:50:47+00:00",
    "repeats": 0,
-   "is_new": true
+   "is_new": false
   },
   {
    "key": "zakup:3:1226456",
@@ -3107,7 +3108,7 @@
    "category": "openhole",
    "first_seen": "2026-12-08T04:50:47+00:00",
    "repeats": 0,
-   "is_new": true
+   "is_new": false
   },
   {
    "key": "zakup:3:1226460",
@@ -3131,7 +3132,7 @@
    "category": "openhole",
    "first_seen": "2026-12-08T04:50:47+00:00",
    "repeats": 0,
-   "is_new": true
+   "is_new": false
   },
   {
    "key": "tizilim:2026.ОК-29954",
@@ -3160,7 +3161,7 @@
    "category": "openhole",
    "first_seen": "2026-12-08T04:50:47+00:00",
    "repeats": 1,
-   "is_new": true
+   "is_new": false
   },
   {
    "key": "tizilim:2026.ОКП-30006",
@@ -3186,7 +3187,7 @@
    "category": "eqp",
    "first_seen": "2026-12-08T04:50:47+00:00",
    "repeats": 1,
-   "is_new": true
+   "is_new": false
   },
   {
    "key": "zakup:3:1226684",
@@ -3210,7 +3211,7 @@
    "category": "openhole",
    "first_seen": "2026-12-08T04:50:47+00:00",
    "repeats": 1,
-   "is_new": true
+   "is_new": false
   },
   {
    "key": "tizilim:2026.ОИ-29901",
@@ -3236,7 +3237,7 @@
    "category": "welltest",
    "first_seen": "2026-12-08T04:50:47+00:00",
    "repeats": 2,
-   "is_new": true
+   "is_new": false
   },
   {
    "key": "tizilim:2026.ОК-29610",
@@ -3263,7 +3264,7 @@
    "category": "welltest",
    "first_seen": "2026-12-08T04:50:47+00:00",
    "repeats": 0,
-   "is_new": true
+   "is_new": false
   },
   {
    "key": "tizilim:2026.ОКП-29374",
@@ -3290,7 +3291,7 @@
    "category": "openhole",
    "first_seen": "2026-12-08T04:50:47+00:00",
    "repeats": 0,
-   "is_new": true
+   "is_new": false
   },
   {
    "key": "tizilim:2026.ОКП-29372",
@@ -3316,7 +3317,7 @@
    "category": "openhole",
    "first_seen": "2026-12-08T04:50:47+00:00",
    "repeats": 0,
-   "is_new": true
+   "is_new": false
   },
   {
    "key": "tizilim:2026.ОКП-29356",
@@ -3341,7 +3342,7 @@
    "category": "cased",
    "first_seen": "2026-12-08T04:50:47+00:00",
    "repeats": 0,
-   "is_new": true
+   "is_new": false
   },
   {
    "key": "tizilim:2026.ОК-29183",
@@ -3370,7 +3371,7 @@
    "category": "integrated",
    "first_seen": "2026-12-08T04:50:47+00:00",
    "repeats": 0,
-   "is_new": true
+   "is_new": false
   },
   {
    "key": "tizilim:2026.ОИ-29344",
@@ -3397,7 +3398,7 @@
    "category": "cased",
    "first_seen": "2026-12-08T04:50:47+00:00",
    "repeats": 1,
-   "is_new": true
+   "is_new": false
   },
   {
    "key": "tizilim:2026.ОК-29309",
@@ -3421,10 +3422,10 @@
    ],
    "link": null,
    "sector": "well_logging",
-   "category": "openhole",
+   "category": "cased",
    "first_seen": "2026-12-08T04:50:47+00:00",
    "repeats": 0,
-   "is_new": true
+   "is_new": false
   },
   {
    "key": "tizilim:2026.ОКП-29213",
@@ -3450,7 +3451,7 @@
    "category": "openhole",
    "first_seen": "2026-12-08T04:50:47+00:00",
    "repeats": 0,
-   "is_new": true
+   "is_new": false
   },
   {
    "key": "tizilim:2026.ОКП-29223",
@@ -3476,7 +3477,7 @@
    "category": "openhole",
    "first_seen": "2026-12-08T04:50:47+00:00",
    "repeats": 0,
-   "is_new": true
+   "is_new": false
   },
   {
    "key": "tizilim:2026.ОКП-29233",
@@ -3501,7 +3502,7 @@
    "category": "cased",
    "first_seen": "2026-12-08T04:50:47+00:00",
    "repeats": 1,
-   "is_new": true
+   "is_new": false
   },
   {
    "key": "tizilim:2026.ОК-29191",
@@ -3527,7 +3528,7 @@
    "category": "mudlog",
    "first_seen": "2026-12-08T04:50:47+00:00",
    "repeats": 0,
-   "is_new": true
+   "is_new": false
   },
   {
    "key": "tizilim:2026.ОК-29011",
@@ -3556,7 +3557,7 @@
    "category": "cased",
    "first_seen": "2026-12-08T04:50:47+00:00",
    "repeats": 0,
-   "is_new": true
+   "is_new": false
   },
   {
    "key": "tizilim:2026.ОК-28980",
@@ -3584,7 +3585,7 @@
    "category": "cased",
    "first_seen": "2026-12-08T04:50:47+00:00",
    "repeats": 0,
-   "is_new": true
+   "is_new": false
   },
   {
    "key": "tizilim:2026.ОК-29062",
@@ -3611,7 +3612,7 @@
    "category": "cased",
    "first_seen": "2026-12-08T04:50:47+00:00",
    "repeats": 0,
-   "is_new": true
+   "is_new": false
   },
   {
    "key": "tizilim:2026.ОК-28718",
@@ -3638,7 +3639,7 @@
    "category": "cased",
    "first_seen": "2026-12-08T04:50:47+00:00",
    "repeats": 0,
-   "is_new": true
+   "is_new": false
   },
   {
    "key": "tizilim:2026.ОК-28870",
@@ -3663,7 +3664,7 @@
    "category": "welltest",
    "first_seen": "2026-12-08T04:50:47+00:00",
    "repeats": 0,
-   "is_new": true
+   "is_new": false
   },
   {
    "key": "tizilim:2026.ОИ-28737",
@@ -3689,7 +3690,7 @@
    "category": "mudlog",
    "first_seen": "2026-12-08T04:50:47+00:00",
    "repeats": 0,
-   "is_new": true
+   "is_new": false
   },
   {
    "key": "tizilim:2026.ОИ-28072",
@@ -3716,7 +3717,7 @@
    "category": "cased",
    "first_seen": "2026-12-08T04:50:47+00:00",
    "repeats": 1,
-   "is_new": true
+   "is_new": false
   },
   {
    "key": "tizilim:2026.ОИ-27575",
@@ -3745,7 +3746,7 @@
    "category": "integrated",
    "first_seen": "2026-12-08T04:50:47+00:00",
    "repeats": 0,
-   "is_new": true
+   "is_new": false
   },
   {
    "key": "tizilim:2026.ОК-27024",
@@ -3771,7 +3772,7 @@
    "category": "openhole",
    "first_seen": "2026-12-08T04:50:47+00:00",
    "repeats": 0,
-   "is_new": true
+   "is_new": false
   },
   {
    "key": "tizilim:2026.ОИ-27269",
@@ -3797,7 +3798,7 @@
    "category": "welltest",
    "first_seen": "2026-12-08T04:50:47+00:00",
    "repeats": 1,
-   "is_new": true
+   "is_new": false
   },
   {
    "key": "tizilim:2026.ОИ-27250",
@@ -3823,7 +3824,7 @@
    "category": "welltest",
    "first_seen": "2026-12-08T04:50:47+00:00",
    "repeats": 1,
-   "is_new": true
+   "is_new": false
   },
   {
    "key": "tizilim:2026.ОИ-27170",
@@ -3849,7 +3850,7 @@
    "category": "openhole",
    "first_seen": "2026-12-08T04:50:47+00:00",
    "repeats": 0,
-   "is_new": true
+   "is_new": false
   },
   {
    "key": "zakup:3:1219534",
@@ -3873,7 +3874,7 @@
    "category": "openhole",
    "first_seen": "2026-12-08T04:50:47+00:00",
    "repeats": 1,
-   "is_new": true
+   "is_new": false
   },
   {
    "key": "tizilim:2026.ОИ-26538",
@@ -3901,7 +3902,7 @@
    "category": "cased",
    "first_seen": "2026-12-08T04:50:47+00:00",
    "repeats": 1,
-   "is_new": true
+   "is_new": false
   },
   {
    "key": "tizilim:2026.ОК-26553",
@@ -3928,7 +3929,7 @@
    "category": "integrated",
    "first_seen": "2026-12-08T04:50:47+00:00",
    "repeats": 0,
-   "is_new": true
+   "is_new": false
   },
   {
    "key": "zakup:3:1209048",
@@ -3952,7 +3953,7 @@
    "category": "openhole",
    "first_seen": "2026-12-08T04:50:47+00:00",
    "repeats": 0,
-   "is_new": true
+   "is_new": false
   },
   {
    "key": "tizilim:2026.ОИ-26246",
@@ -3980,7 +3981,7 @@
    "category": "cased",
    "first_seen": "2026-12-08T04:50:47+00:00",
    "repeats": 0,
-   "is_new": true
+   "is_new": false
   },
   {
    "key": "tizilim:2026.ОИ-26240",
@@ -4008,7 +4009,7 @@
    "category": "openhole",
    "first_seen": "2026-12-08T04:50:47+00:00",
    "repeats": 0,
-   "is_new": true
+   "is_new": false
   },
   {
    "key": "zakup:3:1217374",
@@ -4033,7 +4034,7 @@
    "category": "openhole",
    "first_seen": "2026-12-08T04:50:47+00:00",
    "repeats": 1,
-   "is_new": true
+   "is_new": false
   },
   {
    "key": "tizilim:2026.ОК-25727",
@@ -4059,7 +4060,7 @@
    "category": "openhole",
    "first_seen": "2026-12-08T04:50:47+00:00",
    "repeats": 0,
-   "is_new": true
+   "is_new": false
   },
   {
    "key": "tizilim:2026.ОК-25496",
@@ -4085,7 +4086,7 @@
    "category": "cased",
    "first_seen": "2026-12-08T04:50:47+00:00",
    "repeats": 0,
-   "is_new": true
+   "is_new": false
   },
   {
    "key": "tizilim:2026.ОК-25807",
@@ -4111,7 +4112,7 @@
    "category": "welltest",
    "first_seen": "2026-12-08T04:50:47+00:00",
    "repeats": 0,
-   "is_new": true
+   "is_new": false
   },
   {
    "key": "zakup:3:1215446",
@@ -4136,7 +4137,7 @@
    "category": "welltest",
    "first_seen": "2026-12-08T04:50:47+00:00",
    "repeats": 3,
-   "is_new": true
+   "is_new": false
   },
   {
    "key": "tizilim:2026.ОК-25730",
@@ -4164,7 +4165,7 @@
    "category": "cased",
    "first_seen": "2026-12-08T04:50:47+00:00",
    "repeats": 0,
-   "is_new": true
+   "is_new": false
   },
   {
    "key": "tizilim:2026.ОК-25707",
@@ -4190,7 +4191,7 @@
    "category": "welltest",
    "first_seen": "2026-12-08T04:50:47+00:00",
    "repeats": 0,
-   "is_new": true
+   "is_new": false
   },
   {
    "key": "tizilim:2026.ОК-25434",
@@ -4216,7 +4217,7 @@
    "category": "welltest",
    "first_seen": "2026-12-08T04:50:47+00:00",
    "repeats": 0,
-   "is_new": true
+   "is_new": false
   },
   {
    "key": "tizilim:2026.ОК-25005",
@@ -4242,7 +4243,7 @@
    "category": "openhole",
    "first_seen": "2026-12-08T04:50:47+00:00",
    "repeats": 0,
-   "is_new": true
+   "is_new": false
   },
   {
    "key": "tizilim:2026.ОИ-25226",
@@ -4268,7 +4269,7 @@
    "category": "welltest",
    "first_seen": "2026-12-08T04:50:47+00:00",
    "repeats": 0,
-   "is_new": true
+   "is_new": false
   },
   {
    "key": "tizilim:2026.ОИ-25250",
@@ -4291,10 +4292,10 @@
    ],
    "link": null,
    "sector": "well_logging",
-   "category": "openhole",
+   "category": "cased",
    "first_seen": "2026-12-08T04:50:47+00:00",
    "repeats": 0,
-   "is_new": true
+   "is_new": false
   },
   {
    "key": "tizilim:2026.ОИ-25108",
@@ -4320,7 +4321,7 @@
    "category": "openhole",
    "first_seen": "2026-12-08T04:50:47+00:00",
    "repeats": 1,
-   "is_new": true
+   "is_new": false
   },
   {
    "key": "tizilim:2026.ОК-24991",
@@ -4347,7 +4348,7 @@
    "category": "mudlog",
    "first_seen": "2026-12-08T04:50:47+00:00",
    "repeats": 0,
-   "is_new": true
+   "is_new": false
   },
   {
    "key": "tizilim:2026.ОИ-24250",
@@ -4373,7 +4374,7 @@
    "category": "welltest",
    "first_seen": "2026-12-08T04:50:47+00:00",
    "repeats": 1,
-   "is_new": true
+   "is_new": false
   },
   {
    "key": "tizilim:2026.ОК-23546",
@@ -4399,7 +4400,7 @@
    "category": "welltest",
    "first_seen": "2026-12-08T04:50:47+00:00",
    "repeats": 0,
-   "is_new": true
+   "is_new": false
   },
   {
    "key": "tizilim:2026.ОК-23298",
@@ -4426,7 +4427,7 @@
    "category": "openhole",
    "first_seen": "2026-12-08T04:50:47+00:00",
    "repeats": 0,
-   "is_new": true
+   "is_new": false
   },
   {
    "key": "tizilim:2026.ОК-20400 (П)",
@@ -4452,7 +4453,7 @@
    "category": "integrated",
    "first_seen": "2026-12-08T04:50:47+00:00",
    "repeats": 1,
-   "is_new": true
+   "is_new": false
   },
   {
    "key": "tizilim:2026.ОК-23345",
@@ -4477,7 +4478,7 @@
    "category": "welltest",
    "first_seen": "2026-12-08T04:50:47+00:00",
    "repeats": 0,
-   "is_new": true
+   "is_new": false
   },
   {
    "key": "tizilim:2026.ОКП-22696",
@@ -4506,7 +4507,7 @@
    "category": "integrated",
    "first_seen": "2026-12-08T04:50:47+00:00",
    "repeats": 0,
-   "is_new": true
+   "is_new": false
   },
   {
    "key": "tizilim:2026.ОК-22860",
@@ -4535,7 +4536,7 @@
    "category": "integrated",
    "first_seen": "2026-12-08T04:50:47+00:00",
    "repeats": 0,
-   "is_new": true
+   "is_new": false
   },
   {
    "key": "tizilim:2026.ОК-22426",
@@ -4560,7 +4561,7 @@
    "category": "welltest",
    "first_seen": "2026-12-08T04:50:47+00:00",
    "repeats": 0,
-   "is_new": true
+   "is_new": false
   },
   {
    "key": "tizilim:2026.ОИ-22073",
@@ -4589,7 +4590,7 @@
    "category": "integrated",
    "first_seen": "2026-12-08T04:50:47+00:00",
    "repeats": 0,
-   "is_new": true
+   "is_new": false
   },
   {
    "key": "tizilim:2026.ОКП-21853",
@@ -4616,7 +4617,7 @@
    "category": "integrated",
    "first_seen": "2026-12-08T04:50:47+00:00",
    "repeats": 0,
-   "is_new": true
+   "is_new": false
   },
   {
    "key": "zakup:3:1166876",
@@ -4642,7 +4643,7 @@
    "category": "cased",
    "first_seen": "2026-12-08T04:50:47+00:00",
    "repeats": 0,
-   "is_new": true
+   "is_new": false
   },
   {
    "key": "tizilim:2026.ОИ-21101",
@@ -4670,7 +4671,7 @@
    "category": "cased",
    "first_seen": "2026-12-08T04:50:47+00:00",
    "repeats": 1,
-   "is_new": true
+   "is_new": false
   },
   {
    "key": "tizilim:2026.ОК-20754",
@@ -4696,7 +4697,7 @@
    "category": "cased",
    "first_seen": "2026-12-08T04:50:47+00:00",
    "repeats": 0,
-   "is_new": true
+   "is_new": false
   },
   {
    "key": "tizilim:2026.ОКП-20638",
@@ -4721,7 +4722,7 @@
    "category": "mudlog",
    "first_seen": "2026-12-08T04:50:47+00:00",
    "repeats": 0,
-   "is_new": true
+   "is_new": false
   },
   {
    "key": "tizilim:2026.ОК-20111",
@@ -4748,7 +4749,7 @@
    "category": "interp",
    "first_seen": "2026-12-08T04:50:47+00:00",
    "repeats": 0,
-   "is_new": true
+   "is_new": false
   },
   {
    "key": "zakup:3:1199530",
@@ -4772,7 +4773,7 @@
    "category": "openhole",
    "first_seen": "2026-12-08T04:50:47+00:00",
    "repeats": 0,
-   "is_new": true
+   "is_new": false
   },
   {
    "key": "tizilim:2026.ОИ-20081",
@@ -4798,7 +4799,7 @@
    "category": "integrated",
    "first_seen": "2026-12-08T04:50:47+00:00",
    "repeats": 1,
-   "is_new": true
+   "is_new": false
   },
   {
    "key": "tizilim:2026.ОКП-20179",
@@ -4824,7 +4825,7 @@
    "category": "cased",
    "first_seen": "2026-12-08T04:50:47+00:00",
    "repeats": 0,
-   "is_new": true
+   "is_new": false
   },
   {
    "key": "tizilim:2026.ОК-19863",
@@ -4852,7 +4853,7 @@
    "category": "integrated",
    "first_seen": "2026-12-08T04:50:47+00:00",
    "repeats": 0,
-   "is_new": true
+   "is_new": false
   },
   {
    "key": "tizilim:2026.ОИ-19629",
@@ -4876,10 +4877,10 @@
    ],
    "link": null,
    "sector": "well_logging",
-   "category": "eqp",
+   "category": "integrated",
    "first_seen": "2026-12-08T04:50:47+00:00",
    "repeats": 1,
-   "is_new": true
+   "is_new": false
   },
   {
    "key": "tizilim:2026.ОКП-19242",
@@ -4906,7 +4907,7 @@
    "category": "integrated",
    "first_seen": "2026-12-08T04:50:47+00:00",
    "repeats": 0,
-   "is_new": true
+   "is_new": false
   },
   {
    "key": "zakup:3:1197405",
@@ -4931,7 +4932,7 @@
    "category": "openhole",
    "first_seen": "2026-12-08T04:50:47+00:00",
    "repeats": 0,
-   "is_new": true
+   "is_new": false
   },
   {
    "key": "tizilim:2026.ОКП-19133",
@@ -4958,7 +4959,7 @@
    "category": "integrated",
    "first_seen": "2026-12-08T04:50:47+00:00",
    "repeats": 0,
-   "is_new": true
+   "is_new": false
   },
   {
    "key": "tizilim:2026.ОК-18753",
@@ -4984,7 +4985,7 @@
    "category": "welltest",
    "first_seen": "2026-12-08T04:50:47+00:00",
    "repeats": 0,
-   "is_new": true
+   "is_new": false
   },
   {
    "key": "tizilim:2026.ОИ-18180",
@@ -5010,7 +5011,7 @@
    "category": "welltest",
    "first_seen": "2026-12-08T04:50:47+00:00",
    "repeats": 1,
-   "is_new": true
+   "is_new": false
   },
   {
    "key": "tizilim:2026.ОК-17408",
@@ -5038,7 +5039,7 @@
    "category": "openhole",
    "first_seen": "2026-12-08T04:50:47+00:00",
    "repeats": 0,
-   "is_new": true
+   "is_new": false
   },
   {
    "key": "tizilim:2026.ОИ-17667",
@@ -5064,7 +5065,7 @@
    "category": "openhole",
    "first_seen": "2026-12-08T04:50:47+00:00",
    "repeats": 1,
-   "is_new": true
+   "is_new": false
   },
   {
    "key": "tizilim:2026.ОК-17448",
@@ -5092,7 +5093,7 @@
    "category": "cased",
    "first_seen": "2026-12-08T04:50:47+00:00",
    "repeats": 0,
-   "is_new": true
+   "is_new": false
   },
   {
    "key": "tizilim:2026.ОКП-17322",
@@ -5119,7 +5120,7 @@
    "category": "mudlog",
    "first_seen": "2026-12-08T04:50:47+00:00",
    "repeats": 0,
-   "is_new": true
+   "is_new": false
   },
   {
    "key": "tizilim:2026.ОК-17511",
@@ -5145,7 +5146,7 @@
    "category": "welltest",
    "first_seen": "2026-12-08T04:50:47+00:00",
    "repeats": 0,
-   "is_new": true
+   "is_new": false
   },
   {
    "key": "tizilim:2026.ОК-17231",
@@ -5172,7 +5173,7 @@
    "category": "openhole",
    "first_seen": "2026-12-08T04:50:47+00:00",
    "repeats": 0,
-   "is_new": true
+   "is_new": false
   },
   {
    "key": "tizilim:2026.ОКП-16860",
@@ -5198,7 +5199,7 @@
    "category": "welltest",
    "first_seen": "2026-12-08T04:50:47+00:00",
    "repeats": 0,
-   "is_new": true
+   "is_new": false
   },
   {
    "key": "tizilim:2026.ОИ-16853",
@@ -5226,7 +5227,7 @@
    "category": "openhole",
    "first_seen": "2026-12-08T04:50:47+00:00",
    "repeats": 1,
-   "is_new": true
+   "is_new": false
   },
   {
    "key": "tizilim:2026.ОКП-16284",
@@ -5253,7 +5254,7 @@
    "category": "welltest",
    "first_seen": "2026-12-08T04:50:47+00:00",
    "repeats": 0,
-   "is_new": true
+   "is_new": false
   },
   {
    "key": "tizilim:2026.ОК-16369",
@@ -5280,7 +5281,7 @@
    "category": "openhole",
    "first_seen": "2026-12-08T04:50:47+00:00",
    "repeats": 0,
-   "is_new": true
+   "is_new": false
   },
   {
    "key": "zakup:1:16247333-1",
@@ -5304,7 +5305,7 @@
    "category": "openhole",
    "first_seen": "2026-12-08T04:50:47+00:00",
    "repeats": 1,
-   "is_new": true
+   "is_new": false
   },
   {
    "key": "zakup:3:1187286",
@@ -5330,7 +5331,7 @@
    "category": "openhole",
    "first_seen": "2026-12-08T04:50:47+00:00",
    "repeats": 0,
-   "is_new": true
+   "is_new": false
   },
   {
    "key": "tizilim:2026.ОК-15878",
@@ -5356,7 +5357,7 @@
    "category": "integrated",
    "first_seen": "2026-12-08T04:50:47+00:00",
    "repeats": 0,
-   "is_new": true
+   "is_new": false
   },
   {
    "key": "tizilim:2026.ОК-15875",
@@ -5382,7 +5383,7 @@
    "category": "welltest",
    "first_seen": "2026-12-08T04:50:47+00:00",
    "repeats": 0,
-   "is_new": true
+   "is_new": false
   },
   {
    "key": "zakup:3:1186106",
@@ -5406,7 +5407,7 @@
    "category": "openhole",
    "first_seen": "2026-12-08T04:50:47+00:00",
    "repeats": 0,
-   "is_new": true
+   "is_new": false
   },
   {
    "key": "zakup:1:16202091-1",
@@ -5431,7 +5432,7 @@
    "category": "other",
    "first_seen": "2026-12-06T08:09:36+00:00",
    "repeats": 0,
-   "is_new": true
+   "is_new": false
   },
   {
    "key": "tizilim:2026.ОК-15506",
@@ -5457,7 +5458,7 @@
    "category": "welltest",
    "first_seen": "2026-12-08T04:50:47+00:00",
    "repeats": 1,
-   "is_new": true
+   "is_new": false
   },
   {
    "key": "tizilim:2026.ОК-14843",
@@ -5483,7 +5484,7 @@
    "category": "openhole",
    "first_seen": "2026-12-08T04:50:47+00:00",
    "repeats": 0,
-   "is_new": true
+   "is_new": false
   },
   {
    "key": "zakup:3:1184486",
@@ -5509,7 +5510,7 @@
    "category": "mudlog",
    "first_seen": "2026-12-08T04:50:47+00:00",
    "repeats": 0,
-   "is_new": true
+   "is_new": false
   },
   {
    "key": "tizilim:2026.ОИ-14625",
@@ -5537,7 +5538,7 @@
    "category": "cased",
    "first_seen": "2026-12-08T04:50:47+00:00",
    "repeats": 1,
-   "is_new": true
+   "is_new": false
   },
   {
    "key": "tizilim:2026.ОИ-14533",
@@ -5563,7 +5564,7 @@
    "category": "openhole",
    "first_seen": "2026-12-08T04:50:47+00:00",
    "repeats": 0,
-   "is_new": true
+   "is_new": false
   },
   {
    "key": "tizilim:2026.ОК-14423",
@@ -5589,7 +5590,7 @@
    "category": "integrated",
    "first_seen": "2026-12-08T04:50:47+00:00",
    "repeats": 0,
-   "is_new": true
+   "is_new": false
   },
   {
    "key": "tizilim:2026.ОИ-14163",
@@ -5617,7 +5618,7 @@
    "category": "cased",
    "first_seen": "2026-12-08T04:50:47+00:00",
    "repeats": 1,
-   "is_new": true
+   "is_new": false
   },
   {
    "key": "tizilim:2026.ОК-14199",
@@ -5643,7 +5644,7 @@
    "category": "integrated",
    "first_seen": "2026-12-08T04:50:47+00:00",
    "repeats": 0,
-   "is_new": true
+   "is_new": false
   },
   {
    "key": "tizilim:2026.ОК-14197",
@@ -5670,7 +5671,7 @@
    "category": "integrated",
    "first_seen": "2026-12-08T04:50:47+00:00",
    "repeats": 0,
-   "is_new": true
+   "is_new": false
   },
   {
    "key": "tizilim:2026.ОК-13914",
@@ -5697,7 +5698,7 @@
    "category": "openhole",
    "first_seen": "2026-12-08T04:50:47+00:00",
    "repeats": 0,
-   "is_new": true
+   "is_new": false
   },
   {
    "key": "tizilim:2026.ОИ-13921",
@@ -5723,7 +5724,7 @@
    "category": "mudlog",
    "first_seen": "2026-12-08T04:50:47+00:00",
    "repeats": 0,
-   "is_new": true
+   "is_new": false
   },
   {
    "key": "tizilim:2026.ОИ-13898",
@@ -5749,7 +5750,7 @@
    "category": "openhole",
    "first_seen": "2026-12-08T04:50:47+00:00",
    "repeats": 0,
-   "is_new": true
+   "is_new": false
   },
   {
    "key": "tizilim:2026.ОК-13922",
@@ -5775,7 +5776,7 @@
    "category": "cased",
    "first_seen": "2026-12-08T04:50:47+00:00",
    "repeats": 0,
-   "is_new": true
+   "is_new": false
   },
   {
    "key": "tizilim:2026.ОК-13750",
@@ -5804,7 +5805,7 @@
    "category": "openhole",
    "first_seen": "2026-12-08T04:50:47+00:00",
    "repeats": 0,
-   "is_new": true
+   "is_new": false
   },
   {
    "key": "tizilim:2026.ОК-13798",
@@ -5830,7 +5831,7 @@
    "category": "welltest",
    "first_seen": "2026-12-08T04:50:47+00:00",
    "repeats": 0,
-   "is_new": true
+   "is_new": false
   },
   {
    "key": "tizilim:2026.ОКП-13430",
@@ -5858,7 +5859,7 @@
    "category": "cased",
    "first_seen": "2026-12-08T04:50:47+00:00",
    "repeats": 0,
-   "is_new": true
+   "is_new": false
   },
   {
    "key": "tizilim:2026.ОКП-13420",
@@ -5886,7 +5887,7 @@
    "category": "cased",
    "first_seen": "2026-12-08T04:50:47+00:00",
    "repeats": 0,
-   "is_new": true
+   "is_new": false
   },
   {
    "key": "tizilim:2026.ОКП-13431",
@@ -5913,7 +5914,7 @@
    "category": "openhole",
    "first_seen": "2026-12-08T04:50:47+00:00",
    "repeats": 0,
-   "is_new": true
+   "is_new": false
   },
   {
    "key": "tizilim:2026.ОК-13390",
@@ -5940,7 +5941,7 @@
    "category": "openhole",
    "first_seen": "2026-12-08T04:50:47+00:00",
    "repeats": 0,
-   "is_new": true
+   "is_new": false
   },
   {
    "key": "tizilim:2026.ОИ-13273",
@@ -5968,7 +5969,7 @@
    "category": "cased",
    "first_seen": "2026-12-08T04:50:47+00:00",
    "repeats": 1,
-   "is_new": true
+   "is_new": false
   },
   {
    "key": "tizilim:2026.ОИ-13235",
@@ -5992,10 +5993,10 @@
    ],
    "link": null,
    "sector": "well_logging",
-   "category": "eqp",
+   "category": "cased",
    "first_seen": "2026-12-08T04:50:47+00:00",
    "repeats": 1,
-   "is_new": true
+   "is_new": false
   },
   {
    "key": "zakup:1:15900208-1",
@@ -6019,7 +6020,7 @@
    "category": "svc",
    "first_seen": "2026-12-06T08:09:36+00:00",
    "repeats": 0,
-   "is_new": true
+   "is_new": false
   },
   {
    "key": "tizilim:2026.ОИ-13057",
@@ -6047,7 +6048,7 @@
    "category": "cased",
    "first_seen": "2026-12-08T04:50:47+00:00",
    "repeats": 0,
-   "is_new": true
+   "is_new": false
   },
   {
    "key": "tizilim:2025.ОКП-12920",
@@ -6073,7 +6074,7 @@
    "category": "mudlog",
    "first_seen": "2026-12-08T04:50:47+00:00",
    "repeats": 0,
-   "is_new": true
+   "is_new": false
   },
   {
    "key": "tizilim:2025.ОКП-12864",
@@ -6101,7 +6102,7 @@
    "category": "cased",
    "first_seen": "2026-12-08T04:50:47+00:00",
    "repeats": 0,
-   "is_new": true
+   "is_new": false
   },
   {
    "key": "tizilim:2025.ОИ-12794",
@@ -6128,7 +6129,7 @@
    "category": "cased",
    "first_seen": "2026-12-08T04:50:47+00:00",
    "repeats": 0,
-   "is_new": true
+   "is_new": false
   },
   {
    "key": "tizilim:2025.ОИ-12762",
@@ -6154,7 +6155,7 @@
    "category": "mudlog",
    "first_seen": "2026-12-08T04:50:47+00:00",
    "repeats": 2,
-   "is_new": true
+   "is_new": false
   },
   {
    "key": "tizilim:2025.ОИ-12609",
@@ -6180,7 +6181,7 @@
    "category": "openhole",
    "first_seen": "2026-12-08T04:50:47+00:00",
    "repeats": 1,
-   "is_new": true
+   "is_new": false
   },
   {
    "key": "tizilim:2025.ОКП-12357",
@@ -6204,10 +6205,10 @@
    ],
    "link": null,
    "sector": "well_logging",
-   "category": "openhole",
+   "category": "cased",
    "first_seen": "2026-12-08T04:50:47+00:00",
    "repeats": 0,
-   "is_new": true
+   "is_new": false
   },
   {
    "key": "tizilim:2025.ОК-12245",
@@ -6235,7 +6236,7 @@
    "category": "cased",
    "first_seen": "2026-12-08T04:50:47+00:00",
    "repeats": 0,
-   "is_new": true
+   "is_new": false
   },
   {
    "key": "tizilim:2025.ОК-12243",
@@ -6263,7 +6264,7 @@
    "category": "cased",
    "first_seen": "2026-12-08T04:50:47+00:00",
    "repeats": 0,
-   "is_new": true
+   "is_new": false
   },
   {
    "key": "tizilim:2025.ОИ-11967",
@@ -6292,7 +6293,7 @@
    "category": "cased",
    "first_seen": "2026-12-08T04:50:47+00:00",
    "repeats": 1,
-   "is_new": true
+   "is_new": false
   },
   {
    "key": "tizilim:2025.ОИ-11983",
@@ -6318,7 +6319,7 @@
    "category": "cased",
    "first_seen": "2026-12-08T04:50:47+00:00",
    "repeats": 1,
-   "is_new": true
+   "is_new": false
   },
   {
    "key": "tizilim:2025.ОИ-12011",
@@ -6343,7 +6344,7 @@
    "category": "openhole",
    "first_seen": "2026-12-08T04:50:47+00:00",
    "repeats": 1,
-   "is_new": true
+   "is_new": false
   },
   {
    "key": "tizilim:2025.ОИ-11900",
@@ -6370,7 +6371,7 @@
    "category": "cased",
    "first_seen": "2026-12-08T04:50:47+00:00",
    "repeats": 1,
-   "is_new": true
+   "is_new": false
   },
   {
    "key": "zakup:3:1166564",
@@ -6396,7 +6397,7 @@
    "category": "openhole",
    "first_seen": "2026-12-08T04:50:47+00:00",
    "repeats": 0,
-   "is_new": true
+   "is_new": false
   },
   {
    "key": "tizilim:2025.ОИ-11568",
@@ -6422,7 +6423,7 @@
    "category": "integrated",
    "first_seen": "2026-12-08T04:50:47+00:00",
    "repeats": 1,
-   "is_new": true
+   "is_new": false
   },
   {
    "key": "tizilim:2025.ОИ-11333",
@@ -6449,7 +6450,7 @@
    "category": "cased",
    "first_seen": "2026-12-08T04:50:47+00:00",
    "repeats": 0,
-   "is_new": true
+   "is_new": false
   },
   {
    "key": "korem:4",
@@ -6472,7 +6473,7 @@
    "category": "auction",
    "first_seen": "2026-12-06T08:09:36+00:00",
    "repeats": 0,
-   "is_new": true
+   "is_new": false
   },
   {
    "key": "korem:169",
@@ -6495,7 +6496,7 @@
    "category": "auction",
    "first_seen": "2026-12-06T08:09:36+00:00",
    "repeats": 0,
-   "is_new": true
+   "is_new": false
   },
   {
    "key": "tizilim:2025.ОК-11125",
@@ -6521,7 +6522,7 @@
    "category": "welltest",
    "first_seen": "2026-12-08T04:50:47+00:00",
    "repeats": 0,
-   "is_new": true
+   "is_new": false
   },
   {
    "key": "tizilim:2025.ОК-11011",
@@ -6550,7 +6551,7 @@
    "category": "cased",
    "first_seen": "2026-12-08T04:50:47+00:00",
    "repeats": 0,
-   "is_new": true
+   "is_new": false
   },
   {
    "key": "tizilim:2025.ОК-10984",
@@ -6578,7 +6579,7 @@
    "category": "cased",
    "first_seen": "2026-12-08T04:50:47+00:00",
    "repeats": 0,
-   "is_new": true
+   "is_new": false
   },
   {
    "key": "tizilim:2025.ОКП-10827",
@@ -6604,7 +6605,7 @@
    "category": "integrated",
    "first_seen": "2026-12-08T04:50:47+00:00",
    "repeats": 0,
-   "is_new": true
+   "is_new": false
   },
   {
    "key": "tizilim:2025.ОК-10943",
@@ -6629,7 +6630,7 @@
    "category": "welltest",
    "first_seen": "2026-12-08T04:50:47+00:00",
    "repeats": 0,
-   "is_new": true
+   "is_new": false
   },
   {
    "key": "zakup:3:1173707",
@@ -6655,7 +6656,7 @@
    "category": "openhole",
    "first_seen": "2026-12-08T04:50:47+00:00",
    "repeats": 0,
-   "is_new": true
+   "is_new": false
   },
   {
    "key": "tizilim:2025.ОКП-10562",
@@ -6681,7 +6682,7 @@
    "category": "mudlog",
    "first_seen": "2026-12-08T04:50:47+00:00",
    "repeats": 0,
-   "is_new": true
+   "is_new": false
   },
   {
    "key": "tizilim:2025.ОИ-10504",
@@ -6707,7 +6708,7 @@
    "category": "openhole",
    "first_seen": "2026-12-08T04:50:47+00:00",
    "repeats": 0,
-   "is_new": true
+   "is_new": false
   },
   {
    "key": "zakup:1:15787200-1",
@@ -6731,7 +6732,7 @@
    "category": "eqp",
    "first_seen": "2026-12-06T08:09:36+00:00",
    "repeats": 1,
-   "is_new": true
+   "is_new": false
   },
   {
    "key": "zakup:3:1172599",
@@ -6755,7 +6756,7 @@
    "category": "mudlog",
    "first_seen": "2026-12-08T04:50:47+00:00",
    "repeats": 1,
-   "is_new": true
+   "is_new": false
   },
   {
    "key": "tizilim:2025.ОКП-10134",
@@ -6779,7 +6780,7 @@
    "category": "openhole",
    "first_seen": "2026-12-08T04:50:47+00:00",
    "repeats": 0,
-   "is_new": true
+   "is_new": false
   },
   {
    "key": "tizilim:2025.ОИ-9916",
@@ -6806,7 +6807,7 @@
    "category": "cased",
    "first_seen": "2026-12-08T04:50:47+00:00",
    "repeats": 0,
-   "is_new": true
+   "is_new": false
   },
   {
    "key": "tizilim:2025.ОИ-9979",
@@ -6833,7 +6834,7 @@
    "category": "mudlog",
    "first_seen": "2026-12-08T04:50:47+00:00",
    "repeats": 0,
-   "is_new": true
+   "is_new": false
   },
   {
    "key": "zakup:1:15769182-1",
@@ -6857,7 +6858,7 @@
    "category": "eqp",
    "first_seen": "2026-12-06T08:09:36+00:00",
    "repeats": 1,
-   "is_new": true
+   "is_new": false
   },
   {
    "key": "tizilim:2025.ОИ-9849",
@@ -6883,7 +6884,7 @@
    "category": "cased",
    "first_seen": "2026-12-08T04:50:47+00:00",
    "repeats": 0,
-   "is_new": true
+   "is_new": false
   },
   {
    "key": "korem:3320",
@@ -6906,7 +6907,7 @@
    "category": "auction",
    "first_seen": "2026-12-06T08:09:36+00:00",
    "repeats": 0,
-   "is_new": true
+   "is_new": false
   },
   {
    "key": "tizilim:2025.ОК-9584",
@@ -6932,7 +6933,7 @@
    "category": "welltest",
    "first_seen": "2026-12-08T04:50:47+00:00",
    "repeats": 0,
-   "is_new": true
+   "is_new": false
   },
   {
    "key": "tizilim:2025.ОИ-9596",
@@ -6959,7 +6960,7 @@
    "category": "cased",
    "first_seen": "2026-12-08T04:50:47+00:00",
    "repeats": 0,
-   "is_new": true
+   "is_new": false
   },
   {
    "key": "tizilim:2025.ОКП-9184",
@@ -6986,7 +6987,7 @@
    "category": "openhole",
    "first_seen": "2026-12-08T04:50:47+00:00",
    "repeats": 0,
-   "is_new": true
+   "is_new": false
   },
   {
    "key": "zakup:3:1162311",
@@ -7010,7 +7011,7 @@
    "category": "cased",
    "first_seen": "2026-12-08T04:50:47+00:00",
    "repeats": 0,
-   "is_new": true
+   "is_new": false
   },
   {
    "key": "zakup:1:15713062-1",
@@ -7034,7 +7035,7 @@
    "category": "eqp",
    "first_seen": "2026-12-06T08:09:36+00:00",
    "repeats": 0,
-   "is_new": true
+   "is_new": false
   },
   {
    "key": "zakup:3:1162376",
@@ -7058,7 +7059,7 @@
    "category": "cased",
    "first_seen": "2026-12-08T04:50:47+00:00",
    "repeats": 0,
-   "is_new": true
+   "is_new": false
   },
   {
    "key": "tizilim:2025.ОКП-8861",
@@ -7082,10 +7083,10 @@
    ],
    "link": null,
    "sector": "well_logging",
-   "category": "openhole",
+   "category": "cased",
    "first_seen": "2026-12-08T04:50:47+00:00",
    "repeats": 0,
-   "is_new": true
+   "is_new": false
   },
   {
    "key": "tizilim:2025.ОКП-8860",
@@ -7109,10 +7110,10 @@
    ],
    "link": null,
    "sector": "well_logging",
-   "category": "openhole",
+   "category": "cased",
    "first_seen": "2026-12-08T04:50:47+00:00",
    "repeats": 0,
-   "is_new": true
+   "is_new": false
   },
   {
    "key": "tizilim:2025.ОКП-8255",
@@ -7136,10 +7137,10 @@
    ],
    "link": null,
    "sector": "well_logging",
-   "category": "openhole",
+   "category": "cased",
    "first_seen": "2026-12-08T04:50:47+00:00",
    "repeats": 0,
-   "is_new": true
+   "is_new": false
   },
   {
    "key": "tizilim:2025.ОКП-8258",
@@ -7166,7 +7167,7 @@
    "category": "cased",
    "first_seen": "2026-12-08T04:50:47+00:00",
    "repeats": 0,
-   "is_new": true
+   "is_new": false
   },
   {
    "key": "tizilim:2025.ОКП-8256",
@@ -7192,7 +7193,7 @@
    "category": "welltest",
    "first_seen": "2026-12-08T04:50:47+00:00",
    "repeats": 0,
-   "is_new": true
+   "is_new": false
   },
   {
    "key": "tizilim:2025.ОКП-8708",
@@ -7218,7 +7219,7 @@
    "category": "cased",
    "first_seen": "2026-12-08T04:50:47+00:00",
    "repeats": 0,
-   "is_new": true
+   "is_new": false
   },
   {
    "key": "tizilim:2025.ОИ-8573",
@@ -7248,7 +7249,7 @@
    "category": "cased",
    "first_seen": "2026-12-08T04:50:47+00:00",
    "repeats": 0,
-   "is_new": true
+   "is_new": false
   },
   {
    "key": "tizilim:2025.ОИ-8519",
@@ -7274,7 +7275,7 @@
    "category": "mudlog",
    "first_seen": "2026-12-08T04:50:47+00:00",
    "repeats": 0,
-   "is_new": true
+   "is_new": false
   },
   {
    "key": "tizilim:2025.ОИ-8414",
@@ -7299,7 +7300,7 @@
    "category": "welltest",
    "first_seen": "2026-12-08T04:50:47+00:00",
    "repeats": 0,
-   "is_new": true
+   "is_new": false
   },
   {
    "key": "zakup:3:1161369",
@@ -7323,7 +7324,7 @@
    "category": "cased",
    "first_seen": "2026-12-08T04:50:47+00:00",
    "repeats": 0,
-   "is_new": true
+   "is_new": false
   },
   {
    "key": "tizilim:2025.ОИ-8039",
@@ -7354,7 +7355,7 @@
    "category": "integrated",
    "first_seen": "2026-12-08T04:50:47+00:00",
    "repeats": 0,
-   "is_new": true
+   "is_new": false
   },
   {
    "key": "tizilim:2025.ОИ-8089",
@@ -7381,7 +7382,7 @@
    "category": "mudlog",
    "first_seen": "2026-12-08T04:50:47+00:00",
    "repeats": 0,
-   "is_new": true
+   "is_new": false
   },
   {
    "key": "tizilim:2025.ОИ-7926",
@@ -7411,7 +7412,7 @@
    "category": "integrated",
    "first_seen": "2026-12-08T04:50:47+00:00",
    "repeats": 0,
-   "is_new": true
+   "is_new": false
   },
   {
    "key": "zakup:3:965605",
