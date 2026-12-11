@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-10T15:22:16+00:00",
+ "generated": "2026-12-11T12:57:37+00:00",
  "mode": "live",
  "sources": [
   "zakup",
@@ -15,6 +15,34 @@
   "well_logging": 259
  },
  "items": [
+  {
+   "key": "tizilim:2026.ОК-47340",
+   "source": "tizilim.gov.kz",
+   "system": "Реестр ТРУ недропользователей",
+   "title": "Оказание услуг станции ГТИ при бурении скважин месторождения Кенкияк-надсолевой",
+   "org": "Акционерное общество \"СНПС - Актобемунайгаз\"",
+   "date": "2026-12-11",
+   "open_date": "2026-12-11",
+   "deadline": "2026-12-28",
+   "amount_kzt": 8128116.0,
+   "method": "Открытый конкурс",
+   "status": "Опубликован",
+   "ref": "2026.ОК-47340",
+   "url": "https://tizilim.gov.kz/",
+   "score": 9,
+   "why": [
+    "геолого-технологическ|\\bГТИ\\b",
+    "скважин",
+    "месторожден|контрактн\\w* территори|участк",
+    "org"
+   ],
+   "link": null,
+   "sector": "well_logging",
+   "category": "mudlog",
+   "first_seen": "2026-12-11T12:57:37+00:00",
+   "repeats": 0,
+   "is_new": true
+  },
   {
    "key": "tizilim:2026.ОК-47263",
    "source": "tizilim.gov.kz",
@@ -1053,7 +1081,7 @@
    "sector": "well_logging",
    "category": "cased",
    "first_seen": "2026-12-08T04:50:47+00:00",
-   "repeats": 2,
+   "repeats": 1,
    "is_new": false
   },
   {
@@ -1489,7 +1517,7 @@
    "sector": "well_logging",
    "category": "openhole",
    "first_seen": "2026-12-08T04:50:47+00:00",
-   "repeats": 1,
+   "repeats": 0,
    "is_new": false
   },
   {
@@ -7572,31 +7600,6 @@
    "link": null,
    "sector": "well_logging",
    "category": "welltest",
-   "first_seen": "2026-12-08T04:50:47+00:00",
-   "repeats": 0,
-   "is_new": false
-  },
-  {
-   "key": "zakup:3:1161369",
-   "source": "zakup.gov.kz",
-   "system": "Самрук-Казына",
-   "title": "Работы по перфорации скважин",
-   "org": "ТОО \"КАЗАХТУРКМУНАЙ\"",
-   "date": "2025-11-06",
-   "open_date": "2025-11-07",
-   "deadline": "2025-11-18",
-   "amount_kzt": 131130000.0,
-   "method": null,
-   "status": "Завершено",
-   "url": "https://zakup.gov.kz/announcement/3876406",
-   "score": 5,
-   "why": [
-    "перфорац\\w*|прострелочно|\\bПВР\\b|вторичн\\w* вскрыти",
-    "скважин"
-   ],
-   "link": null,
-   "sector": "well_logging",
-   "category": "cased",
    "first_seen": "2026-12-08T04:50:47+00:00",
    "repeats": 0,
    "is_new": false
