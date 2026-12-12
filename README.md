@@ -2,7 +2,7 @@
 
 帮助来哈萨克斯坦投资的企业和哈方项目业主发现能源项目机会、对接投资方与总包商。先做燃气发电板块，之后扩展到油气田开发、传统发电和新能源。
 
-目前有两个行业：**燃机发电**（项目跟踪与撮合）和**石油测井**（2026-12-08 起：测井招标、客户汇总、信息来源）。站点顶部可切换。
+目前有三个行业：**燃机发电**（项目跟踪与撮合）、**石油测井**（2026-12-08 起）和**储能与电网自动化**（2026-12-12 起）。全行业站点顶部可切换；给客户的站点只含该客户的行业（见下文“行业与客户”）。
 
 本仓库按 [HPT 项目模板](https://github.com/hanxi-misha/HPT) 管理：产品方向见 [product/](product/README.md)，决策与架构见 [docs/](docs/README.md)，AI 协作规则见 [AGENTS.md](AGENTS.md)。项目卡片和待办同步在个人平台 Hanxi Space。
 
@@ -22,6 +22,12 @@ collector/
   tests/              离线测试与真实样本（2026-12-05 采集）
 .github/workflows/radar.yml   每日定时运行并提交 radar.json
 ```
+
+## 行业与客户
+
+- **新增行业**：加 `collector/sectors/<id>.json`（采集规则、分类、RSS、三语名称）和 `site/sec/<key>.js`（手工整理的信号、来源、界面文字），再加测试样本。不改采集器和页面代码。
+- **新增客户**：加 `tenants/<id>.json`（可见行业、子域名），按 [docs/deployment.md](docs/deployment.md) 建 Pages 项目和登录。
+- **本地生成客户站点**：`python tools/build_sites.py --tenant client-grid`，结果在 `dist/client-grid/`。
 
 ## 数据源
 

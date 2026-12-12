@@ -9,6 +9,18 @@
 | 预览 | 给自己看 | Claude 预览链接（快照，不自动更新） |
 | 生产 | 正式站点 | Cloudflare Pages 项目 `kz-energy-tender-monitor`，连接本仓库 `main`，无构建命令，输出目录 `site`；网址 https://tender.glintessel.com（备用 https://kz-energy-tender-monitor.pages.dev） |
 
+### 客户站点（每家客户一个）
+
+| 设置 | 值 |
+| --- | --- |
+| Cloudflare Pages 项目 | 连接本仓库 `main`，每家客户一个项目 |
+| 构建命令 | `python3 tools/build_sites.py --tenant <客户 id>` |
+| 输出目录 | `dist/<客户 id>` |
+| 自定义域名 | `tenants/<客户 id>.json` 的 `site_url` |
+| 登录 | Cloudflare Zero Trust → Access → 应用，覆盖自定义域名和 `*.pages.dev`，策略只允许该客户的邮箱（一次性验证码登录）；邮箱只记在 Cloudflare，不写进仓库 |
+
+新增客户：写 `tenants/<id>.json` → 本地 `python tools/build_sites.py --tenant <id>` 检查 → 推送 → 按上表建 Pages 项目和 Access 应用 → 用客户邮箱试登录。
+
 ## 自动更新链路
 
 GitHub Actions 每天提交新的 `site/radar.json` → Cloudflare Pages 检测到 `main` 有新提交 → 自动重新部署。无需手动操作。
