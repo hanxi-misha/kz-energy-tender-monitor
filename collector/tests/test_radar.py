@@ -97,6 +97,16 @@ class Offline(unittest.TestCase):
             self.assertTrue(got, frag)
             self.assertEqual((got[0]["sector"], got[0]["category"]), ("storage_grid", cat), frag)
 
+    def test_grid_single_core_term_is_enough(self):
+        cfg = radar.load_config()
+        g = radar.Rules(cfg, json.loads((HERE.parent / "targets.json").read_text("utf-8")), "storage_grid")
+        for title, org in [("Услуги по техническому обслуживанию систем SCADA", "ТОО \"Урал Ойл энд Газ\""),
+                           ("Ревизия устройств релейной защиты, электроавтоматики вторичных цепей, электроизмерений (РЗиА) Карагайлинской ОФ", "ТОО \"Корпорация Казахмыс\""),
+                           ("Батареи аккумуляторные ( среди ТП)", "АО \"KEGOC\"")]:
+            it = {"title": title, "org": org, "source": "zakup.gov.kz", "key": "x", "amount_kzt": 2265140}
+            s, _ = g.score(it)
+            self.assertTrue(g.passes(it, s), title)
+
     def test_grid_sector_drops_car_batteries_office_ups_and_pipelines(self):
         for frag in ["для автомобиля", "ИБП для офисных", "магистрального нефтепровода", "Услуги по обучению", "передаче данных GPRS"]:
             self.assertFalse(self.has(frag), frag)
