@@ -12,7 +12,7 @@ class Offline(unittest.TestCase):
         d = tempfile.mkdtemp()
         cls.out = radar.main(["--fixtures", str(HERE / "fixtures"), "--db", f"{d}/t.sqlite", "--out", f"{d}/r.json"])
         cls.by_title = {i["title"]: i for i in cls.out["items"]}
-        cls.cfg = json.loads((HERE.parent / "config.json").read_text("utf-8"))
+        cls.cfg = radar.load_config()
 
     def has(self, frag):
         return [i for i in self.out["items"] if frag in (i["title"] or "")]
@@ -36,7 +36,7 @@ class Offline(unittest.TestCase):
 
     def test_link_rule_on_auction_title(self):
         # a made-up title, used only to exercise the alias rule
-        rules = radar.Rules(radar.json.loads((HERE.parent / "config.json").read_text("utf-8")),
+        rules = radar.Rules(radar.load_config(),
                             radar.json.loads((HERE.parent / "targets.json").read_text("utf-8")))
         it = {"title": "Аукцион по маневренной генерации, Шымкент, 500 МВт", "org": "KOREM", "source": "korem.kz"}
         self.assertEqual(rules.link(it), "p:shy500")
@@ -87,6 +87,36 @@ class Offline(unittest.TestCase):
             self.assertIn("№ 2026.ОК-1", log.find(".//item/description").text)
             gas = ET.parse(Path(d) / "gas_turbine.xml").getroot()
             self.assertEqual([i.findtext("guid") for i in gas.iter("item")], ["d"])
+
+    def test_grid_sector_keeps_storage_and_automation(self):
+        want = {"системы накопления электроэнергии (BESS)": "bess", "АСУ ТП подстанции 500 кВ": "subauto",
+                "РЗА и ПА на ПС 110 кВ": "protect", "SCADA/EMS Национального диспетчерского": "ems",
+                "Внедрение АСКУЭ": "metering"}
+        for frag, cat in want.items():
+            got = self.has(frag)
+            self.assertTrue(got, frag)
+            self.assertEqual((got[0]["sector"], got[0]["category"]), ("storage_grid", cat), frag)
+
+    def test_grid_sector_drops_car_batteries_office_ups_and_pipelines(self):
+        for frag in ["для автомобиля", "ИБП для офисных", "магистрального нефтепровода"]:
+            self.assertFalse(self.has(frag), frag)
+
+    def test_sector_files_hold_one_sector_each(self):
+        import tempfile
+        with tempfile.TemporaryDirectory() as d:
+            radar.write_sector_files(self.cfg, self.out, Path(d))
+            for name in self.cfg["sectors"]:
+                part = json.loads((Path(d) / f"{name}.json").read_text("utf-8"))
+                self.assertEqual(part["sector"], name)
+                self.assertTrue(part["items"], name)
+                self.assertEqual({i["sector"] for i in part["items"]}, {name})
+                self.assertEqual(part["count"], len(part["items"]))
+
+    def test_every_sector_file_is_complete(self):
+        for name, sc in self.cfg["sectors"].items():
+            for k in ("site_key", "labels", "feed", "min_score", "queries", "terms", "categories"):
+                self.assertIn(k, sc, f"{name}: {k}")
+            self.assertEqual(set(sc["labels"]), {"zh", "ru", "en"}, name)
 
     def test_boilerplate_removed(self):
         self.assertFalse(self.has("Внимание!"))

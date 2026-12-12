@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Kazakhstan energy tender radar (gas turbine power, well logging).
+"""Kazakhstan energy tender radar (one engine, many sectors).
 
 Collects procurement notices and news from:
   * zakup.gov.kz  - unified procurement platform public API (state procurement,
@@ -9,11 +9,14 @@ Collects procurement notices and news from:
   * korem.kz      - auction operator news (flexible-capacity auctions)
   * gov.kz        - Ministry of Energy and regional akimat press releases
 
-Each item is scored against the keyword rules of every sector in config.json
-and kept under the sector where it scores best (if it passes that sector's
+Each sector is one file in sectors/<id>.json (keyword rules, categories, feed
+and site labels); config.json holds the shared sources. Each item is scored
+against the rules of every sector and kept under the sector where it scores best (if it passes that sector's
 threshold). It is tagged with a sector-specific category, linked to a tracked
 project or plant (targets.json, gas sector), stored in SQLite for
-de-duplication and first-seen dates, and written to radar.json for the website.
+de-duplication and first-seen dates, and written to the website as one file per
+sector (site/data/<sector>.json, site/feeds/<sector>.xml) plus radar.json with
+everything (owner site only; per-client builds copy only their sectors).
 
 Standard library only. Python 3.9+.
 
@@ -39,6 +42,20 @@ HERE = Path(__file__).resolve().parent
 UA = "Mozilla/5.0 (compatible; kz-energy-radar/1.0; +https://github.com/)"
 RU_MONTHS = {m: i + 1 for i, m in enumerate(
     "января февраля марта апреля мая июня июля августа сентября октября ноября декабря".split())}
+
+
+# --------------------------------------------------------------------------- config
+def load_config(folder: Path = HERE) -> dict:
+    """config.json (shared sources) + every sectors/*.json, ordered by "order"."""
+    cfg = json.loads((folder / "config.json").read_text("utf-8"))
+    files = sorted((folder / "sectors").glob("*.json"))
+    secs = [json.loads(f.read_text("utf-8")) for f in files]
+    for sc, f in zip(secs, files):
+        if sc.get("id") != f.stem:
+            raise ValueError(f"{f.name}: id must equal the file name")
+    secs.sort(key=lambda x: (x.get("order", 99), x["id"]))
+    cfg["sectors"] = {sc["id"]: sc for sc in secs if sc.get("enabled", True)}
+    return cfg
 
 
 # --------------------------------------------------------------------------- http
@@ -243,16 +260,18 @@ def parse_iso(s):
     if not s:
         return None
     try:
-        return datetime.fromisoformat(s.replace("Z", "+00:00"))
+        d = datetime.fromisoformat(s.replace("Z", "+00:00"))
     except ValueError:
         return None
+    # a date without a zone would break comparisons for the whole source: read it as Almaty time
+    return d if d.tzinfo else d.replace(tzinfo=timezone(timedelta(hours=5)))
 
 
 NEWS_SOURCES = {"gov.kz", "korem.kz"}
 
 
 class Rules:
-    """Keyword rules of one sector (config.json -> sectors.<name>)."""
+    """Keyword rules of one sector (sectors/<name>.json)."""
 
     def __init__(self, cfg: dict, targets: dict, sector: str = "gas_turbine"):
         sc = cfg["sectors"][sector]
@@ -361,7 +380,7 @@ def merge_repeats(items: list[dict]) -> list[dict]:
 
 # --------------------------------------------------------------------------- main
 def run(args) -> dict:
-    cfg = json.loads((HERE / "config.json").read_text("utf-8"))
+    cfg = load_config()
     targets = json.loads((HERE / "targets.json").read_text("utf-8"))
     sectors = [Rules(cfg, targets, name) for name in cfg["sectors"]]
     fixtures = Path(args.fixtures) if args.fixtures else None
@@ -423,14 +442,21 @@ def run(args) -> dict:
         "items": kept[: args.limit],
     }
     Path(args.out).write_text(json.dumps(out, ensure_ascii=False, indent=1), "utf-8")
+    write_sector_files(cfg, out, Path(args.out).parent / "data")
     write_feeds(cfg, kept, Path(args.out).parent / "feeds", now)
     print(f"wrote {args.out}: {len(kept)} relevant of {len(collected)} collected", file=sys.stderr)
     return out
 
 
-FEED_TITLES = {"gas_turbine": "Kazakhstan gas turbine power — new tenders",
-               "well_logging": "Kazakhstan well logging — new open tenders"}
-FEED_PAGES = {"gas_turbine": "#radar", "well_logging": "#lg-radar"}
+def write_sector_files(cfg: dict, out: dict, folder: Path) -> None:
+    """site/data/<sector>.json: the same shape as radar.json, one sector only,
+    so a client's site can be built with just the sectors it may see."""
+    folder.mkdir(parents=True, exist_ok=True)
+    for name in cfg["sectors"]:
+        items = [i for i in out["items"] if i.get("sector") == name]
+        part = {k: v for k, v in out.items() if k not in ("items", "by_sector", "count")}
+        part.update(sector=name, count=len(items), items=items)
+        (folder / f"{name}.json").write_text(json.dumps(part, ensure_ascii=False, indent=1), "utf-8")
 
 
 def is_open(it: dict, today: str) -> bool:
@@ -439,19 +465,20 @@ def is_open(it: dict, today: str) -> bool:
 
 def write_feeds(cfg: dict, items: list[dict], folder: Path, now: datetime) -> None:
     """One RSS 2.0 feed per sector: items first seen in the last 7 days.
-    Logging keeps only tenders still open for bids; gas keeps every new signal."""
+    Sectors with feed.open_only keep only tenders still open for bids."""
     from email.utils import format_datetime
     from xml.sax.saxutils import escape as x
     folder.mkdir(parents=True, exist_ok=True)
     site = cfg.get("site_url", "").rstrip("/")
     today = now.date().isoformat()
-    for name in cfg["sectors"]:
+    for name, sc in cfg["sectors"].items():
+        fd = sc.get("feed", {})
         rows = [i for i in items if i.get("sector") == name and i.get("is_new")
-                and (name != "well_logging" or is_open(i, today))]
+                and (not fd.get("open_only") or is_open(i, today))]
         rows.sort(key=lambda i: (i.get("first_seen") or "", i.get("date") or ""), reverse=True)
         out = ['<?xml version="1.0" encoding="UTF-8"?>', '<rss version="2.0"><channel>',
-               f"<title>{x(FEED_TITLES.get(name, name))}</title>",
-               f"<link>{x(site + '/' + FEED_PAGES.get(name, ''))}</link>",
+               f"<title>{x(fd.get('title', name))}</title>",
+               f"<link>{x(site + '/' + fd.get('page', ''))}</link>",
                "<description>tender.glintessel.com — zakup.gov.kz, tizilim.gov.kz</description>",
                f"<lastBuildDate>{format_datetime(now)}</lastBuildDate>"]
         for i in rows[:100]:

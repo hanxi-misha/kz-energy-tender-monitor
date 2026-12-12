@@ -1,0 +1,15 @@
+{
+ "generated": "2026-12-12T15:34:57+00:00",
+ "mode": "live",
+ "sources": [
+  "zakup",
+  "tizilim",
+  "korem",
+  "govkz"
+ ],
+ "errors": [],
+ "window_days": 400,
+ "sector": "storage_grid",
+ "count": 0,
+ "items": []
+}
