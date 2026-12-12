@@ -1,8 +1,10 @@
 {
   "id": "client-grid",
   "name": "Storage & grid automation client",
-  "sectors": ["storage_grid"],
+  "sectors": [
+    "storage_grid"
+  ],
   "site_url": "https://grid.glintessel.com",
   "modules": [],
-  "_note": "Subdomain proposed, not yet created. Login: Cloudflare Access with the client's e-mail addresses (kept in Cloudflare, never in this repository)."
+  "_note": "Live since 2026-12-12: Cloudflare Pages project kz-tender-grid (also kz-tender-grid.pages.dev). No login yet (small test); to add one, use Cloudflare Access with the client's e-mail addresses (kept in Cloudflare, never in this repository)."
 }

@@ -1,8 +1,10 @@
 {
   "id": "client-logging",
   "name": "Well logging client (testing)",
-  "sectors": ["well_logging"],
+  "sectors": [
+    "well_logging"
+  ],
   "site_url": "https://logging.glintessel.com",
   "modules": [],
-  "_note": "Subdomain proposed, not yet created. Login: Cloudflare Access with the client's e-mail addresses (kept in Cloudflare, never in this repository)."
+  "_note": "Live since 2026-12-12: Cloudflare Pages project kz-tender-logging (also kz-tender-logging.pages.dev). No login yet (small test); to add one, use Cloudflare Access with the client's e-mail addresses (kept in Cloudflare, never in this repository)."
 }

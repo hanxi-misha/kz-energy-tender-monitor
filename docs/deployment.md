@@ -19,6 +19,15 @@
 | 自定义域名 | `tenants/<客户 id>.json` 的 `site_url` |
 | 登录 | Cloudflare Zero Trust → Access → 应用，覆盖自定义域名和 `*.pages.dev`，策略只允许该客户的邮箱（一次性验证码登录）；邮箱只记在 Cloudflare，不写进仓库 |
 
+已上线（2026-12-12，暂不登录，小范围测试）：
+
+| 客户 | Pages 项目 | 网址 |
+| --- | --- | --- |
+| client-logging（测井） | kz-tender-logging | https://logging.glintessel.com |
+| client-grid（储能与电网自动化） | kz-tender-grid | https://grid.glintessel.com |
+
+每次 `main` 有新提交，三个 Pages 项目各自重新构建（免费版一次只构建一个，依次完成，全部更新约需几分钟）。
+
 新增客户：写 `tenants/<id>.json` → 本地 `python tools/build_sites.py --tenant <id>` 检查 → 推送 → 按上表建 Pages 项目和 Access 应用 → 用客户邮箱试登录。
 
 ## 自动更新链路
