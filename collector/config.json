@@ -45,13 +45,13 @@
       "_note": "Public API of the subsoil users' procurement register (since 2025-07-01). No login; tender detail pages need a digital signature, so links go to the portal and the notice number is shown."
     },
     "zaksk": {
-      "enabled": true,
+      "enabled": false,
       "base": "https://zakup.sk.kz/eprocsearch/api/external/4dv3rts/filter",
       "web": "https://zakup.sk.kz/#/ext",
       "page_size": 100,
       "max_pages": 20,
       "accumulate": true,
-      "_note": "Public, no-login notice list that the Samruk-Kazyna portal's own home page reads (newest first). Since late Nov 2026 the group's notices reach zakup.gov.kz late or not at all. We read the newest pages twice a day, filter by our keywords locally, and keep items from earlier runs (accumulate) so older notices do not drop off. The list has no buyer name."
+      "_note": "Public, no-login notice list that the Samruk-Kazyna portal's own home page reads (newest first). Since late Nov 2026 the group's notices reach zakup.gov.kz late or not at all. We read the newest pages twice a day, filter by our keywords locally, and keep items from earlier runs (accumulate) so older notices do not drop off. The list has no buyer name. Disabled 2026-12-13: GitHub's (US) runners time out on zakup.sk.kz, which opens fine from Kazakhstan; enable it on a runner inside Kazakhstan."
     }
   },
   "_sectors": "Each sector lives in collector/sectors/<id>.json (keyword rules, categories, feed and site labels). Add a sector by adding a file."
