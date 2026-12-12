@@ -1,0 +1,8 @@
+{
+  "id": "client-grid",
+  "name": "Storage & grid automation client",
+  "sectors": ["storage_grid"],
+  "site_url": "https://grid.glintessel.com",
+  "modules": [],
+  "_note": "Subdomain proposed, not yet created. Login: Cloudflare Access with the client's e-mail addresses (kept in Cloudflare, never in this repository)."
+}

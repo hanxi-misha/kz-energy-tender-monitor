@@ -1,0 +1,8 @@
+{
+  "id": "owner",
+  "name": "Owner site (all sectors)",
+  "sectors": ["gas_turbine", "well_logging", "storage_grid"],
+  "site_url": "https://tender.glintessel.com",
+  "modules": [],
+  "_note": "Deployed from site/ directly (Cloudflare Pages project kz-energy-tender-monitor)."
+}
