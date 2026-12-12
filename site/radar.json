@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-12T16:18:49+00:00",
+ "generated": "2026-12-12T16:26:00+00:00",
  "mode": "live",
  "sources": [
   "zakup",
@@ -9,11 +9,11 @@
  ],
  "errors": [],
  "window_days": 400,
- "count": 343,
+ "count": 331,
  "by_sector": {
   "gas_turbine": 20,
   "well_logging": 259,
-  "storage_grid": 64
+  "storage_grid": 52
  },
  "items": [
   {
@@ -145,32 +145,6 @@
    "sector": "well_logging",
    "category": "cased",
    "first_seen": "2026-12-08T04:50:47+00:00",
-   "repeats": 0,
-   "is_new": true
-  },
-  {
-   "key": "zakup:1:18061371-1",
-   "source": "zakup.gov.kz",
-   "system": "ЭГЗ (госзакупки)",
-   "title": "Государственные закупки услуги по передаче данных в рамках GPRS для АСДУ телемеханика на 2027 год",
-   "org": "АО \"Астана - РЭК\"",
-   "date": "2026-12-07",
-   "open_date": "2026-12-10",
-   "deadline": "2026-12-18",
-   "amount_kzt": 9964206.0,
-   "method": "Открытый конкурс",
-   "status": "Опубликовано (прием заявок)",
-   "url": "https://zakup.gov.kz/announcement/41318490",
-   "score": 10,
-   "why": [
-    "\\bSCADA\\b|\\bEMS\\b|\\bАСДУ\\b|\\bОИК\\b|оперативно-информационн|диспетчерск\\w* (управлен|центр|пункт|щит)",
-    "\\bРЗА\\b|\\bРЗиА\\b|релейн\\w* защит|противоаварийн|\\bАЧР\\b|\\bССПИ\\b|телемехани",
-    "org"
-   ],
-   "link": null,
-   "sector": "storage_grid",
-   "category": "ems",
-   "first_seen": "2026-12-12T16:18:49+00:00",
    "repeats": 0,
    "is_new": true
   },
@@ -1259,31 +1233,6 @@
    "is_new": false
   },
   {
-   "key": "zakup:3:1268093",
-   "source": "zakup.gov.kz",
-   "system": "Самрук-Казына",
-   "title": "Эксплуатационное обслуживание телекоммуникационного оборудования и услуги по сбору и передаче данных АСКУЭ потребляемой оборудованием установленного в РДЦ ЗМЭС и ПС 220/10 кВ «Атырау» АО «KEGOC», Эксплуатационное обслуживание телекоммуникационного оборудования ПС-220 кВ «Индер» АО «KEGOC»",
-   "org": "АО \"КазТрансОйл\"",
-   "date": "2026-11-10",
-   "open_date": "2026-11-11",
-   "deadline": "2026-11-24",
-   "amount_kzt": 30191829.0,
-   "method": "Открытый тендер",
-   "status": "Рассмотрение заявок",
-   "url": "https://zakup.gov.kz/announcement/40971953",
-   "score": 5,
-   "why": [
-    "АСКУЭ|АИИС ?КУЭ|интеллектуальн\\w* (систем\\w* )?учет|прибор\\w* учета электр",
-    "подстанц|\\bПС\\b|\\d+ ?кВ\\b|электросет|электрическ\\w* сет|энергосистем|ВИЭ|ветров|солнечн"
-   ],
-   "link": null,
-   "sector": "storage_grid",
-   "category": "metering",
-   "first_seen": "2026-12-12T16:18:49+00:00",
-   "repeats": 0,
-   "is_new": false
-  },
-  {
    "key": "tizilim:2026.ОК-43630",
    "source": "tizilim.gov.kz",
    "system": "Реестр ТРУ недропользователей",
@@ -2116,31 +2065,6 @@
    "category": "cased",
    "first_seen": "2026-12-08T04:50:47+00:00",
    "repeats": 0,
-   "is_new": false
-  },
-  {
-   "key": "zakup:1:17731219-2",
-   "source": "zakup.gov.kz",
-   "system": "ЭГЗ (госзакупки)",
-   "title": "Государственные закупки Услуги по поверке средств измерений для АСКУЭ",
-   "org": "АО \"Астана - РЭК\"",
-   "date": "2026-10-16",
-   "open_date": "2026-10-21",
-   "deadline": "2026-10-29",
-   "amount_kzt": 2925000.0,
-   "method": "Открытый конкурс",
-   "status": "Опубликовано",
-   "url": "https://zakup.gov.kz/announcement/40809281",
-   "score": 5,
-   "why": [
-    "АСКУЭ|АИИС ?КУЭ|интеллектуальн\\w* (систем\\w* )?учет|прибор\\w* учета электр",
-    "org"
-   ],
-   "link": null,
-   "sector": "storage_grid",
-   "category": "metering",
-   "first_seen": "2026-12-12T16:18:49+00:00",
-   "repeats": 1,
    "is_new": false
   },
   {
@@ -3298,31 +3222,6 @@
    "sector": "well_logging",
    "category": "openhole",
    "first_seen": "2026-12-08T04:50:47+00:00",
-   "repeats": 1,
-   "is_new": false
-  },
-  {
-   "key": "zakup:3:1245910",
-   "source": "zakup.gov.kz",
-   "system": "Самрук-Казына",
-   "title": "Набор инструментов для инженера релейной защиты",
-   "org": "Филиал АО \"KEGOС\" \"Северные МЭС\"",
-   "date": "2026-08-10",
-   "open_date": "2026-08-11",
-   "deadline": "2026-08-17",
-   "amount_kzt": 122000.0,
-   "method": null,
-   "status": "Завершено",
-   "url": "https://zakup.gov.kz/announcement/40354530",
-   "score": 5,
-   "why": [
-    "\\bРЗА\\b|\\bРЗиА\\b|релейн\\w* защит|противоаварийн|\\bАЧР\\b|\\bССПИ\\b|телемехани",
-    "org"
-   ],
-   "link": null,
-   "sector": "storage_grid",
-   "category": "protect",
-   "first_seen": "2026-12-12T16:18:49+00:00",
    "repeats": 1,
    "is_new": false
   },
@@ -5564,31 +5463,6 @@
    "is_new": false
   },
   {
-   "key": "zakup:3:1209955",
-   "source": "zakup.gov.kz",
-   "system": "Самрук-Казына",
-   "title": "Услуги по обучению углубленное изучение устройств РЗА",
-   "org": "АО \"Казахстанская компания по управлению электрическими сетями\" (Кazakhstan Electricity Grid Operating Company) \"KEGOC\"",
-   "date": "2026-04-20",
-   "open_date": "2026-04-21",
-   "deadline": "2026-04-27",
-   "amount_kzt": 8758000.82,
-   "method": null,
-   "status": "Завершено",
-   "url": "https://zakup.gov.kz/announcement/40069162",
-   "score": 6,
-   "why": [
-    "\\bРЗА\\b|\\bРЗиА\\b|релейн\\w* защит|противоаварийн|\\bАЧР\\b|\\bССПИ\\b|телемехани",
-    "org"
-   ],
-   "link": null,
-   "sector": "storage_grid",
-   "category": "protect",
-   "first_seen": "2026-12-12T16:18:49+00:00",
-   "repeats": 0,
-   "is_new": false
-  },
-  {
    "key": "tizilim:2026.ОК-23298",
    "source": "tizilim.gov.kz",
    "system": "Реестр ТРУ недропользователей",
@@ -6356,32 +6230,6 @@
    "is_new": false
   },
   {
-   "key": "zakup:3:1193904",
-   "source": "zakup.gov.kz",
-   "system": "Самрук-Казына",
-   "title": "Услуги по обучению: противоаварийная автоматика распределительных электрических сетей",
-   "org": "Филиал АО \"KEGOC\" \"Восточные МЭС\"",
-   "date": "2026-02-23",
-   "open_date": "2026-02-23",
-   "deadline": "2026-02-27",
-   "amount_kzt": 259500.0,
-   "method": null,
-   "status": "Завершено",
-   "url": "https://zakup.gov.kz/announcement/3893363",
-   "score": 7,
-   "why": [
-    "\\bРЗА\\b|\\bРЗиА\\b|релейн\\w* защит|противоаварийн|\\bАЧР\\b|\\bССПИ\\b|телемехани",
-    "подстанц|\\bПС\\b|\\d+ ?кВ\\b|электросет|электрическ\\w* сет|энергосистем|ВИЭ|ветров|солнечн",
-    "org"
-   ],
-   "link": null,
-   "sector": "storage_grid",
-   "category": "protect",
-   "first_seen": "2026-12-12T16:18:49+00:00",
-   "repeats": 0,
-   "is_new": false
-  },
-  {
    "key": "zakup:1:16403990-1",
    "source": "zakup.gov.kz",
    "system": "ЭГЗ (госзакупки)",
@@ -6540,31 +6388,6 @@
    "sector": "well_logging",
    "category": "openhole",
    "first_seen": "2026-12-08T04:50:47+00:00",
-   "repeats": 0,
-   "is_new": false
-  },
-  {
-   "key": "zakup:1:16361590-1",
-   "source": "zakup.gov.kz",
-   "system": "ЭГЗ (госзакупки)",
-   "title": "Государственные закупки услуги по передаче данных GPRS и CSD/GPRS для АСКУЭ на 2026 год",
-   "org": "АО \"Астана - РЭК\"",
-   "date": "2026-02-19",
-   "open_date": "2026-02-24",
-   "deadline": "2026-03-03",
-   "amount_kzt": 23884290.0,
-   "method": "Открытый конкурс",
-   "status": "Завершено",
-   "url": "https://zakup.gov.kz/announcement/37533350",
-   "score": 5,
-   "why": [
-    "АСКУЭ|АИИС ?КУЭ|интеллектуальн\\w* (систем\\w* )?учет|прибор\\w* учета электр",
-    "org"
-   ],
-   "link": null,
-   "sector": "storage_grid",
-   "category": "metering",
-   "first_seen": "2026-12-12T16:18:49+00:00",
    "repeats": 0,
    "is_new": false
   },
@@ -7133,31 +6956,6 @@
    "category": "ems",
    "first_seen": "2026-12-12T16:18:49+00:00",
    "repeats": 1,
-   "is_new": false
-  },
-  {
-   "key": "zakup:1:15887342-2",
-   "source": "zakup.gov.kz",
-   "system": "ЭГЗ (госзакупки)",
-   "title": "Государственные закупки услуги по передаче данных GPRS и CSD для АСКУЭ на 2026 год",
-   "org": "АО \"Астана - РЭК\"",
-   "date": "2026-01-19",
-   "open_date": "2026-01-22",
-   "deadline": "2026-01-29",
-   "amount_kzt": 25054358.4,
-   "method": "Открытый конкурс",
-   "status": "Завершено",
-   "url": "https://zakup.gov.kz/announcement/37303238",
-   "score": 5,
-   "why": [
-    "АСКУЭ|АИИС ?КУЭ|интеллектуальн\\w* (систем\\w* )?учет|прибор\\w* учета электр",
-    "org"
-   ],
-   "link": null,
-   "sector": "storage_grid",
-   "category": "metering",
-   "first_seen": "2026-12-12T16:18:49+00:00",
-   "repeats": 0,
    "is_new": false
   },
   {
@@ -8257,58 +8055,6 @@
    "is_new": false
   },
   {
-   "key": "zakup:3:1173851",
-   "source": "zakup.gov.kz",
-   "system": "Самрук-Казына",
-   "title": "Комплексная вневедомственная экспертиза ПСД объекта \"Реконструкция ЗРУ-10 кВ с заменой ячеек КРУ-10 и устройств РЗА на ПС 220 кВ Тенгиз\"",
-   "org": "Филиал АО \"KEGOC\" \"Западные МЭС\"",
-   "date": "2025-12-08",
-   "open_date": "2025-12-09",
-   "deadline": "2025-12-18",
-   "amount_kzt": 3091340.0,
-   "method": null,
-   "status": "Завершено",
-   "url": "https://zakup.gov.kz/announcement/3899389",
-   "score": 8,
-   "why": [
-    "\\bРЗА\\b|\\bРЗиА\\b|релейн\\w* защит|противоаварийн|\\bАЧР\\b|\\bССПИ\\b|телемехани",
-    "подстанц|\\bПС\\b|\\d+ ?кВ\\b|электросет|электрическ\\w* сет|энергосистем|ВИЭ|ветров|солнечн",
-    "org"
-   ],
-   "link": null,
-   "sector": "storage_grid",
-   "category": "protect",
-   "first_seen": "2026-12-12T16:18:49+00:00",
-   "repeats": 0,
-   "is_new": false
-  },
-  {
-   "key": "zakup:3:1173908",
-   "source": "zakup.gov.kz",
-   "system": "Самрук-Казына",
-   "title": "Комплексная вневедомственная экспертиза ПСД объекта \"Реконструкция ЗРУ-10 кВ с заменой ячеек КРУ-10 и устройств РЗА на ПС 220 кВ Бейнеу\"",
-   "org": "Филиал АО \"KEGOC\" \"Западные МЭС\"",
-   "date": "2025-12-08",
-   "open_date": "2025-12-09",
-   "deadline": "2025-12-18",
-   "amount_kzt": 2122094.0,
-   "method": null,
-   "status": "Завершено",
-   "url": "https://zakup.gov.kz/announcement/3892298",
-   "score": 8,
-   "why": [
-    "\\bРЗА\\b|\\bРЗиА\\b|релейн\\w* защит|противоаварийн|\\bАЧР\\b|\\bССПИ\\b|телемехани",
-    "подстанц|\\bПС\\b|\\d+ ?кВ\\b|электросет|электрическ\\w* сет|энергосистем|ВИЭ|ветров|солнечн",
-    "org"
-   ],
-   "link": null,
-   "sector": "storage_grid",
-   "category": "protect",
-   "first_seen": "2026-12-12T16:18:49+00:00",
-   "repeats": 0,
-   "is_new": false
-  },
-  {
    "key": "tizilim:2025.ОКП-10562",
    "source": "tizilim.gov.kz",
    "system": "Реестр ТРУ недропользователей",
@@ -8751,32 +8497,6 @@
    "is_new": false
   },
   {
-   "key": "zakup:3:1169323",
-   "source": "zakup.gov.kz",
-   "system": "Самрук-Казына",
-   "title": "Комплексная вневедомственная экспертиза ПСД объекта \"Реконструкция ЗРУ-10 кВ с заменой ячеек КРУ-10 и устройств РЗА на ПС 220 кВ Кульсары\"",
-   "org": "Филиал АО \"KEGOC\" \"Западные МЭС\"",
-   "date": "2025-11-24",
-   "open_date": "2025-11-24",
-   "deadline": "2025-12-02",
-   "amount_kzt": 2018360.0,
-   "method": null,
-   "status": "Завершено",
-   "url": "https://zakup.gov.kz/announcement/3919337",
-   "score": 8,
-   "why": [
-    "\\bРЗА\\b|\\bРЗиА\\b|релейн\\w* защит|противоаварийн|\\bАЧР\\b|\\bССПИ\\b|телемехани",
-    "подстанц|\\bПС\\b|\\d+ ?кВ\\b|электросет|электрическ\\w* сет|энергосистем|ВИЭ|ветров|солнечн",
-    "org"
-   ],
-   "link": null,
-   "sector": "storage_grid",
-   "category": "protect",
-   "first_seen": "2026-12-12T16:18:49+00:00",
-   "repeats": 0,
-   "is_new": false
-  },
-  {
    "key": "tizilim:2025.ОКП-9184",
    "source": "tizilim.gov.kz",
    "system": "Реестр ТРУ недропользователей",
@@ -8801,31 +8521,6 @@
    "sector": "well_logging",
    "category": "openhole",
    "first_seen": "2026-12-08T04:50:47+00:00",
-   "repeats": 0,
-   "is_new": false
-  },
-  {
-   "key": "zakup:3:1168702",
-   "source": "zakup.gov.kz",
-   "system": "Самрук-Казына",
-   "title": "Эксплуатационное обслуживание телекоммуникационного оборудования и услуги по сбору и передаче данных АСКУЭ потребляемой оборудованием на РДЦ ЗМЭС и ПС 220/10 кВ \"Атырау\" АО \"KEGOC\", Эксплуатационное обслуживание телекоммуникационного оборудования ПС-220 кВ \"Индер\" АО \"KEGOC\"",
-   "org": "АО \"КазТрансОйл\"",
-   "date": "2025-11-20",
-   "open_date": "2025-11-21",
-   "deadline": "2025-12-01",
-   "amount_kzt": 5071685.0,
-   "method": null,
-   "status": "Завершено",
-   "url": "https://zakup.gov.kz/announcement/3919399",
-   "score": 5,
-   "why": [
-    "АСКУЭ|АИИС ?КУЭ|интеллектуальн\\w* (систем\\w* )?учет|прибор\\w* учета электр",
-    "подстанц|\\bПС\\b|\\d+ ?кВ\\b|электросет|электрическ\\w* сет|энергосистем|ВИЭ|ветров|солнечн"
-   ],
-   "link": null,
-   "sector": "storage_grid",
-   "category": "metering",
-   "first_seen": "2026-12-12T16:18:49+00:00",
    "repeats": 0,
    "is_new": false
   },
