@@ -160,6 +160,24 @@ class Offline(unittest.TestCase):
             self.assertTrue(any("previous run" in e for e in res["errors"]))
             self.assertFalse(any("_rep" in i for i in res["items"]))
 
+    def test_samruk_portal_notices_are_collected(self):
+        got = self.has("газовый каротаж в разведочных")
+        self.assertTrue(got)
+        self.assertEqual((got[0]["sector"], got[0]["source"]), ("well_logging", "zakup.sk.kz"))
+        scada = self.has("Услуги по техническому обслуживанию систем SCADA")
+        self.assertTrue(scada)
+        self.assertEqual(scada[0]["sector"], "storage_grid")
+        self.assertFalse(self.has("мойке автотранспорта"))
+
+    def test_same_notice_from_two_sources_is_kept_once_with_buyer(self):
+        mirror = {"key": "zakup:3:1", "title": "x", "org": "АО KEGOC", "source": "zakup.gov.kz"}
+        portal = {"key": "zakup:3:1", "title": "x", "org": "", "source": "zakup.sk.kz"}
+        carried = {"key": "zakup:3:1", "title": "old", "org": "", "source": "zakup.sk.kz", "_rep": 0}
+        out = radar.dedupe([mirror, portal, carried])
+        self.assertEqual(len(out), 1)
+        self.assertEqual(out[0]["org"], "АО KEGOC")
+        self.assertEqual(out[0]["title"], "x")
+
     def test_boilerplate_removed(self):
         self.assertFalse(self.has("Внимание!"))
 

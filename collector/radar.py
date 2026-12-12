@@ -59,14 +59,18 @@ def load_config(folder: Path = HERE) -> dict:
 
 
 # --------------------------------------------------------------------------- http
-def fetch(url: str, *, as_json: bool = False, tries: int = 3, pause: float = 0.6):
+def fetch(url: str, *, as_json: bool = False, tries: int = 3, pause: float = 0.6, post: dict | None = None):
     last = None
     for i in range(tries):
         try:
-            req = urllib.request.Request(url, headers={
-                "User-Agent": UA,
-                "Accept": "application/json" if as_json else "text/html,*/*",
-                "Accept-Language": "ru,en;q=0.8"})
+            headers = {"User-Agent": UA,
+                       "Accept": "application/json" if as_json else "text/html,*/*",
+                       "Accept-Language": "ru,en;q=0.8"}
+            data = None
+            if post is not None:
+                data = json.dumps(post).encode("utf-8")
+                headers["Content-Type"] = "application/json"
+            req = urllib.request.Request(url, data=data, headers=headers)
             with urllib.request.urlopen(req, timeout=30) as r:
                 body = r.read().decode("utf-8", "replace")
             time.sleep(pause)
@@ -219,6 +223,55 @@ def src_tizilim(cfg: dict, since: datetime, fixtures: Path | None) -> list[dict]
     return list(rows.values())
 
 
+SK_METHOD = {"OT": "Открытый тендер", "OTP": "Открытый тендер с понижением", "CP": "Запрос ценовых предложений",
+             "CPP": "Запрос ценовых предложений с понижением", "OI": "Из одного источника"}
+SK_STATUS = {"PUBLISHED": "Опубликовано", "ACCEPTANCE": "Приём заявок", "COMPLETED": "Завершено", "CANCELED": "Отменено"}
+
+
+def src_zaksk(cfg: dict, since: datetime, fixtures: Path | None) -> list[dict]:
+    """Samruk-Kazyna portal: the public notice list its home page reads, newest first.
+    No keyword search here: we page through the newest notices and filter locally."""
+    c = cfg["sources"]["zaksk"]
+    rows: dict[str, dict] = {}
+    for p in range(c["max_pages"]):
+        if fixtures:
+            res = json.loads((fixtures / "zaksk_adverts.json").read_text("utf-8"))
+        else:
+            qs = urllib.parse.urlencode({"size": c["page_size"], "page": p, "sort": "lastModifiedDate,desc"})
+            res = fetch(f'{c["base"]}?{qs}', as_json=True, post={})
+            if isinstance(res, dict):  # a paged envelope instead of a bare list
+                res = res.get("content") or []
+        for r in res:
+            start = parse_iso(r.get("acceptanceBeginDateTime"))
+            end = parse_iso(r.get("acceptanceEndDateTime"))
+            ref = date = start or end
+            if not date or (end or start) < since:
+                continue
+            num = str(r.get("number") or r.get("id") or "")
+            key = "zakup:3:" + num  # same key as the group's notices mirrored on zakup.gov.kz
+            rows[key] = {
+                "key": key,
+                "source": "zakup.sk.kz",
+                "system": "Самрук-Казына",
+                "title": clean(r.get("nameRu") or r.get("nameKk")),
+                "org": "",
+                "date": ref.date().isoformat(),
+                "open_date": start.date().isoformat() if start else None,
+                "deadline": end.date().isoformat() if end else None,
+                "amount_kzt": r.get("sumTruNoNds"),
+                "method": SK_METHOD.get(r.get("tenderType"), r.get("tenderType")),
+                "status": SK_STATUS.get(r.get("advertStatus"), r.get("advertStatus")),
+                "ref": num,
+                "url": c["web"],
+            }
+        if fixtures or not res:
+            break
+        # newest first: stop once a whole page is older than the window
+        if all(((parse_iso(r.get("acceptanceEndDateTime")) or parse_iso(r.get("acceptanceBeginDateTime")) or since) < since) for r in res):
+            break
+    return list(rows.values())
+
+
 def sector_queries(cfg: dict, source: str) -> list[str]:
     seen = []
     for sc in cfg["sectors"].values():
@@ -228,9 +281,25 @@ def sector_queries(cfg: dict, source: str) -> list[str]:
     return seen
 
 
-SOURCES = {"zakup": src_zakup, "tizilim": src_tizilim, "korem": src_korem, "govkz": src_govkz}
-SOURCE_HOST = {"zakup": "zakup.gov.kz", "tizilim": "tizilim.gov.kz", "korem": "korem.kz", "govkz": "gov.kz"}
+SOURCES = {"zakup": src_zakup, "zaksk": src_zaksk, "tizilim": src_tizilim, "korem": src_korem, "govkz": src_govkz}
+SOURCE_HOST = {"zakup": "zakup.gov.kz", "zaksk": "zakup.sk.kz", "tizilim": "tizilim.gov.kz", "korem": "korem.kz", "govkz": "gov.kz"}
 DERIVED = ("score", "why", "link", "sector", "category", "first_seen", "is_new", "repeats")
+
+
+def dedupe(items: list[dict]) -> list[dict]:
+    """One notice can arrive twice (zakup.gov.kz mirror, the group portal, a carried copy):
+    keep a fresh record over a carried one, and the buyer name if only one copy has it."""
+    by_key: dict[str, dict] = {}
+    for it in items:
+        old = by_key.get(it["key"])
+        if old is None:
+            by_key[it["key"]] = it
+            continue
+        keep, other = (old, it) if ("_rep" in it and "_rep" not in old) else (it, old)
+        if not keep.get("org") and other.get("org"):
+            keep["org"] = other["org"]
+        by_key[it["key"]] = keep
+    return list(by_key.values())
 
 
 def carry_forward(previous: Path, failed: list[str], since: datetime) -> list[dict]:
@@ -427,11 +496,16 @@ def run(args) -> dict:
             errors.append(f"{name}: {e}")
             failed.append(name)
             print(f"  ! {name}: {e}", file=sys.stderr)
-    carried = carry_forward(Path(args.out), failed, since)
+    sticky = [n for n in SOURCES if cfg["sources"].get(n, {}).get("accumulate") and n not in failed
+              and cfg["sources"][n]["enabled"] and not fixtures]
+    carried = carry_forward(Path(args.out), failed + sticky, since)
+    sticky_n = sum(1 for i in carried if i.get("source") in {SOURCE_HOST[n] for n in sticky})
     if carried:
         collected += carried
-        errors.append(f"kept {len(carried)} items from the previous run for: {', '.join(failed)}")
-        print(f"  kept {len(carried)} previous items for {failed}", file=sys.stderr)
+        if len(carried) > sticky_n:
+            errors.append(f"kept {len(carried) - sticky_n} items from the previous run for: {', '.join(failed)}")
+        print(f"  kept {len(carried)} previous items for {failed + sticky}", file=sys.stderr)
+    collected = dedupe(collected)
 
     db = open_db(Path(args.db))
     stamp = now.isoformat(timespec="seconds")

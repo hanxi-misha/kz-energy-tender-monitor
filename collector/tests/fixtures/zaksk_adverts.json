@@ -1,0 +1,42 @@
+[
+ {
+  "id": 1275788,
+  "number": "1275788",
+  "nameRu": "Геолого-технологические исследования (ГТИ) и газовый каротаж в разведочных (оценочных) скважинах",
+  "tenderType": "OTP",
+  "sumTruNoNds": 59950000.0,
+  "acceptanceBeginDateTime": "2026-12-14T05:00:00Z",
+  "acceptanceEndDateTime": "2026-12-25T06:00:00Z",
+  "advertStatus": "PUBLISHED"
+ },
+ {
+  "id": 1268670,
+  "number": "1268670",
+  "nameRu": "Услуги по техническому обслуживанию систем SCADA",
+  "tenderType": "OT",
+  "sumTruNoNds": 32701000.0,
+  "acceptanceBeginDateTime": "2026-12-08T05:00:00Z",
+  "acceptanceEndDateTime": "2026-12-18T05:00:00Z",
+  "advertStatus": "PUBLISHED"
+ },
+ {
+  "id": 1279640,
+  "number": "1279640",
+  "nameRu": "Услуги по мойке автотранспорта/спецтехники",
+  "tenderType": "CPP",
+  "sumTruNoNds": 302247.0,
+  "acceptanceBeginDateTime": "2026-12-14T05:00:00Z",
+  "acceptanceEndDateTime": "2026-12-23T05:00:00Z",
+  "advertStatus": "PUBLISHED"
+ },
+ {
+  "id": 1279654,
+  "number": "1279654",
+  "nameRu": "Брус деревянный, мостовой",
+  "tenderType": "CPP",
+  "sumTruNoNds": 760000.0,
+  "acceptanceBeginDateTime": "2026-12-14T05:00:00Z",
+  "acceptanceEndDateTime": "2026-12-23T05:00:00Z",
+  "advertStatus": "PUBLISHED"
+ }
+]
