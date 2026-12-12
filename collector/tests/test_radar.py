@@ -98,7 +98,7 @@ class Offline(unittest.TestCase):
             self.assertEqual((got[0]["sector"], got[0]["category"]), ("storage_grid", cat), frag)
 
     def test_grid_sector_drops_car_batteries_office_ups_and_pipelines(self):
-        for frag in ["для автомобиля", "ИБП для офисных", "магистрального нефтепровода"]:
+        for frag in ["для автомобиля", "ИБП для офисных", "магистрального нефтепровода", "Услуги по обучению", "передаче данных GPRS"]:
             self.assertFalse(self.has(frag), frag)
 
     def test_sector_files_hold_one_sector_each(self):
