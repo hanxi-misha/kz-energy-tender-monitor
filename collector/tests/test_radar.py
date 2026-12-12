@@ -102,10 +102,19 @@ class Offline(unittest.TestCase):
         g = radar.Rules(cfg, json.loads((HERE.parent / "targets.json").read_text("utf-8")), "storage_grid")
         for title, org in [("Услуги по техническому обслуживанию систем SCADA", "ТОО \"Урал Ойл энд Газ\""),
                            ("Ревизия устройств релейной защиты, электроавтоматики вторичных цепей, электроизмерений (РЗиА) Карагайлинской ОФ", "ТОО \"Корпорация Казахмыс\""),
-                           ("Батареи аккумуляторные ( среди ТП)", "АО \"KEGOC\"")]:
+                           ("Батареи аккумуляторные ( среди ТП)", "Акционерное общество \"Казахстанская компания по управлению электрическими сетями\" (KEGOC)")]:
             it = {"title": title, "org": org, "source": "zakup.gov.kz", "key": "x", "amount_kzt": 2265140}
             s, _ = g.score(it)
             self.assertTrue(g.passes(it, s), title)
+
+    def test_grid_batteries_only_from_power_buyers(self):
+        g = radar.Rules(radar.load_config(), json.loads((HERE.parent / "targets.json").read_text("utf-8")), "storage_grid")
+        for title, org in [("2026-255-198 Аккумуляторные батареи (12V200Ah)", "АО \"Кселл\""),
+                           ("Аккумуляторная батарея 6 СТ 190 для ОТО ПЧ", "ГУ \"Департамент по чрезвычайным ситуациям\""),
+                           ("Аккумуляторная батарея свинцовая стартерная 6СТ -190", "АО \"Астана-Энергия\"")]:
+            it = {"title": title, "org": org, "source": "zakup.gov.kz", "key": "x", "amount_kzt": 5000000}
+            s, _ = g.score(it)
+            self.assertFalse(g.passes(it, s), title)
 
     def test_grid_sector_drops_car_batteries_office_ups_and_pipelines(self):
         for frag in ["для автомобиля", "ИБП для офисных", "магистрального нефтепровода", "Услуги по обучению", "передаче данных GPRS"]:

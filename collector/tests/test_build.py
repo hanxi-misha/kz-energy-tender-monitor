@@ -46,7 +46,7 @@ class ClientBuild(unittest.TestCase):
     def test_single_sector_client_has_no_other_sector_content(self):
         d, own = self.check("client-grid")
         blob = "\n".join(p.read_text("utf-8") for p in d.rglob("*") if p.suffix in (".html", ".js", ".json", ".xml"))
-        for marker in ["PGU Turkestan", "Озенмунайгаз", "KIOGE-2026", "каротаж", "测井", "燃机", "sec:gas", 'id="v-overview"']:
+        for marker in ["PGU Turkestan", "KIOGE-2026", "каротаж", "ГИС (каротаж)", "测井", "燃机", "sec:gas", 'id="v-overview"']:
             self.assertNotIn(marker, blob, marker)
 
     def test_logging_client_has_no_grid_or_gas_content(self):

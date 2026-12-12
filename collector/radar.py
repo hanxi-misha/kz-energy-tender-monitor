@@ -312,6 +312,8 @@ class Rules:
         self.min_score = sc["min_score"]
         self.require = re.compile(t["require"], re.I)
         self.require_news = re.compile(t["require_news"], re.I) if t.get("require_news") else None
+        # title term that counts only for certain buyers, e.g. batteries bought by a grid company
+        self.require_with_org = [(re.compile(a, re.I), re.compile(o)) for a, o in t.get("require_with_org", [])]
 
     def is_news(self, it: dict) -> bool:
         return it["source"] in NEWS_SOURCES
@@ -349,6 +351,8 @@ class Rules:
             return False
         title = it["title"] or ""
         if self.require.search(title):
+            return True
+        if any(ta.search(title) and og.search(it["org"] or "") for ta, og in self.require_with_org):
             return True
         return bool(self.is_news(it) and self.require_news and self.require_news.search(title))
 
