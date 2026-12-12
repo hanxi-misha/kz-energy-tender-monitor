@@ -486,7 +486,8 @@ def run(args) -> dict:
 
     collected, errors, failed = [], [], []
     for name, fn in SOURCES.items():
-        if not cfg["sources"][name]["enabled"] or (args.only and name not in args.only):
+        # offline tests exercise every parser, including sources switched off for live runs
+        if (not cfg["sources"][name]["enabled"] and not fixtures) or (args.only and name not in args.only):
             continue
         try:
             got = fn(cfg, since, fixtures)
