@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>哈萨克斯坦燃机项目监控</title>
+<title>Kazakhstan Energy Tender Monitor</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Noto+Serif:wght@500;600&display=swap" rel="stylesheet">
 <style>
@@ -40,8 +40,8 @@ nav.tabs a[aria-current=page]{color:var(--ink);border-color:var(--tl);font-weigh
 </style>
 <header class="top">
  <div class="brand"><svg width="34" height="34" viewBox="0 0 34 34" aria-hidden="true"><circle cx="17" cy="17" r="16" fill="#0b5d63"/><path d="M17 7c3 4 6 6.5 6 11a6 6 0 0 1-12 0c0-2.5 1.2-4 2.6-5.6.2 2 1.2 3.2 2.4 3.6-.6-3 .4-6 1-9z" fill="#ff8a4c"/></svg>
- <div><b data-i="title">哈萨克斯坦燃机项目监控</b><span data-i="sub">燃气轮机发电 · 项目跟踪与撮合 · 小样</span></div></div>
- <div style="display:flex;flex-wrap:wrap;gap:10px"><div class="lang" id="sec" role="group" aria-label="Sector"><button data-s="gas" data-i="secGas">燃机发电</button><button data-s="log" data-i="secLog">石油测井</button></div>
+ <div><b data-i="title">Kazakhstan Energy Tender Monitor</b><span data-i="sub"></span></div></div>
+ <div style="display:flex;flex-wrap:wrap;gap:10px"><div class="lang" id="sec" role="group" aria-label="Sector"></div>
  <div class="lang" role="group" aria-label="Language"><button data-l="zh">中文</button><button data-l="ru">RU</button><button data-l="en">EN</button></div></div>
 </header>
 <nav class="tabs" id="tabs"></nav>
@@ -61,7 +61,8 @@ nav.tabs a[aria-current=page]{color:var(--ink);border-color:var(--tl);font-weigh
 @media(max-width:860px){.ov{grid-template-columns:minmax(0,1fr)}}
 </style>
 <main>
-<section id="v-overview" class="view">
+<!--sec:gas-->
+<section id="v-overview" class="view" hidden>
  <div class="band"><div class="wrap ov">
   <div>
    <h1 data-i="ovT">南部与西部燃机项目密集推进，多个已拍卖项目尚未公开总包与融资</h1>
@@ -77,6 +78,7 @@ nav.tabs a[aria-current=page]{color:var(--ink);border-color:var(--tl);font-weigh
  </div>
  <p class="wrap sm mut" style="margin-top:18px" data-i="note">数据为公开信息人工整理，最后核实 2026-12-05；每条数据附来源链接。招标雷达由采集器每日更新。</p></div>
 </section>
+<!--/sec:gas-->
 
 <style>
 .flt{display:flex;flex-wrap:wrap;gap:10px;margin:14px 0 18px}
@@ -101,6 +103,7 @@ tbody tr{cursor:pointer}tbody tr:hover{background:var(--card)}
 .tag{display:inline-block;font-size:12px;padding:2px 8px;border-radius:20px;background:var(--fl2);color:var(--fl);margin:2px 4px 2px 0;white-space:nowrap}
 .tag.s{background:var(--tl2);color:var(--tl)}
 </style>
+<!--sec:gas-->
 <section id="v-projects" class="view" hidden>
  <div class="band"><div class="wrap">
   <h1 style="font-size:clamp(26px,3.2vw,36px)" data-i="pjT">项目库</h1>
@@ -108,6 +111,7 @@ tbody tr{cursor:pointer}tbody tr:hover{background:var(--card)}
   <div class="scroll"><table class="stack" id="tP"></table></div>
  </div></div>
 </section>
+<!--/sec:gas-->
 
 <style>
 .mx{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:16px}
@@ -116,6 +120,7 @@ tbody tr{cursor:pointer}tbody tr:hover{background:var(--card)}
 .it b{display:block;font-weight:600}.it span{font-size:13px;color:var(--mut)}
 .seg{display:inline-flex;border:1px solid var(--rule);border-radius:8px;overflow:hidden;margin:12px 0 18px}.seg button{border:0;background:none;padding:0 16px;min-height:44px;cursor:pointer}.seg button[aria-pressed=true]{background:var(--fl);color:#fff}
 </style>
+<!--sec:gas-->
 <section id="v-match" class="view" hidden>
  <div class="band"><div class="wrap">
   <h1 style="font-size:clamp(26px,3.2vw,36px)" data-i="mxT">撮合机会</h1>
@@ -124,7 +129,9 @@ tbody tr{cursor:pointer}tbody tr:hover{background:var(--card)}
   <div class="mx" id="mx"></div>
  </div></div>
 </section>
+<!--/sec:gas-->
 
+<!--sec:gas-->
 <section id="v-installed" class="view" hidden>
  <div class="band"><div class="wrap">
   <h1 style="font-size:clamp(26px,3.2vw,36px)" data-i="inT">存量燃气电厂</h1>
@@ -132,7 +139,9 @@ tbody tr{cursor:pointer}tbody tr:hover{background:var(--card)}
   <div class="scroll"><table class="stack" id="tI"></table></div>
  </div></div>
 </section>
+<!--/sec:gas-->
 
+<!--sec:gas-->
 <section id="v-companies" class="view" hidden>
  <div class="band"><div class="wrap">
   <h1 style="font-size:clamp(26px,3.2vw,36px)" data-i="coT">企业库</h1>
@@ -140,6 +149,7 @@ tbody tr{cursor:pointer}tbody tr:hover{background:var(--card)}
   <div class="scroll"><table class="stack" id="tC"></table></div>
  </div></div>
 </section>
+<!--/sec:gas-->
 
 <style>
 .tl{border-left:2px solid var(--rule);margin-left:6px}.ev{position:relative;padding:0 0 18px 20px}.ev::before{content:"";position:absolute;left:-7px;top:6px;width:12px;height:12px;border-radius:50%;background:var(--tl)}
@@ -150,18 +160,20 @@ tbody tr{cursor:pointer}tbody tr:hover{background:var(--card)}
 </style>
 <section id="v-radar" class="view" hidden>
  <div class="band"><div class="wrap">
-  <h1 style="font-size:clamp(26px,3.2vw,36px)" data-i="rdT">招标雷达</h1>
-  <p class="mut" data-i="rdD">采集器每天从统一采购平台、KOREM 和政府网站抓取，筛选后关联到项目库。</p>
-  <div style="margin-top:18px"><h2 data-i="autoT">自动采集的采购与新闻信号</h2><p class="sm mut" data-i="autoD"></p><p class="sm" id="rMeta"></p>
+  <h1 style="font-size:clamp(26px,3.2vw,36px)" data-i="rdT"></h1>
+  <p class="mut" data-i="rdD"></p>
+  <div style="margin-top:18px"><h2 data-i="autoT"></h2><p class="sm mut" data-i="autoD"></p><p class="sm" id="rMeta"></p>
    <div class="flt"><input id="rq" type="search"><select id="rCat"></select><select id="rF"></select><select id="rS"></select></div>
    <div class="flt flt2"><span class="fl" id="lAmt"></span><input id="rA1" type="number" min="0" step="any" inputmode="decimal"><span class="fl">–</span><input id="rA2" type="number" min="0" step="any" inputmode="decimal"><select id="rDF"></select><input id="rD1" type="date"><span class="fl">–</span><input id="rD2" type="date"><button type="button" id="rReset" class="fbtn"></button><a id="rRss" class="fl sm" href="feeds/gas_turbine.xml" target="_blank" rel="noopener"></a></div>
    <div class="scroll rscroll"><table class="stack" id="tR"></table></div>
    <nav class="pager" id="rPg" aria-label="Pagination"></nav></div>
+  <!--sec:gas-->
   <div class="two" id="rGas" style="margin-top:32px">
    <div><h2 data-i="evT">近期事件</h2><div class="tl" id="ev"></div></div>
    <div><h2 data-i="plT">监控平台</h2><div class="pl" id="pl"></div>
     <h2 style="margin-top:24px" data-i="kwT">检索关键词</h2><div class="kw" id="kw"></div></div>
   </div>
+  <!--/sec:gas-->
  </div></div>
 </section>
 
@@ -188,7 +200,7 @@ tbody tr{cursor:pointer}tbody tr:hover{background:var(--card)}
   <p class="mut" id="clD"></p>
   <div class="flt"><input id="cq" type="search"></div>
   <div class="scroll"><table class="stack" id="tCl"></table></div>
-  <p class="sm mut" style="margin-top:18px"><span data-i="clOpN"></span> <a href="#lg-sources" data-i="srcT"></a></p>
+  <p class="sm mut" style="margin-top:18px"><span data-i="clOpN"></span> <a href="#lg-sources" id="clSrc" data-i="srcT"></a></p>
  </div></div>
 </section>
 
@@ -213,146 +225,23 @@ dialog::backdrop{background:rgba(10,20,22,.5)}
 </style>
 <dialog id="dlg"><div class="dh"><h2 id="dT"></h2><button id="dX" aria-label="Close">×</button></div><div class="db" id="dB"></div></dialog>
 
+<!-- one file per sector: a client build copies only the sectors that client may see -->
+<script src="sec/gas.js"></script>
+<script src="sec/log.js"></script>
+<script src="sec/grid.js"></script>
 <script>
 {
-const SRC={
-pm31061:"https://primeminister.kz/en/news/reviews/realizaciia-porucenii-prezidenta-novaia-generaciia-i-investicii-meniaiut-energosistemu-kazaxstana-31061",
-pm31193:"https://primeminister.kz/en/news/olzas-bektenov-proveril-realizaciiu-porucenii-prezidenta-po-stroitelstvu-elektrostancii-v-turkestanskoi-oblasti-31193",
-pm26978:"https://primeminister.kz/en/news/ministry-of-energy-works-out-measures-plan-for-electric-power-industry-development-26-gw-of-new-generating-capacities-to-be-commissioned-26978",
-kap155908:"https://kapital.kz/economic/155908/pgu-turkestan-mogut-vyvesti-na-polnuyu-moshnost-ranshe-sroka.html",
-tr4224974:"https://trend.az/casia/kazakhstan/4224974.html",qg2572:"https://qazaqgreen.com/en/news/kazakhstan/2572/",
-tr4173970:"https://www.trend.az/casia/kazakhstan/4173970.html",gev:"https://www.gevernova.com/news/press-releases/ges-gas-turbines-will-power-the-first-combined-heat-and-power-plant-in-kazakhstan",
-k3711:"https://korem.kz/en/news/novosti/3711",tr4251733:"https://www.trend.az/casia/kazakhstan/4251733.html",
-sk76867:"https://sk.kz/press-center/news/76867/?lang=en",ifx91028:"https://interfax.com/newsroom/top-stories/91028/",
-se2761:"https://samruk-energy.kz/en/press-center/news/2761-during-a-visit-to-almaty-nurlybek-nalibayev-reviewed-progress-of-large-scale-modernization-works-at-chp-2-and-chp-3",
-gemAlm3:"https://www.gem.wiki/Almaty-3_power_station",
-se2071:"https://samruk-energy.kz/en/press-center/news/2071-samruk-energy-and-ucc-holding-sign-shareholders-agreement-for-kyzylorda-ccgt-project",
-se2444:"https://samruk-energy.kz/en/shareholders-and-investors/all-projects/2444-project-construction-of-1100-mw-combined-cycle-gas-turbine-power-plant-in-kyzylorda-region",
-gov241809:"https://www.gov.kz/memleket/entities/kyzylorda-tabigat/press/article/details/241809",
-k169:"https://korem.kz/en/news/novosti/169",k47:"https://korem.kz/en/news/novosti/47",k166:"https://korem.kz/en/news/novosti/166",k3320:"https://korem.kz/en/news/novosti/3320",k3436:"https://korem.kz/en/news/novosti/3436",
-qg2201:"https://qazaqgreen.com/en/news/kazakhstan/2201/",qg3185:"https://qazaqgreen.com/en/news/kazakhstan/3185/",
-orda:"https://en.orda.kz/kazakhstan-promises-high-tariffs-to-attract-investors-for-new-gas-power-plants-10454/",
-tr4232422:"https://www.trend.az/casia/kazakhstan/4232422.html",gemAkt2:"https://gem.wiki/Aktobe_2_power_station",
-tr4219370:"https://www.trend.az/casia/kazakhstan/4219370.html",
-kap152348:"https://kapital.kz/economic/152348/iz-kitaya-v-zhambylskuyu-oblast-otpravili-pervuyu-turbinu-dlya-novoj-elektrostancii.html",
-kap143219:"https://kapital.kz/economic/143219/na-zhambylskoj-gres-postroyat-pyat-gazoturbinnyh-ustanovok.html",
-qzi2027:"https://qazinform.com/amp/kazakhstan-to-fully-meet-electricity-demand-from-early-2027-f0469f/",
-qziAktau:"https://qazinform.com/news/kazakhstan-to-build-160-mw-combined-cycle-power-plant-in-aktau-637b76",
-ifx117573:"https://interfax.com/newsroom/top-stories/117573/",gov1184982:"https://www.gov.kz/memleket/entities/energo/press/news/details/1184982?lang=ru",
-gov1191325:"https://www.gov.kz/memleket/entities/mangystau/press/news/details/1191325?lang=ru",
-gemKarab:"https://gem.wiki/Karabatan_power_station",ptKarab:"https://www.power-technology.com/marketdata/power-plant-profile-karabatan-power-plant-kazakhstan",
-gemAtyCHP:"https://www.gem.wiki/Atyrau_CHP_power_station",batys:"https://batyspower.kz/en/development-prospects.html",gemUralsk:"https://gem.wiki/GTPP-500_Uralsk_power_station",
-kurANPZ:"https://kz.kursiv.media/en/2023-10-18/chinese-cncec-shows-interest-in-the-construction-of-a-gas-turbine-power-plant-in-atyrau/",
-kurSK:"https://kz.kursiv.media/en/2023-08-11/samruk-kazyna-wants-private-investors-to-pay-for-power-plant-in-atyrau/",
-gemANPZ:"https://www.gem.wiki/Atyrau_Oil_Refinery_power_station",kap118106:"https://kapital.kz/economic/118106/dlya-elektrosnabzheniya-anpz-khotyat-postroit-gazoturbinnuyu-stantsiyu.html",
-gemZhez:"https://gem.wiki/Zhezkazgan_power_station",cacp:"https://centralasiaclimateportal.org/kazakhstan-plans-to-add-570-mw-of-new-renewable-capacity-in-2027/",
-kmg:"https://www.kmg.kz/en/press-center/press-releases/na-gaz/",caspian:"https://caspianpost.com/energy/kazmunaygas-eni-complete-key-phase-of-hybrid-energy-complex",
-at2027:"https://astanatimes.com/2026/08/after-ending-power-shortages-kazakhstan-can-become-electricity-exporter/",
-gemAktGen:"https://www.gem.wiki/Aktobe_Generatsiya_steel_plant_power_station",
-gemTCO3:"https://gem.wiki/Tengizchevroil_3_power_station",gemFGP:"https://www.gem.wiki/Tengizchevroil_Future_Growth_Project_power_station",
-gemZhG:"https://gem.wiki/Zhambyl_GRES_power_station",gemShy3:"https://gem.wiki/Shymkent_CHP-3_power_station",tr3671531:"https://www.trend.az/casia/kazakhstan/3671531.html",
-ice:"https://www.ice.it/it/news/notizie-dal-mondo/300801",gov1337740:"https://www.gov.kz/org/energo/press/news/details/1337740?lang=ru",zk40602977:"https://zakup.gov.kz/announcement/40602977",zk37083308:"https://zakup.gov.kz/announcement/37083308",zk31688201:"https://zakup.gov.kz/announcement/31688201",zk40854931:"https://zakup.gov.kz/announcement/40854931",zakup:"https://zakup.gov.kz/",goszak:"https://www.gov.kz/org/vko-goszakup/press/news?lang=en",korem:"https://korem.kz/en/page/aukciony-mrg"
-};
-const STAGES=["mou","dev","auc","bld","com","op"];
-const SCOL={mou:"#b7c4c9",dev:"#7fb2b5",auc:"#d4521b",bld:"#0b5d63",com:"#2f8a6e",op:"#14161a"};
-const OPPS=["epc","inv","fin","eqp","svc"];
-const RG={tur:["图尔克斯坦州","Туркестанская обл.","Turkestan Region"],kyz:["克孜勒奥尔达州","Кызылординская обл.","Kyzylorda Region"],alm:["阿拉木图","Алматы","Almaty"],ast:["阿斯塔纳","Астана","Astana"],shy:["奇姆肯特","Шымкент","Shymkent"],aty:["阿特劳州","Атырауская обл.","Atyrau Region"],akt:["阿克托别州","Актюбинская обл.","Aktobe Region"],zha:["江布尔州","Жамбылская обл.","Zhambyl Region"],man:["曼吉斯套州","Мангистауская обл.","Mangystau Region"],wko:["西哈萨克斯坦州","ЗКО","West Kazakhstan"],uly:["乌鲁套州","Улытауская обл.","Ulytau Region"],zhe:["杰特苏州","обл. Жетысу","Zhetysu Region"]};
-// P: id, names[zh,ru,en], region, lon, lat, MW, tech, stage, codYear(0=unknown), owner, epc, oem, finance, cod text, opps, note[zh,ru,en], sources
-const P=[
-["turk",["图尔克斯坦燃气联合循环电站","ПГУ «Туркестан»","Turkestan CCGT"],"tur",69.9,42.4,1113,"CCGT","bld",2027,"PGU Turkestan LLP (Samruk-Kazyna)","Doosan Enerbility + Bazis Construction","Siemens Energy (GT); Doosan Škoda Power (ST)","Development Bank of Kazakhstan, KZT 290 bn (2026-09)","2027",["svc"],["全国最大燃机项目，设计约1113 MW。政府要求提前到2027年底全部建成。","Крупнейший газотурбинный проект страны (~1113 МВт). Правительство предложило завершить до конца 2027 г.","Largest gas project in the country (~1,113 MW). Government has asked for completion by end-2027."],["pm31193","kap155908","tr4224974","qg2572"]],
-["kyz240",["克孜勒奥尔达 240MW 热电联产","ПГУ Кызылорда 240 МВт","Kyzylorda 240 MW CHP"],"kyz",65.5,44.85,240,"CCGT/CHP","com",2026,"Aksa Energy Qyzylorda LLP","Aksa Energy","GE Vernova 6F.03 ×2","—","2026",["svc"],["2022年灵活电源拍卖中标。2026年4月起两台燃机连续运行，汽轮机待投运。","Победитель аукциона 2022 г. С апреля 2026 г. работают две ГТУ, паровая турбина вводится.","Won the 2022 flexible-capacity auction. Two GTs running since Apr 2026; steam turbine pending."],["tr4173970","gev","k3711"]],
-["alm2",["阿拉木图第二热电厂煤改气","Перевод Алматинской ТЭЦ-2 на газ","Almaty CHP-2 gas conversion"],"alm",76.85,43.3,600,"GT/CHP","com",2026,"AlES (Samruk-Energy)","Dongfang Electric Intl + PowerChina SEPCO1 + PowerChina Hebei","—","EBRD","2026",["svc"],["电功率提升至600 MW、热功率957 Gcal/h。2026年11月完成97%，11月26日首台燃机启动。","Мощность до 600 МВт и 957 Гкал/ч. Готовность 97%; 26.11.2026 запущена первая ГТУ.","Up to 600 MW and 957 Gcal/h. 97% complete in Nov 2026; first gas turbine started on 26 Nov 2026."],["gov1337740","tr4251733","sk76867","ifx91028"]],
-["alm3",["阿拉木图第三热电厂改造（燃气联合循环）","Реконструкция Алматинской ТЭЦ-3 (ПГУ)","Almaty CHP-3 reconstruction (CCGT)"],"alm",77.0,43.6,544,"CCGT/CHP","bld",2026,"AlES (Samruk-Energy)","Kazakh consortium","Ansaldo Energia AE94.2 (GEM)","—","2026",["svc"],["改造后电功率543.6 MW，首台燃机已就位。","Мощность после реконструкции 543,6 МВт; первая ГТУ установлена.","543.6 MW after reconstruction; first GT set on its foundation."],["se2761","tr4251733","gemAlm3"]],
-["alm1",["阿拉木图第一热电厂改造（200–250MW 燃气联合循环）","Реконструкция Алматинской ТЭЦ-1 с ПГУ 200–250 МВт","Almaty CHP-1 reconstruction with 200–250 MW CCGT"],"alm",76.95,43.24,250,"CCGT/CHP","dev",0,"AlES (Samruk-Energy)","ND","ND","ND","—",["epc","eqp","fin"],["AlES于2026年10月招标修订可研（ТЭЦ-1 改造并新建200–250 MW燃气联合循环），预算约6.29亿坚戈。由采集器在 zakup.gov.kz 发现。","В октябре 2026 г. АлЭС объявило тендер на корректировку ТЭО реконструкции ТЭЦ-1 с ПГУ 200–250 МВт (~629 млн тг). Найдено сборщиком на zakup.gov.kz.","AlES tendered a revised feasibility study in Oct 2026 for rebuilding CHP-1 with a 200–250 MW CCGT (~KZT 629m). Found by the collector on zakup.gov.kz."],["zk40602977"]],
-["kyz1100",["克孜勒奥尔达 1100MW 燃气联合循环","ПГУ 1100 МВт, Кызылординская обл.","Kyzylorda 1,100 MW CCGT"],"kyz",65.2,44.6,1100,"CCGT","dev",0,"Samruk-Energy + UCC Holding (Power International Holding, Qatar)","ND","ND","ND","—",["epc","eqp","fin"],["已签股东协议成立合资公司；2026年7月发布环评公示。配套500 kV线路。总包、设备、融资均未公开。","Подписано акционерное соглашение; в июле 2026 г. — объявление о слушаниях по ОВОС. Включает ЛЭП 500 кВ. EPC, оборудование и финансирование не раскрыты.","Shareholders' agreement signed; EIA hearing notice Jul 2026. Includes 500 kV lines. EPC, OEM and financing not disclosed."],["se2071","se2444","gov241809"]],
-["ast500",["阿斯塔纳 500MW 燃气联合循环","ПГУ 500 МВт, Астана","Astana 500 MW CCGT"],"ast",71.45,51.15,500,"CCGT","auc",0,"Green Era company LLP","ND","ND","ND","—",["epc","eqp","fin"],["2025年12月15日拍卖中标，电价16,259,800坚戈/MW·月（降幅仅0.25%）。","Аукцион 15.12.2025, цена 16 259 800 тг/МВт·мес (снижение 0,25%).","Auction 15 Dec 2025 at KZT 16,259,800/MW·month (0.25% below cap)."],["k169","k3320"]],
-["shy500",["奇姆肯特 500MW 燃气联合循环","ПГУ 500 МВт, Шымкент","Shymkent 500 MW CCGT"],"shy",69.6,42.32,500,"CCGT","auc",0,"NextGen Power Systems Ltd","ND","ND","ND","—",["epc","eqp","fin"],["2025年12月首拍流拍，2026年1月19日重拍中标，电价9,600,000坚戈/MW·月（降41.2%）。","Первый аукцион не состоялся; на повторном 19.01.2026 цена 9 600 000 тг/МВт·мес (−41,2%).","First auction failed; repeat auction 19 Jan 2026 won at KZT 9,600,000/MW·month (−41.2%)."],["k47","k166","qg3185"]],
-["aty250",["阿特劳 250MW 燃气联合循环","ПГУ 250 МВт, Атырау","Atyrau 250 MW CCGT"],"aty",51.75,47.2,250,"CCGT","auc",2028,"STERNA Power LLP","ND","ND","ND","2028",["epc","eqp","fin"],["2024年8月拍卖中标，10,094,000坚戈/MW·月。","Аукцион августа 2024 г., 10 094 000 тг/МВт·мес.","Won Aug 2024 auction at KZT 10,094,000/MW·month."],["qg2201","orda","tr4232422"]],
-["akt250",["阿克托别 250MW 燃气联合循环","ПГУ 250 МВт, Актобе","Aktobe 250 MW CCGT"],"akt",57.2,50.29,250,"CCGT","auc",2028,"Energy Flow Generation LLP","ND","ND","ND","2028",["epc","eqp","fin"],["2024年拍卖中标，约10.5百万坚戈/MW·月。GEM记录还有第二台250 MW机组（2030年）。","Аукцион 2024 г., ~10,5 млн тг/МВт·мес. По данным GEM, второй блок 250 МВт — к 2030 г.","Won 2024 auction at ~KZT 10.5m/MW·month. GEM lists a second 250 MW unit for 2030."],["orda","gemAkt2","tr4232422"]],
-["tar150",["塔拉兹 150MW 燃气联合循环","ПГУ 150 МВт, Тараз","Taraz 150 MW CCGT"],"zha",71.3,42.95,150,"CCGT","auc",2028,"GazEnergyQZ LLP","ND","ND","ND","2028",["epc","eqp","fin"],["2024年8月拍卖中标，10,500,000坚戈/MW·月。","Аукцион августа 2024 г., 10 500 000 тг/МВт·мес.","Won Aug 2024 auction at KZT 10,500,000/MW·month."],["k3436","orda"]],
-["myrz",["江布尔州 200MW 灵活调峰机组（Myrzatai）","Маневренные ГТУ 200 МВт (ГЭС Мырзатай)","Zhambyl 200 MW flexible GTs (Myrzatai)"],"zha",71.6,43.2,200,"GT","bld",2027,"GES Myrzatai LLP","—","Dongfang Turbine G50 ×3 (150 MW) + 3 GT (60 MW)","—","2027 / 2028",["svc"],["2024年拍卖中标。首台国产G50燃机已于2026年9月从中国发运。","Победитель аукциона 2024 г. Первая турбина G50 отгружена из Китая в сентябре 2026 г.","2024 auction winner. First G50 turbine shipped from China in Sep 2026."],["tr4219370","kap152348","orda"]],
-["zhgres",["江布尔国家区域电站 5 台燃机","5 ГТУ на Жамбылской ГРЭС","Zhambyl GRES — 5 GT units"],"zha",71.48,42.84,210,"GT","bld",2027,"Zhambyl GRES","—","ND","—","2027",["svc"],["在建5台燃气轮机，合计210 MW。","Строятся 5 ГТУ общей мощностью 210 МВт.","Five gas turbine units, 210 MW in total, under construction."],["kap143219","qzi2027"]],
-["akt160",["阿克套 160MW 燃气联合循环（华电）","ПГУ 160 МВт, Актау (Huadian)","Aktau 160 MW CCGT (Huadian)"],"man",51.2,43.65,160,"CCGT","bld",2027,"Aktau Energy Company (China Huadian 70% / Kazakh side 30%)","—","—","Chinese bank syndicate KZT 87.9 bn; QIC","2027",["svc"],["投资约1080亿坚戈；建在MAEK厂区，协议期满无偿移交MAEK。","Инвестиции ~108 млрд тг; на площадке МАЭК, по окончании срока передаётся МАЭК безвозмездно.","~KZT 108 bn; built on MAEK's site and handed to MAEK free at term end."],["qziAktau","ifx117573","gov1184982"]],
-["akt500",["阿克套 2×250MW 燃气联合循环","ПГУ 2×250 МВт, Актау","Aktau 2×250 MW CCGT"],"man",51.35,43.8,500,"CCGT","mou",0,"Huadian Overseas Investment (MoU)","—","—","—","—",["epc","eqp"],["曼吉斯套州与华电海外投资签署合作备忘录。","Подписан меморандум с Huadian Overseas Investment Co.","Memorandum signed with Huadian Overseas Investment Co."],["gov1191325"]],
-["karab",["卡拉巴坦电站扩建","Расширение ПГУ Карабатан","Karabatan CCGT expansion"],"aty",52.1,46.95,310,"CCGT","dev",2027,"Karabatan Utility Solutions (Samruk-Kazyna)","ND (phase 1: Doosan)","Phase 1: Siemens","—","2027 (GlobalData)",["epc","eqp"],["规划从310 MW扩至620 MW；第一阶段为2×50 MW燃机+65 MW汽轮机。","Расширение с 310 до 620 МВт; 1-й этап — 2 ГТУ по 50 МВт + ПТ 65 МВт.","Expansion from 310 to 620 MW; phase 1 is 2×50 MW GT + 65 MW ST."],["pm26978","gemKarab","ptKarab"]],
-["atychp",["阿特劳热电厂扩建 5 台燃机","5 ГТУ на Атырауской ТЭЦ","Atyrau CHP — 5 new GT units"],"aty",51.94,47.08,130,"GT/CHP","dev",2028,"Atyrau CHP","ND","ND","—","2028",["epc","eqp"],["2023年与能源部签投资协议，扩容约130 MW；5台燃机计划2028年投运。","Инвестсоглашение 2023 г. (+130 МВт); 5 ГТУ — к 2028 г.","2023 investment agreement (+130 MW); five GT units due 2028."],["tr4232422","gemAtyCHP"]],
-["batys",["乌拉尔斯克燃机电站扩建（Batys Power）","Расширение ГТЭС Уральск (Batys Power)","Uralsk GTPP expansion (Batys Power)"],"wko",51.1,51.27,264,"GT→CCGT","dev",2028,"Batys Power LLP","ND","ND","ND","2028",["epc","eqp","fin"],["场地已预留2台燃机及余热锅炉；能源部列入2028年投运计划（GEM：2×132 MW）。","Площадка подготовлена под 2 ГТУ и котлы-утилизаторы; ввод в 2028 г. (GEM: 2×132 МВт).","Site prepared for two GTs plus HRSGs; on the 2028 plan (GEM: 2×132 MW)."],["tr4232422","batys","gemUralsk"]],
-["anpz",["阿特劳炼油厂 154MW 燃机电站","ГТЭС Атырауского НПЗ 154 МВт","Atyrau Refinery 154 MW GTPP"],"aty",51.93,47.03,154,"GT","dev",2028,"Atyrau Refinery (KazMunayGas)","TBD","TBD","Private investors sought","2028",["inv","epc","fin"],["萨姆鲁克-卡泽纳表示由私人投资建设；2023年中国化学工程（CNCEC）表达参与意向。","Фонд планирует частные инвестиции; в 2023 г. интерес проявила CNCEC.","Samruk-Kazyna wants private investors; CNCEC expressed interest in 2023."],["kurSK","kurANPZ","gemANPZ","kap118106"]],
-["zhez",["杰兹卡兹甘热电厂燃气联合循环机组","ПГУ на Жезказганской ТЭЦ","Zhezkazgan CHP CCGT unit"],"uly",67.74,47.79,70,"CCGT","bld",2027,"Kazakhmys Energy","Chinese contractor","—","—","2027",["svc"],["2023年8月签约建约100 MW燃气联合循环机组；2027年计划投运70 MW。","Контракт (авг. 2023) на ПГУ ~100 МВт; в 2027 г. — ввод 70 МВт.","Contract signed Aug 2023 for a ~100 MW CCGT; 70 MW due in 2027."],["gemZhez","cacp"]],
-["zhan",["扎瑙津 120MW 燃气电站（KMG–Eni 混合能源）","ГЭС 120 МВт, Жанаозен (КМГ–Eni)","Zhanaozen 120 MW gas plant (KMG–Eni hybrid)"],"man",52.85,43.35,120,"GPU","com",2026,"KazMunayGas + Eni","—","Wärtsilä (6 gas engines)","—","2026 Q3",["svc"],["247 MW混合能源（燃气+光伏+风电）的一部分；2026年7月首次工业发电。","Часть гибридного комплекса 247 МВт; первая выработка в июле 2026 г.","Part of a 247 MW hybrid complex; first power Jul 2026."],["kmg","caspian"]],
-["bask",["Baskuat Energoprom 一期燃气内燃机组","ГПУ «Баскуат Энергопром», 1-й этап","Baskuat Energoprom gas engines, phase 1"],"aty",53.0,47.5,35,"GPU","dev",2027,"Baskuat Energoprom LLP","—","—","—","2027",["eqp"],["一期5台燃气内燃机组，合计34.7 MW。","5 газопоршневых установок, 34,7 МВт.","Five gas engines, 34.7 MW."],["at2027","cacp"]],
-["aktgen",["Aktobe Generatsiya 钢厂自备电站","Электростанция «Актобе Генерация»","Aktobe Generatsiya steel-plant power station"],"akt",57.4,50.0,85,"CCGT","dev",0,"Aktobe Generatsiya LLC","—","—","—","—",["epc","eqp"],["钢厂自备85 MW燃气联合循环，处于建设前阶段（GEM）。","ПГУ 85 МВт для сталеплавильного завода, предстроительная стадия (GEM).","85 MW captive CCGT for a steel plant, pre-construction (GEM)."],["gemAktGen"]]
-];
-// installed: names, region, MW, units/equipment, year, owner, note, src
-const I=[
-[["卡拉巴坦燃气联合循环电站","ПГУ Карабатан","Karabatan CCGT"],"aty",310,"Siemens (GT), Doosan Škoda (gen); EPC Doosan","2020","Karabatan Utility Solutions",["扩建计划见项目库","См. расширение","See expansion project"],"ptKarab"],
-[["阿特劳热电厂","Атырауская ТЭЦ","Atyrau CHP"],"aty",345,"GT 100 MW (2014/15), 60 MW (2017), 65 MW (2023) + steam 1969–1980","1969–2023","Atyrau CHP",["老蒸汽机组+多台燃机","Старые ПТ + ГТУ","Old steam + several GTs"],"gemAtyCHP"],
-[["田吉兹 GTES-242","ТШО ГТЭС-242","Tengizchevroil GTES-242"],"aty",242,"—","—","Tengizchevroil",["油田自备","Собственные нужды","Oilfield captive"],"gemTCO3"],
-[["田吉兹 FGP 电站","ТШО ПБР-ПУУД","Tengizchevroil FGP power station"],"aty",650,"5 units","2020s","Tengizchevroil",["油田自备","Собственные нужды","Oilfield captive"],"gemFGP"],
-[["乌拉尔斯克燃机电站","ГТЭС Уральск","Uralsk GTPP"],"wko",100,"GT 100 MW","2016","Batys Power",["扩建计划见项目库","См. расширение","See expansion project"],"gemUralsk"],
-[["江布尔国家区域电站","Жамбылская ГРЭС","Zhambyl GRES"],"zha",1230,"Steam 200 MW units (gas / fuel oil)","1967–","Zhambyl GRES",["老旧蒸汽机组；新增5台燃机在建","Старые ПТ; строятся 5 ГТУ","Ageing steam units; 5 GTs being added"],"gemZhG"],
-[["奇姆肯特第三热电厂","Шымкентская ТЭЦ-3","Shymkent CHP-3"],"shy",160,"—","—","3-Energoortalyk JSC",["曾提出新建450 MW联合循环","Предлагалась ПГУ 450 МВт","A 450 MW CCGT was proposed"],"gemShy3"],
-[["阿克托别热电厂","Актюбинская ТЭЦ","Aktobe CHP"],"akt",null,"GT 57 MW (new unit)","—","Aktobe CHP",["已加装57 MW燃机","Установлена ГТУ 57 МВт","57 MW GT added"],"tr3671531"],
-[["MAEK 阿克套能源综合体","МАЭК, Актау","MAEK, Aktau"],"man",null,"—","—","MAEK LLP",["设备磨损约80%，2023年两次重大事故：改造/运维需求强","Износ ~80%, две аварии в 2023 г.","~80% equipment wear, two major outages in 2023"],"ice"],
-[["Tekeli 能源综合体","Текелийский энергокомплекс","Tekeli Energy Complex"],"zhe",null,"3 GT units (completed)","2026","Tekeli Energy Complex LLP",["3台燃机已完工","Завершены 3 ГТУ","Three GT units completed"],"pm31193"],
-[["克孜勒奥尔达市热电厂（KTETs）","Кызылординская ТЭЦ (ГКП «КТЭЦ»)","Kyzylorda city CHP (KTETs)"],"kyz",null,"GT engines ДЖ-59Л3","—","GKP KTETs (Kyzylorda region)",["持续采购燃机备件与燃机润滑油（采集器发现）","Регулярные закупки запчастей ГТД и масла","Recurring GT spare-part and oil purchases (found by collector)"],"zk37083308"],
-[["乌拉尔斯克热电厂","Уральская ТЭЦ","Uralsk CHP"],"wko",null,"CCGT with HRSG DE-XKZ-H-48 (H-25)","—","Zhaiykteploenergo JSC",["余热锅炉大修招标（采集器发现）","Ремонт котла-утилизатора ПГУ","HRSG overhaul tenders (found by collector)"],"zk31688201"],
-[["卡拉姆卡斯油田燃机电站","ГТЭС м/р Каламкас","Kalamkas oilfield GTPP"],"man",90,"GTPP 2×45 MW","—","Mangistaumunaigaz JSC",["运维服务招标频繁（采集器发现）","Регулярные тендеры на обслуживание","Frequent O&M tenders (found by collector)"],"zk40854931"]
-];
-// companies: name, role, country, projects
-const C=[
-["Samruk-Energy / Samruk-Kazyna","own","KZ",["turk","alm2","alm3","kyz1100","karab"]],["AlES (Almaty Power Stations)","own","KZ",["alm1","alm2","alm3"]],["Embamunaigas (KMG)","own","KZ",[]],["Mangistaumunaigas","own","KZ",[]],["KazMunayGas","own","KZ",["anpz","zhan"]],["MAEK","own","KZ",["akt160"]],["Kazakhmys Energy","own","KZ",["zhez"]],["Batys Power","own","KZ",["batys"]],
-["Green Era company LLP","dev","KZ",["ast500"]],["NextGen Power Systems Ltd","dev","—",["shy500"]],["STERNA Power LLP","dev","KZ",["aty250"]],["Energy Flow Generation LLP","dev","KZ",["akt250"]],["GazEnergyQZ LLP","dev","KZ",["tar150"]],["GES Myrzatai LLP","dev","KZ",["myrz"]],["Aksa Energy","dev","TR",["kyz240"]],["UCC Holding / Power International Holding","dev","QA",["kyz1100"]],["China Huadian","dev","CN",["akt160","akt500"]],["Eni","dev","IT",["zhan"]],
-["Doosan Enerbility","epc","KR",["turk","karab"]],["Bazis Construction","epc","KZ",["turk"]],["Dongfang Electric International","epc","CN",["alm2"]],["PowerChina SEPCO1 / Hebei","epc","CN",["alm2"]],["CNCEC","epc","CN",["anpz"]],
-["Siemens Energy","oem","DE",["turk","karab"]],["Doosan Škoda Power","oem","CZ",["turk"]],["GE Vernova","oem","US",["kyz240"]],["Dongfang Turbine","oem","CN",["myrz"]],["Ansaldo Energia","oem","IT",["alm3"]],["Wärtsilä","oem","FI",["zhan"]],
-["Development Bank of Kazakhstan","fin","KZ",["turk"]],["EBRD","fin","—",["alm2"]],["Qazaqstan Investment Corporation","fin","KZ",["akt160"]],
-["KOREM (auction operator)","gov","KZ",["kyz240","ast500","shy500","aty250","tar150","myrz"]],["Ministry of Energy","gov","KZ",["akt160"]]
-];
-const EV=[
-["2026-09","fin",["图尔克斯坦项目与哈萨克斯坦开发银行签署2900亿坚戈融资协议","Туркестан: соглашение с БРК на 290 млрд тг","Turkestan: KZT 290 bn financing with DBK"],"turk","tr4224974"],
-["2026-07-20","hear",["克孜勒奥尔达1100 MW项目发布环评公示","Кызылорда 1100 МВт: объявление о слушаниях ОВОС","Kyzylorda 1,100 MW: EIA hearing notice"],"kyz1100","gov241809"],
-["2026-05-13","fin",["阿克套160 MW：中资银团融资协议签署","Актау 160 МВт: кредит синдиката китайских банков","Aktau 160 MW: Chinese bank syndicate loan signed"],"akt160","ifx117573"],
-["2026-03-19","con",["阿克套160 MW：能源部签署投资协议","Актау 160 МВт: инвестсоглашение с Минэнерго","Aktau 160 MW: investment agreement signed"],"akt160","gov1184982"],
-["2026-01-19","auc",["奇姆肯特500 MW重拍：NextGen Power Systems 中标","Шымкент 500 МВт: повторный аукцион, победитель NextGen","Shymkent 500 MW repeat auction: NextGen wins"],"shy500","k47"],
-["2025-12-15","auc",["阿斯塔纳500 MW拍卖：Green Era 中标；奇姆肯特流拍","Астана 500 МВт: победитель Green Era; Шымкент не состоялся","Astana 500 MW: Green Era wins; Shymkent fails"],"ast500","k169"],
-["2025-11-24","auc",["入围企业公布：Green Era、Fortech Industry、Aksa Shymkent Energy","Допущены: Green Era, Fortech Industry, Aksa Shymkent Energy","Admitted bidders: Green Era, Fortech Industry, Aksa Shymkent Energy"],"shy500","k3320"],
-["2024-08-23","auc",["700 MW灵活电源拍卖：阿特劳、阿克托别、江布尔","Аукционы 700 МВт: Атырау, Актобе, Жамбыл","700 MW flexible-capacity auctions: Atyrau, Aktobe, Zhambyl"],"aty250","qg2201"],
-["2023-05-31","con",["阿拉木图第二热电厂EPC合同签署（EBRD规则招标）","Алматинская ТЭЦ-2: подписан EPC-контракт (тендер по правилам ЕБРР)","Almaty CHP-2 EPC contract signed (EBRD-rules tender)"],"alm2","sk76867"]
-];
-const PL=[
-["zakup.gov.kz",["统一采购平台公开接口：国家采购、萨姆鲁克-卡泽纳、Mitwork、准国企（无需登录）","Единая платформа закупок, открытый API: госзакупки, Самрук-Казына, Mitwork, ЕПЗ","Unified procurement platform public API: state, Samruk-Kazyna, Mitwork, quasi-state (no login)"],"auto","zakup"],
-["korem.kz",["灵活电源与可再生能源拍卖公告与结果","Аукционы маневренной генерации и ВИЭ","Flexible-capacity and RE auctions"],"auto","korem"],
-["gov.kz",["能源部与各州政府新闻","Новости Минэнерго и акиматов","Ministry of Energy and akimat news"],"auto","gov241809"],
-["EBRD / ADB / AIIB",["多边开发银行采购公告","Закупки МБР","MDB procurement notices"],"next","ifx91028"],
-["tizilim.gov.kz",["底土使用者采购（后续油气板块）","Закупки недропользователей (нефтегаз)","Subsoil-user procurement (oil & gas phase)"],"later","goszak"]
-];
-const KW=["газотурбинн*","ГТУ","ГТЭС","ПГУ","парогазов*","маневренн* генерац*","газопоршнев*","ТЭЦ газ","EPC электростанц*","gas turbine","CCGT","combined cycle","газтурбиналық"];
+const KS=window.KZSEC||{},SECS=Object.values(KS).sort((a,b)=>a.order-b.order),SK=Object.fromEntries(SECS.map(s=>[s.key,s]));
+// gas data (empty when this site does not include the gas sector)
+const {SRC={},STAGES=[],SCOL={},OPPS=[],RG={},P=[],I=[],C=[],EV=[],PL=[],KW=[],PLN={}}=(KS.gas||{}).data||{};
+// shared wording; each sector adds its own from sec/<key>.js (i18n), merged below
 const T={
-zh:{pg:{of:"第 {a}–{b} 条，共 {n} 条",prev:"上一页",next:"下一页",size:"每页",all:"全部"},sortL:"排序",sorts:{date:"按发布日期（新→旧）",amtD:"按金额（高→低）",amtA:"按金额（低→高）",openA:"按开标日（早→晚）",openD:"按开标日（晚→早）",dlA:"按截标日（近→远）",dlD:"按截标日（远→近）"},amtL:"金额（百万坚戈）",amtMin:"最低",amtMax:"最高",dfs:{date:"发布日期",open_date:"开标日",deadline:"截标日"},reset:"清除筛选",today:"今日新增",openL:"开标",todayT:"今日新增的开放招标",todayNone:"今天没有新的开放招标。本周新增的开放招标 {n} 条。",todayAll:"在招标雷达中查看",rssL:"RSS 订阅",secGas:"燃机发电",secLog:"石油测井",titleLg:"哈萨克斯坦测井市场监控",subLg:"测井服务 · 招标、客户与政策跟踪",tabsLg:["概览","客户","招标雷达","信息来源"],lgOvT:"测井招标主要来自地下资源使用者采购平台和 KMG 系企业，开放中的招标每天更新",lgOvD:"采集器每天从 zakup.gov.kz（含 Samruk-Kazyna 集团）和 tizilim.gov.kz（私营地下资源使用者）抓取公告，按测井服务类型归类。同一采购的重复公告已合并。",lgCatT:"按服务类型的公告数",lgMonT:"每月公告数（按发布日期）",lgSigT:"市场信号",lgSigD:"人工整理自公开报道，每条附来源。",lgNote:"金额是公告里的计划金额，常含多年期、多标段，只用于判断量级。铀矿、固体矿产和找水类的测井采购已排除。",lgK:["个招标正在接受投标","条测井相关采购（近 {d} 天，重复公告已合并）","家采购方","十亿坚戈：公告金额合计"],clT:"客户：谁在采购测井服务",clD:"按采购方汇总近 {d} 天的测井相关公告。点击一行，查看该客户的全部公告。",clQ:"搜索客户…",clH:{b:"采购方",n:"公告数",o:"开放中",a:"金额（百万坚戈）",l:"最近公告",p:"平台",c:"主要服务"},clOpN:"TCO、NCOC、KPO 三大作业者不在公开平台发标，需要在各自的供应商系统注册，入口见",srcT:"信息来源",srcD:"政策、计划、招标和客户信息分别从哪里获取。标为「自动采集」的来源已接入本平台，其余需要人工跟踪或先注册。",srcG:{pol:"政策与法规",plan:"政府计划与区块",proc:"公开招标平台",op:"大型作业者的供应商系统",ind:"行业活动与协会"},how:{auto:"自动采集",reg:"需注册",man:"人工跟踪"},rdTLg:"测井招标雷达",rdDLg:"每天从 zakup.gov.kz 和 tizilim.gov.kz 抓取测井、射孔、试井、录井等采购公告。tizilim 的公告详情需用电子签名登录门户后按编号查找。",rfOpen:"仅开放中",autoTLg:"自动采集的测井采购公告",autoDLg:"采集器按关键词打分并去掉矿业、找水、地震等无关条目，再按服务类型归类。中文界面显示中文标题，原文附在下方；同一采购方的重复公告合并为一条并显示 ×次数。",ref:"编号",title:"哈萨克斯坦燃机项目监控",sub:"燃气轮机发电 · 项目跟踪与撮合 · 小样",tabs:["概览","项目库","撮合机会","存量电厂","企业库","招标雷达"],ovT:"南部与西部燃机项目密集推进，多个已拍卖项目尚未公开总包与融资",ovD:"每个点是一座在建、已拍卖或规划中的燃气发电项目，大小代表装机容量，颜色代表所处阶段。点击查看详情。",byStage:"按阶段的容量（MW）",byYear:"按预计投运年份（MW）",note:"数据为公开信息人工整理，最后核实 2026-12-05；每条数据附来源链接。招标雷达由采集器每日更新。",pjT:"项目库",mxT:"撮合机会",mxD:"根据公开信息中“尚未公开”的环节标出可介入窗口。标签是推断，需要通过业主核实。",forInv:"面向投资方/总包",forOwn:"面向哈方业主",inT:"存量燃气电厂",inD:"已投运的燃机/燃气电厂，是运维、备件、改造与扩建需求的来源。机组厂商信息不全的已留空，待补充。",coT:"企业库",rdT:"招标雷达",rdD:"采集器每天从统一采购平台、KOREM 和政府网站抓取，筛选后关联到项目库。",evT:"人工整理的里程碑",plT:"监控平台",kwT:"检索关键词",search:"搜索项目、企业、地区…",
-st:{mou:"意向/备忘录",dev:"开发/可研",auc:"已拍卖",bld:"建设中",com:"调试/部分投运",op:"已投运"},op:{epc:"待定总包",inv:"寻找投资方",fin:"融资需求",eqp:"设备采购窗口",svc:"运维/备件服务"},
-opD:{epc:"已定投资方或业主，EPC总包尚未公开",inv:"业主公开寻求投资方或合作方",fin:"融资安排尚未公开",eqp:"燃机厂商尚未公开，设备尚可竞争",svc:"在建或刚投运，可对接长期运维与备件"},
-own:{epc:"为这些业主推荐合格总包商",inv:"为这些业主引入投资方",fin:"为这些业主对接银行/基金",eqp:"为这些业主推荐燃机厂商",svc:"为这些业主推荐运维服务商"},
-k:["在建/规划燃气装机","个项目在库","个项目有开放撮合机会","政府规划新增燃气联合循环","自2022年灵活电源拍卖中标总量"],
-h:{n:"项目",r:"地区",mw:"MW",s:"阶段",o:"业主/投资方",cod:"预计投运",op:"撮合机会",eq:"机组/设备",yr:"年份",nt:"备注",role:"角色",cty:"国家",pj:"相关项目",co:"企业",dt:"日期",ti:"公告/标题"},
-d:{t:"技术",epc:"EPC总包",oem:"设备",fin:"融资",nt:"摘要",src:"来源"},
-roles:{all:"全部角色",own:"业主",dev:"投资方/开发商",epc:"EPC总包",oem:"设备商",fin:"金融机构",gov:"政府/平台"},all:"全部阶段",allo:"全部机会",tbd:"待定",nd:"未公开",ev:{auc:"拍卖",fin:"融资",con:"合同/协议",hear:"公示"},pst:{next:"下一步接入",man:"人工跟踪中",later:"油气阶段接入",auto:"已自动采集"},rf:{all:"全部类别",linked:"仅关联项目",fresh:"本周新增"},rc:{epc:"建设/EPC",study:"可研/设计/咨询",eqp:"设备/备件",svc:"运维/维修",auction:"拍卖",policy:"政策",news:"新闻",other:"其他",integrated:"综合（裸眼+套管/射孔）",openhole:"测井（ГИС）",cased:"生产测井/射孔",welltest:"试井（ГДИС）",mudlog:"录井（ГТИ）",interp:"解释/数据处理"},autoT:"自动采集的采购与新闻信号",autoD:"采集器从各平台抓取后，按关键词打分、去掉无关条目，并自动关联到项目或存量电厂。中文界面显示中文标题，原文附在下方。",gen:"最近更新",fx:"当前为离线样本（2026-12-05 采集的真实数据）",dl:"截止",amt:"金额",mkzt:"百万坚戈",lead:"新线索",none2:"暂无匹配的条目",none:"没有匹配的项目"},
-ru:{pg:{of:"{a}–{b} из {n}",prev:"Назад",next:"Вперёд",size:"На странице",all:"Все"},sortL:"Сортировка",sorts:{date:"По дате публикации (новые)",amtD:"По сумме (больше → меньше)",amtA:"По сумме (меньше → больше)",openA:"По началу приёма (раньше)",openD:"По началу приёма (позже)",dlA:"По сроку подачи (ближе)",dlD:"По сроку подачи (дальше)"},amtL:"Сумма, млн тг",amtMin:"от",amtMax:"до",dfs:{date:"Дата публикации",open_date:"Начало приёма",deadline:"Срок подачи"},reset:"Сбросить",today:"Новые сегодня",openL:"Приём с",todayT:"Новые открытые закупки сегодня",todayNone:"Сегодня новых открытых закупок нет. Новых открытых за неделю: {n}.",todayAll:"Открыть в радаре",rssL:"RSS-подписка",secGas:"Газовые турбины",secLog:"ГИС (каротаж)",titleLg:"Мониторинг рынка ГИС Казахстана",subLg:"Геофизические исследования скважин · закупки, заказчики, политика",tabsLg:["Обзор","Заказчики","Радар закупок","Источники"],lgOvT:"Закупки ГИС идут в основном через реестр недропользователей и компании группы КМГ; открытые конкурсы обновляются ежедневно",lgOvD:"Сборщик ежедневно забирает объявления с zakup.gov.kz (включая группу «Самрук-Казына») и tizilim.gov.kz (частные недропользователи) и делит их по видам услуг. Повторные объявления одной закупки объединены.",lgCatT:"Объявления по видам услуг",lgMonT:"Объявления по месяцам (дата публикации)",lgSigT:"Сигналы рынка",lgSigD:"Собрано вручную из открытых публикаций, у каждой записи есть источник.",lgNote:"Суммы — плановые суммы объявлений, часто на несколько лет и лотов; они показывают только масштаб. Закупки ГИС для урана, твёрдых полезных ископаемых и воды исключены.",lgK:["конкурсов принимают заявки","закупок по ГИС за {d} дн. (повторы объединены)","заказчиков","млрд тг — сумма объявлений"],clT:"Заказчики: кто закупает ГИС",clD:"Объявления по ГИС за {d} дн., сгруппированные по заказчику. Нажмите на строку, чтобы увидеть все его закупки.",clQ:"Поиск заказчика…",clH:{b:"Заказчик",n:"Объявлений",o:"Открыто",a:"Сумма, млн тг",l:"Последнее",p:"Площадка",c:"Основные услуги"},clOpN:"ТШО, NCOC и КПО не публикуют закупки на открытых площадках: нужна регистрация в их системах поставщиков. Ссылки —",srcT:"Источники информации",srcD:"Где брать сведения о политике, планах, закупках и заказчиках. Источники с меткой «Собирается автоматически» уже подключены; остальные отслеживаются вручную или требуют регистрации.",srcG:{pol:"Политика и законодательство",plan:"Планы государства и участки недр",proc:"Открытые площадки закупок",op:"Системы поставщиков крупных операторов",ind:"Отраслевые мероприятия и ассоциации"},how:{auto:"Собирается автоматически",reg:"Нужна регистрация",man:"Вручную"},rdTLg:"Радар закупок ГИС",rdDLg:"Ежедневно собираются объявления о ГИС, перфорации, ГДИС и ГТИ с zakup.gov.kz и tizilim.gov.kz. Карточки на tizilim открываются после входа по ЭЦП — ищите по номеру.",rfOpen:"Только открытые",autoTLg:"Автоматически собранные закупки ГИС",autoDLg:"Сборщик оценивает объявления по ключевым словам, отсеивает горнорудные, водные и сейсмические закупки и делит остальное по видам услуг. Заголовки — в оригинале; повторы одного заказчика объединены (×число).",ref:"Номер",title:"Мониторинг газотурбинных проектов Казахстана",sub:"Газотурбинная генерация · проекты и подбор партнёров · прототип",tabs:["Обзор","Проекты","Возможности","Действующие станции","Компании","Радар закупок"],ovT:"Газовые проекты на юге и западе ускоряются; у ряда победителей аукционов ещё нет раскрытых EPC и финансирования",ovD:"Каждая точка — газовый проект в стадии строительства, после аукциона или в планах; размер — мощность, цвет — стадия. Нажмите для деталей.",byStage:"Мощность по стадиям (МВт)",byYear:"По году ввода (МВт)",note:"Данные собраны из открытых источников, проверены 05.12.2026; у каждой записи есть ссылки. Радар закупок обновляется сборщиком.",pjT:"Проекты",mxT:"Возможности для партнёрства",mxD:"Отмечены этапы, по которым в открытых источниках нет информации. Метки — предположение, требуют проверки у владельца.",forInv:"Для инвесторов/подрядчиков",forOwn:"Для казахстанских владельцев",inT:"Действующие газовые станции",inD:"Источник спроса на сервис, запчасти, модернизацию и расширение. Пустые поля — данных нет.",coT:"Компании",rdT:"Радар закупок",rdD:"Сборщик ежедневно забирает данные с единой платформы закупок, KOREM и сайтов госорганов и связывает их с проектами.",evT:"Ключевые события (вручную)",plT:"Площадки",kwT:"Ключевые слова",search:"Поиск: проект, компания, регион…",
-st:{mou:"Меморандум",dev:"Разработка/ТЭО",auc:"Аукцион пройден",bld:"Строительство",com:"Пусконаладка",op:"Действует"},op:{epc:"Нужен EPC",inv:"Нужен инвестор",fin:"Финансирование",eqp:"Закупка оборудования",svc:"Сервис/запчасти"},
-opD:{epc:"Инвестор определён, EPC-подрядчик не раскрыт",inv:"Владелец ищет инвестора или партнёра",fin:"Финансирование не раскрыто",eqp:"Поставщик турбин не раскрыт",svc:"Строится или только введён — долгосрочный сервис"},
-own:{epc:"Подобрать EPC-подрядчиков",inv:"Привлечь инвесторов",fin:"Подключить банки и фонды",eqp:"Подобрать поставщиков турбин",svc:"Подобрать сервисные компании"},
-k:["МВт газовой генерации в работе","проектов в базе","проектов с открытыми возможностями","план новых ПГУ","отобрано на аукционах с 2022 г."],
-h:{n:"Проект",r:"Регион",mw:"МВт",s:"Стадия",o:"Владелец/инвестор",cod:"Ввод",op:"Возможности",eq:"Оборудование",yr:"Год",nt:"Примечание",role:"Роль",cty:"Страна",pj:"Проекты",co:"Компания",dt:"Дата",ti:"Заголовок"},
-d:{t:"Технология",epc:"EPC",oem:"Оборудование",fin:"Финансирование",nt:"Кратко",src:"Источники"},
-roles:{all:"Все роли",own:"Владелец",dev:"Инвестор/девелопер",epc:"EPC",oem:"Производитель",fin:"Финансы",gov:"Госорган/площадка"},all:"Все стадии",allo:"Все возможности",tbd:"не определено",nd:"не раскрыто",ev:{auc:"Аукцион",fin:"Финансирование",con:"Контракт",hear:"Слушания"},pst:{next:"Следующий этап",man:"Вручную",later:"Этап нефтегаза",auto:"Собирается автоматически"},rf:{all:"Все категории",linked:"Только связанные",fresh:"Новые за неделю"},rc:{epc:"Строительство/EPC",study:"ТЭО/проект/консалтинг",eqp:"Оборудование/запчасти",svc:"Сервис/ремонт",auction:"Аукцион",policy:"Политика",news:"Новости",other:"Прочее",integrated:"Комплекс (открытый + закрытый ствол, ПВР)",openhole:"ГИС/каротаж",cased:"ПГИ/перфорация",welltest:"ГДИС",mudlog:"ГТИ",interp:"Интерпретация/обработка"},autoT:"Автоматически собранные закупки и новости",autoD:"Сборщик забирает данные с площадок, оценивает по ключевым словам, отсеивает лишнее и связывает с проектами и станциями. Заголовки — в оригинале.",gen:"Обновлено",fx:"Сейчас показан офлайн-образец (реальные данные от 05.12.2026)",dl:"Срок",amt:"Сумма",mkzt:"млн тг",lead:"Новый лид",none2:"Нет записей",none:"Нет совпадений"},
-en:{pg:{of:"{a}–{b} of {n}",prev:"Previous",next:"Next",size:"Per page",all:"All"},sortL:"Sort",sorts:{date:"Published (newest first)",amtD:"Value (high → low)",amtA:"Value (low → high)",openA:"Bid opening (earliest)",openD:"Bid opening (latest)",dlA:"Deadline (soonest)",dlD:"Deadline (latest)"},amtL:"Value, m KZT",amtMin:"min",amtMax:"max",dfs:{date:"Published",open_date:"Bid opening",deadline:"Deadline"},reset:"Clear filters",today:"New today",openL:"Opens",todayT:"New open tenders today",todayNone:"No new open tenders today. New open tenders this week: {n}.",todayAll:"View in tender radar",rssL:"RSS feed",secGas:"Gas turbines",secLog:"Well logging",titleLg:"Kazakhstan Well Logging Market Monitor",subLg:"Well logging services · tenders, clients and policy",tabsLg:["Overview","Clients","Tender radar","Sources"],lgOvT:"Logging tenders come mainly through the subsoil users' register and KMG group companies; open tenders refresh daily",lgOvD:"The collector pulls notices from zakup.gov.kz (including the Samruk-Kazyna group) and tizilim.gov.kz (private subsoil users) every day and sorts them by service type. Repeat notices for one purchase are merged.",lgCatT:"Notices by service type",lgMonT:"Notices per month (publication date)",lgSigT:"Market signals",lgSigD:"Compiled by hand from public reports; each line links its source.",lgNote:"Amounts are the planned value in each notice, often multi-year and multi-lot; use them for scale only. Logging purchases for uranium, hard minerals and water wells are excluded.",lgK:["tenders open for bids","logging notices in the last {d} days (repeats merged)","buyers","bn KZT in notice value"],clT:"Clients: who buys logging services",clD:"Logging notices from the last {d} days, grouped by buyer. Click a row to see all of that buyer's notices.",clQ:"Search buyer…",clH:{b:"Buyer",n:"Notices",o:"Open",a:"Value, m KZT",l:"Latest",p:"Platform",c:"Main services"},clOpN:"TCO, NCOC and KPO do not tender on public platforms; suppliers register in their own systems. Links:",srcT:"Sources",srcD:"Where to get policy, plans, tenders and client information. Sources marked \"Collected automatically\" are already connected; the rest are tracked by hand or need registration.",srcG:{pol:"Policy and law",plan:"Government plans and subsoil blocks",proc:"Public tender platforms",op:"Supplier systems of the major operators",ind:"Industry events and associations"},how:{auto:"Collected automatically",reg:"Registration needed",man:"Tracked by hand"},rdTLg:"Well logging tender radar",rdDLg:"Logging, perforation, well testing and mud logging notices are collected daily from zakup.gov.kz and tizilim.gov.kz. tizilim notices open after signing in with a digital signature; search by number.",rfOpen:"Open only",autoTLg:"Well logging notices, collected automatically",autoDLg:"The collector scores notices by keyword, drops mining, water-well and seismic purchases, and sorts the rest by service type. Titles stay in the original language; repeat notices from one buyer are merged (×count).",ref:"No.",title:"Kazakhstan Gas Turbine Project Monitor",sub:"Gas turbine power · project tracking and matchmaking · prototype",tabs:["Overview","Projects","Opportunities","Installed base","Companies","Tender radar"],ovT:"Gas projects are moving fast in the south and west; several auction winners have no disclosed EPC or financing",ovD:"Each dot is a gas-fired project under construction, auctioned or planned; size is MW, colour is stage. Click for details.",byStage:"Capacity by stage (MW)",byYear:"By expected commissioning year (MW)",note:"Compiled by hand from public sources, last checked 5 Dec 2026; every record links its sources. The tender radar is refreshed by the collector.",pjT:"Projects",mxT:"Matchmaking opportunities",mxD:"Flags the steps that public sources do not yet disclose. Tags are inferences to be confirmed with the owner.",forInv:"For investors / contractors",forOwn:"For Kazakh project owners",inT:"Installed gas-fired plants",inD:"Where O&M, spares, upgrade and expansion demand comes from. Blank fields are not yet known.",coT:"Companies",rdT:"Tender radar",rdD:"The collector pulls the unified procurement platform, KOREM and government sites every day and links what it finds to projects.",evT:"Milestones (compiled by hand)",plT:"Platforms",kwT:"Search keywords",search:"Search project, company, region…",
-st:{mou:"MoU",dev:"Development",auc:"Auctioned",bld:"Construction",com:"Commissioning",op:"Operating"},op:{epc:"EPC open",inv:"Investor sought",fin:"Financing",eqp:"Equipment window",svc:"O&M / spares"},
-opD:{epc:"Owner set, EPC contractor not disclosed",inv:"Owner publicly seeking investors or partners",fin:"Financing not disclosed",eqp:"Turbine supplier not disclosed",svc:"Building or just commissioned — long-term service"},
-own:{epc:"Introduce qualified EPC contractors",inv:"Bring in investors",fin:"Connect banks and funds",eqp:"Introduce turbine OEMs",svc:"Introduce service providers"},
-k:["MW of gas capacity in the pipeline","projects tracked","projects with open opportunities","planned new CCGT capacity","awarded in flexible-capacity auctions since 2022"],
-h:{n:"Project",r:"Region",mw:"MW",s:"Stage",o:"Owner / investor",cod:"COD",op:"Opportunities",eq:"Units / equipment",yr:"Year",nt:"Note",role:"Role",cty:"Country",pj:"Projects",co:"Company",dt:"Date",ti:"Title"},
-d:{t:"Technology",epc:"EPC",oem:"Equipment",fin:"Financing",nt:"Summary",src:"Sources"},
-roles:{all:"All roles",own:"Owner",dev:"Investor / developer",epc:"EPC",oem:"OEM",fin:"Finance",gov:"Government / platform"},all:"All stages",allo:"All opportunities",tbd:"TBD",nd:"Not disclosed",ev:{auc:"Auction",fin:"Financing",con:"Contract",hear:"Hearing"},pst:{next:"Next phase",man:"Tracked by hand",later:"Oil & gas phase",auto:"Collected automatically"},rf:{all:"All categories",linked:"Linked only",fresh:"New this week"},rc:{epc:"Construction / EPC",study:"Study / design / advisory",eqp:"Equipment / spares",svc:"O&M / repair",auction:"Auction",policy:"Policy",news:"News",other:"Other",integrated:"Integrated (open + cased hole, perforation)",openhole:"Logging (GIS)",cased:"Production logging / perforation",welltest:"Well testing",mudlog:"Mud logging",interp:"Interpretation / processing"},autoT:"Procurement and news signals, collected automatically",autoD:"The collector pulls each platform, scores items by keyword, drops noise, and links them to projects or installed plants. Titles stay in the original language.",gen:"Updated",fx:"Showing the offline sample (real data captured 5 Dec 2026)",dl:"Deadline",amt:"Amount",mkzt:"m KZT",lead:"New lead",none2:"No matching items",none:"No matching projects"}
+zh:{"d":{"t":"技术","epc":"EPC总包","oem":"设备","fin":"融资","nt":"摘要","src":"来源"},"pg":{"of":"第 {a}–{b} 条，共 {n} 条","prev":"上一页","next":"下一页","size":"每页","all":"全部"},"sortL":"排序","sorts":{"date":"按发布日期（新→旧）","amtD":"按金额（高→低）","amtA":"按金额（低→高）","openA":"按开标日（早→晚）","openD":"按开标日（晚→早）","dlA":"按截标日（近→远）","dlD":"按截标日（远→近）"},"amtL":"金额（百万坚戈）","amtMin":"最低","amtMax":"最高","dfs":{"date":"发布日期","open_date":"开标日","deadline":"截标日"},"reset":"清除筛选","today":"今日新增","openL":"开标","todayT":"今日新增的开放招标","todayNone":"今天没有新的开放招标。本周新增的开放招标 {n} 条。","todayAll":"在招标雷达中查看","rssL":"RSS 订阅","lgMonT":"每月公告数（按发布日期）","lgSigT":"市场信号","lgSigD":"人工整理自公开报道，每条附来源。","clQ":"搜索客户…","srcT":"信息来源","srcD":"政策、计划、招标和客户信息分别从哪里获取。标为「自动采集」的来源已接入本平台，其余需要人工跟踪或先注册。","how":{"auto":"自动采集","reg":"需注册","man":"人工跟踪"},"rfOpen":"仅开放中","ref":"编号","search":"搜索项目、企业、地区…","h":{"n":"项目","r":"地区","mw":"MW","s":"阶段","o":"业主/投资方","cod":"预计投运","op":"撮合机会","eq":"机组/设备","yr":"年份","nt":"备注","role":"角色","cty":"国家","pj":"相关项目","co":"企业","dt":"日期","ti":"公告/标题"},"rf":{"all":"全部类别","linked":"仅关联项目","fresh":"本周新增"},"rc":{"eqp":"设备/备件","policy":"政策","news":"新闻","other":"其他"},"gen":"最近更新","fx":"当前为离线样本（2026-12-05 采集的真实数据）","dl":"截止","amt":"金额","mkzt":"百万坚戈","none2":"暂无匹配的条目","none":"没有匹配的项目"},
+ru:{"d":{"t":"Технология","epc":"EPC","oem":"Оборудование","fin":"Финансирование","nt":"Кратко","src":"Источники"},"pg":{"of":"{a}–{b} из {n}","prev":"Назад","next":"Вперёд","size":"На странице","all":"Все"},"sortL":"Сортировка","sorts":{"date":"По дате публикации (новые)","amtD":"По сумме (больше → меньше)","amtA":"По сумме (меньше → больше)","openA":"По началу приёма (раньше)","openD":"По началу приёма (позже)","dlA":"По сроку подачи (ближе)","dlD":"По сроку подачи (дальше)"},"amtL":"Сумма, млн тг","amtMin":"от","amtMax":"до","dfs":{"date":"Дата публикации","open_date":"Начало приёма","deadline":"Срок подачи"},"reset":"Сбросить","today":"Новые сегодня","openL":"Приём с","todayT":"Новые открытые закупки сегодня","todayNone":"Сегодня новых открытых закупок нет. Новых открытых за неделю: {n}.","todayAll":"Открыть в радаре","rssL":"RSS-подписка","lgMonT":"Объявления по месяцам (дата публикации)","lgSigT":"Сигналы рынка","lgSigD":"Собрано вручную из открытых публикаций, у каждой записи есть источник.","clQ":"Поиск заказчика…","srcT":"Источники информации","srcD":"Где брать сведения о политике, планах, закупках и заказчиках. Источники с меткой «Собирается автоматически» уже подключены; остальные отслеживаются вручную или требуют регистрации.","how":{"auto":"Собирается автоматически","reg":"Нужна регистрация","man":"Вручную"},"rfOpen":"Только открытые","ref":"Номер","search":"Поиск: проект, компания, регион…","h":{"n":"Проект","r":"Регион","mw":"МВт","s":"Стадия","o":"Владелец/инвестор","cod":"Ввод","op":"Возможности","eq":"Оборудование","yr":"Год","nt":"Примечание","role":"Роль","cty":"Страна","pj":"Проекты","co":"Компания","dt":"Дата","ti":"Заголовок"},"rf":{"all":"Все категории","linked":"Только связанные","fresh":"Новые за неделю"},"rc":{"eqp":"Оборудование/запчасти","policy":"Политика","news":"Новости","other":"Прочее"},"gen":"Обновлено","fx":"Сейчас показан офлайн-образец (реальные данные от 05.12.2026)","dl":"Срок","amt":"Сумма","mkzt":"млн тг","none2":"Нет записей","none":"Нет совпадений"},
+en:{"d":{"t":"Technology","epc":"EPC","oem":"Equipment","fin":"Financing","nt":"Summary","src":"Sources"},"pg":{"of":"{a}–{b} of {n}","prev":"Previous","next":"Next","size":"Per page","all":"All"},"sortL":"Sort","sorts":{"date":"Published (newest first)","amtD":"Value (high → low)","amtA":"Value (low → high)","openA":"Bid opening (earliest)","openD":"Bid opening (latest)","dlA":"Deadline (soonest)","dlD":"Deadline (latest)"},"amtL":"Value, m KZT","amtMin":"min","amtMax":"max","dfs":{"date":"Published","open_date":"Bid opening","deadline":"Deadline"},"reset":"Clear filters","today":"New today","openL":"Opens","todayT":"New open tenders today","todayNone":"No new open tenders today. New open tenders this week: {n}.","todayAll":"View in tender radar","rssL":"RSS feed","lgMonT":"Notices per month (publication date)","lgSigT":"Market signals","lgSigD":"Compiled by hand from public reports; each line links its source.","clQ":"Search buyer…","srcT":"Sources","srcD":"Where to get policy, plans, tenders and client information. Sources marked \"Collected automatically\" are already connected; the rest are tracked by hand or need registration.","how":{"auto":"Collected automatically","reg":"Registration needed","man":"Tracked by hand"},"rfOpen":"Open only","ref":"No.","search":"Search project, company, region…","h":{"n":"Project","r":"Region","mw":"MW","s":"Stage","o":"Owner / investor","cod":"COD","op":"Opportunities","eq":"Units / equipment","yr":"Year","nt":"Note","role":"Role","cty":"Country","pj":"Projects","co":"Company","dt":"Date","ti":"Title"},"rf":{"all":"All categories","linked":"Linked only","fresh":"New this week"},"rc":{"eqp":"Equipment / spares","policy":"Policy","news":"News","other":"Other"},"gen":"Updated","fx":"Showing the offline sample (real data captured 5 Dec 2026)","dl":"Deadline","amt":"Amount","mkzt":"m KZT","none2":"No matching items","none":"No matching projects"}
 };
+for(const s of SECS)for(const l in s.i18n||{})for(const [k,v] of Object.entries(s.i18n[l])){const o=T[l]||(T[l]={});o[k]=v&&typeof v==="object"&&!Array.isArray(v)&&o[k]&&typeof o[k]==="object"?{...o[k],...v}:v}
+
 const LI={zh:0,ru:1,en:2};
 let L="zh",side="inv";
 try{const s=localStorage.getItem("kzgt-lang");if(s&&T[s])L=s}catch(e){}
@@ -364,10 +253,14 @@ const byId=Object.fromEntries(pr.map(p=>[p.id,p]));
 const t=()=>T[L],li=()=>LI[L],nm=p=>p.nm[li()];
 const stB=s=>`<span class="st"><i style="background:${SCOL[s]}"></i>${esc(t().st[s])}</span>`;
 const tags=p=>p.op.map(o=>`<span class="tag${o==="svc"?" s":""}">${esc(t().op[o])}</span>`).join("");
-const VIEWS=["overview","projects","match","installed","companies","radar"],VLOG=["lg-overview","lg-clients","lg-radar","lg-sources"];
-let SEC="gas";try{if(localStorage.getItem("kzgt-sec")==="log")SEC="log"}catch(e){}
+const VIEWS=["overview","projects","match","installed","companies","radar"],GV=["overview","clients","radar","sources"];
+const viewsOf=s=>s.key==="gas"?VIEWS:GV.map(v=>s.pre+v);
+let SEC=SECS.length?SECS[0].key:"gas";try{const s=localStorage.getItem("kzgt-sec");if(SK[s])SEC=s}catch(e){}
+const cur=()=>SK[SEC]||{id:"",key:SEC,pre:"",suf:"",labels:{}};
+// sector-specific wording: key + suffix (e.g. lgKGr) when the dictionary has it, else the shared key
+const tk=k=>{const x=cur().suf;return x&&t()[k+x]!==undefined?t()[k+x]:t()[k]};
 
-function kpis(){const k=t().k,pipe=pr.filter(p=>p.st!=="op").reduce((a,p)=>a+p.mw,0),open=pr.filter(p=>p.op.some(o=>o!=="svc"));
+function kpis(){if(!P.length)return;const k=t().k,pipe=pr.filter(p=>p.st!=="op").reduce((a,p)=>a+p.mw,0),open=pr.filter(p=>p.op.some(o=>o!=="svc"));
  const om=open.reduce((a,p)=>a+p.mw,0);
  document.getElementById("kpis").innerHTML=[[nf(pipe),k[0]],[pr.length,k[1]],[`${open.length} · ${nf(om)} MW`,k[2]],["5.6 GW",k[3],"pm31061"],["2.9 GW",k[4],"k166"]].map(([v,l,s])=>`<div><b>${esc(v)}</b><span>${esc(l)}${s?` · <a href="${SRC[s]}" target="_blank" rel="noopener">src</a>`:""}</span></div>`).join("")}
 function bars(){const mx=a=>Math.max(...a.map(x=>x[1]),1);
@@ -378,7 +271,7 @@ function bars(){const mx=a=>Math.max(...a.map(x=>x[1]),1);
 // simplified outline of Kazakhstan (lon,lat) — schematic only
 const KZ=[[46.5,48.5],[47,49.2],[46.8,49.9],[47.8,50.8],[48.7,50.6],[48.6,51.5],[50,51.7],[52.3,51.7],[54.5,51],[55.7,50.6],[57,51.1],[59,50.6],[61.5,51.3],[60,51.9],[61,52.9],[60.8,53.7],[61.6,54],[65.2,54.6],[68.2,55],[70.8,55.3],[73.4,54],[76.9,54.4],[76.5,53.2],[78,52.6],[80,51.1],[83.4,51],[85,50],[86.8,49.1],[85.6,48.1],[85.5,47.1],[83,47.2],[82.3,45.5],[80.1,45],[80.3,43.5],[80.2,42.2],[79.1,42.8],[75,42.9],[73.5,42.5],[71.2,42.8],[70.4,42.1],[69,41.4],[68.1,40.7],[67.9,41.2],[66.7,41.2],[66,42.9],[64.9,43.7],[62,43.5],[61,44.4],[58.6,45.6],[56,45],[56,41.3],[55,41.3],[53,42.1],[52.5,42.8],[51.3,43.2],[51,44.4],[50.3,44.6],[51,45.2],[52.8,45.4],[53.2,46.3],[51.2,47],[49.3,46.4],[48.6,46.6],[48.9,47.7],[47.3,47.7]];
 const mapEl=document.getElementById("map");
-function drawMap(){const W=mapEl.clientWidth,H=mapEl.clientHeight;if(!W)return;
+function drawMap(){if(!mapEl||!P.length)return;const W=mapEl.clientWidth,H=mapEl.clientHeight;if(!W)return;
  const c=Math.cos(48*Math.PI/180),x0=45.5,x1=88,y0=55.8,y1=40.3,sx=(x1-x0)*c,sy=y0-y1,k=Math.min((W-16)/sx,(H-16)/sy),ox=(W-sx*k)/2,oy=(H-sy*k)/2;
  const pj=(lo,la)=>[ox+(lo-x0)*c*k,oy+(y0-la)*k];
  const path="M"+KZ.map(p=>pj(...p).map(v=>v.toFixed(1)).join(",")).join("L")+"Z";
@@ -387,9 +280,9 @@ function drawMap(){const W=mapEl.clientWidth,H=mapEl.clientHeight;if(!W)return;
  const LB=[["turk",["图尔克斯坦","Туркестан","Turkestan"],1],["shy500",["奇姆肯特","Шымкент","Shymkent"],-1],["alm2",["阿拉木图","Алматы","Almaty"],1],["kyz1100",["克孜勒奥尔达","Кызылорда","Kyzylorda"],-1],["ast500",["阿斯塔纳","Астана","Astana"],1],["aty250",["阿特劳","Атырау","Atyrau"],1],["akt160",["阿克套","Актау","Aktau"],1],["akt250",["阿克托别","Актобе","Aktobe"],1]];
  const lab=LB.filter(l=>!small||["turk","ast500","alm2","aty250"].includes(l[0])).map(([id,n,d])=>{const p=byId[id],[x,y]=pj(p.lon,p.lat),rr=r(p.mw);return `<text x="${(x+d*(rr+5)).toFixed(1)}" y="${(y+4).toFixed(1)}" text-anchor="${d>0?"start":"end"}" font-size="12" font-weight="600" fill="var(--ink)" paint-order="stroke" stroke="var(--card)" stroke-width="3" pointer-events="none">${esc(n[li()])}</text>`}).join("");
  mapEl.innerHTML=`<svg viewBox="0 0 ${W} ${H}"><path d="${path}" fill="var(--bg)" stroke="var(--tl)" stroke-width="1.2" stroke-linejoin="round"/>${dots}${lab}<text x="10" y="${H-10}" font-size="11" fill="var(--mut)">schematic</text></svg>`}
-const ro=new ResizeObserver(drawMap);ro.observe(mapEl);
-mapEl.addEventListener("click",e=>{const g=e.target.closest(".dot");if(g)openP(g.dataset.id)});
-mapEl.addEventListener("keydown",e=>{const g=e.target.closest(".dot");if(g&&(e.key==="Enter"||e.key===" ")){e.preventDefault();openP(g.dataset.id)}});
+const ro=new ResizeObserver(drawMap);if(mapEl)ro.observe(mapEl);
+mapEl?.addEventListener("click",e=>{const g=e.target.closest(".dot");if(g)openP(g.dataset.id)});
+mapEl?.addEventListener("keydown",e=>{const g=e.target.closest(".dot");if(g&&(e.key==="Enter"||e.key===" ")){e.preventDefault();openP(g.dataset.id)}});
 function legend(){document.getElementById("legend").innerHTML=STAGES.filter(s=>s!=="op").map(s=>`<span><i style="background:${SCOL[s]}"></i>${esc(t().st[s])}</span>`).join("")}
 
 function projTable(){const h=t().h,q=document.getElementById("q").value.trim().toLowerCase(),fs=document.getElementById("fStage").value,fo=document.getElementById("fOpp").value;
@@ -406,78 +299,48 @@ function match(){document.querySelectorAll(".seg button").forEach(b=>b.setAttrib
 function installed(){const h=t().h;document.getElementById("tI").innerHTML=`<thead><tr><th>${h.n}</th><th>${h.r}</th><th style="text-align:right">${h.mw}</th><th>${h.eq}</th><th>${h.yr}</th><th>${h.o}</th><th>${h.nt}</th></tr></thead><tbody>${I.map(a=>`<tr style="cursor:default"><td><b>${esc(a[0][li()])}</b></td><td>${esc(RG[a[1]][li()])}</td><td class="num">${nf(a[2])}</td><td>${esc(a[3])}</td><td>${esc(a[4])}</td><td>${esc(a[5])}</td><td>${esc(a[6][li()])} <a class="sm" href="${SRC[a[7]]}" target="_blank" rel="noopener">src</a></td></tr>`).join("")}</tbody>`}
 function companies(){const h=t().h,fr=document.getElementById("fRole").value;document.getElementById("tC").innerHTML=`<thead><tr><th>${h.co}</th><th>${h.role}</th><th>${h.cty}</th><th>${h.pj}</th></tr></thead><tbody>${C.filter(c=>!fr||c[1]===fr).map(c=>`<tr style="cursor:default"><td><b>${esc(c[0])}</b></td><td>${esc(t().roles[c[1]])}</td><td>${esc(c[2])}</td><td>${c[3].map(id=>`<button class="it" style="display:inline-block;width:auto;margin:2px 4px 2px 0;padding:6px 10px" data-id="${id}">${esc(nm(byId[id]))}</button>`).join("")}</td></tr>`).join("")}</tbody>`}
 let RJ=null;
-// ---- well logging sector (data from radar.json; signals and sources compiled by hand, each with a link)
-const LSIG=[
-[["2026 年预计钻探约 80 口探井和评价井，2027–2028 年每年增至约 120 口（能源部副部长，KIOGE-2026）","В 2026 г. ожидается бурение около 80 разведочно-оценочных скважин, в 2027–2028 гг. — около 120 в год (вице-министр энергетики, KIOGE-2026)","About 80 exploration and appraisal wells are expected in 2026, rising to about 120 a year in 2027–2028 (vice-minister of energy, KIOGE-2026)"],["https://ru.sputnik.kz/20260930/chetyre--67195204.html"]],
-[["KMG 计划 2026–2030 年钻 26 口探井，总进尺约 8.9 万米","КМГ планирует пробурить 26 поисковых скважин в 2026–2030 гг., около 89 тыс. м проходки","KMG plans 26 exploration wells in 2026–2030, about 89,000 m drilled"],["https://investfuture.ru/articles/kazmunaygaz-proburit-26-skvazhin-v-2026-2030-godakh-37616486"]],
-[["2026 年计划拍卖 20 多个油气区块","В 2026 г. на торги планируется выставить более 20 нефтегазовых участков","More than 20 oil and gas blocks are to be auctioned in 2026"],["https://kapital.kz/economic/153273/v-dekabre-na-aukcion-v-kazahstane-vystavyat-56-uchastkov-nedr.html"]],
-[["国家地下资源基金管理计划中有 30 个区块拟通过直接谈判授予 QazaqGaz","В Программе управления госфондом недр 30 участков предусмотрены для прямых переговоров с QazaqGaz","30 blocks in the state subsoil fund programme are earmarked for direct negotiations with QazaqGaz"],["https://primeminister.kz/assets/media/k-zp-ot-7-iiulia-2026-g.pdf"]],
-[["2026 年前 9 个月，燃料能源行业地下资源使用者采购 3.553 万亿坚戈，本国价值占 55.4%","За 9 мес. 2026 г. закупки недропользователей ТЭК составили 3,553 трлн тг, доля внутристрановой ценности — 55,4%","In the first nine months of 2026 subsoil users in the energy sector bought 3.553 trn KZT of goods, works and services; in-country value was 55.4%"],["https://24.kz/ru/news/economyc/806477-bolee-3-5-trln-tenge-na-zakupki-kakuyu-dolyu-poluchayut-kazakhstanskie-proizvoditeli"]],
-[["政府拟在地下资源合同中设本国含量下限：货物 30%，工程与服务 80%（提议阶段）","Правительство предлагает минимальную долю местного содержания в контрактах недропользования: 30% по товарам, 80% по работам и услугам","The government proposes minimum local content in subsoil contracts: 30% for goods, 80% for works and services"],["https://astanatimes.com/?p=123369"]],
-[["自 2025-07-01 起，地下资源使用者的采购改在 tizilim.gov.kz 进行；统一采购平台计划与其打通","С 01.07.2025 закупки недропользователей проводятся на tizilim.gov.kz; единую платформу закупок планируют интегрировать с ней","Since 1 Jul 2025 subsoil users buy on tizilim.gov.kz; the unified procurement platform plans to integrate with it"],["https://prg.kz/m/amp/document/39817252/","https://www.gov.kz/org/vko-goszakup/press/news?lang=en"]],
-[["TCO 2025 年向本地供应商采购约 18 亿美元，本国含量 71%","ТШО в 2025 г. закупил у местных поставщиков около $1,8 млрд, казахстанское содержание — 71%","TCO bought about $1.8bn from local suppliers in 2025; Kazakhstani content reached 71%"],["https://tengizchevroil.com/kazakhstani-content/2026/09/04/tco-highlights-progress-in-developing-kazakhstani-content-in-drilling-operations"]]
-];
-const LSRC=[
-["pol",[
- ["Министерство энергетики РК",["新闻、区块拍卖、本国含量等政策发布","Новости, аукционы участков недр, местное содержание","News, subsoil auctions, local content policy"],"auto","https://www.gov.kz/memleket/entities/energo?lang=ru"],
- ["Кодекс «О недрах и недропользовании»",["地下资源法典（2017 年第 125-VI 号），含采购和本国含量要求，2026-01-01 起有修订","Кодекс № 125-VI от 27.12.2017: закупки и местное содержание; изменения с 01.01.2026","Subsoil Code No. 125-VI of 27 Dec 2017, with procurement and local content rules; amended from 1 Jan 2026"],"man","https://adilet.zan.kz/rus/docs/K1700000125"],
- ["tizilim.gov.kz — законодательство",["地下资源使用者采购规则等法规汇总","Правила приобретения ТРУ недропользователями и другие акты","Rules for subsoil users' procurement and related acts"],"man","https://public.tizilim.gov.kz/pages/laws"]]],
-["plan",[
- ["Аукционы на право недропользования (e-qazyna.kz)",["油气区块电子拍卖；新区块意味着未来的勘探和测井需求","Электронные аукционы участков недр; новые участки — будущий спрос на разведку и ГИС","Electronic auctions of subsoil blocks; new blocks mean future exploration and logging demand"],"man","https://e-qazyna.kz"],
- ["Акиматы: Атырау, Мангистау, Актобе, Кызылорда",["地方政府新闻：油田开发、投资项目、本地雇佣","Новости акиматов: разработка месторождений, инвестпроекты, местные кадры","Regional akimat news: field development, investment projects, local hiring"],"auto","https://www.gov.kz/memleket/entities/mangystau?lang=ru"]]],
-["proc",[
- ["zakup.gov.kz — Единая платформа закупок",["国家采购和 Samruk-Kazyna 集团的招标，包括 KMG 子公司（Озенмунайгаз、Эмбамунайгаз、Мангистаумунайгаз）和 QazaqGaz","Госзакупки и закупки группы «Самрук-Казына», включая дочерние компании КМГ (Озенмунайгаз, Эмбамунайгаз, Мангистаумунайгаз) и QazaqGaz","State procurement and the Samruk-Kazyna group, including KMG subsidiaries (Ozenmunaigas, Embamunaigas, Mangistaumunaigas) and QazaqGaz"],"auto","https://zakup.gov.kz/"],
- ["tizilim.gov.kz — Реестр ТРУ недропользователей",["私营地下资源使用者（如 СНПС-Актобемунайгаз、Buzachi Operating、ПетроКазахстан）的招标。公告列表可公开读取，投标需用电子签名注册","Закупки частных недропользователей (СНПС-Актобемунайгаз, Бузачи Оперейтинг, ПетроКазахстан и др.). Список открыт; для участия нужна регистрация по ЭЦП","Tenders of private subsoil users (CNPC-Aktobemunaigas, Buzachi Operating, PetroKazakhstan and others). The list is public; bidding needs registration with a digital signature"],"auto","https://public.tizilim.gov.kz/"],
- ["Самрук-Казына — реестр квалифицированных потенциальных поставщиков",["Samruk 集团部分采购使用的合格潜在供应商登记册","Реестр КПП, используемый в части закупок группы фонда","Qualified potential suppliers register used for part of the fund group's purchases"],"reg","https://sk.kz/ar2025/en/procurement-support.html"]]],
-["op",[
- ["Tengizchevroil (TCO)",["年度采购计划（Excel）和供应商意向登记 SEOI","Годовой план закупок (Excel) и регистрация интереса поставщика SEOI","Annual contracting and procurement plan (Excel) and Supplier Expression of Interest (SEOI)"],"reg","https://seoi.tengizchevroil.com/",[["2026 plan (xlsx)","https://www.tengizchevroil.com/docs/default-source/tcodocuments/kazakhstani-content-page/tco-contracting-and-procurement-plan-2026.xlsx?sfvrsn=f649cd5c_1"]]],
- ["Karachaganak Petroleum Operating (KPO)",["填写供应商预评估问卷，进入 KPO 供应商数据库后才能参加投标","Заполнить анкету предварительной оценки и войти в базу поставщиков КПО","Fill in the preliminary vendor assessment and register in the KPO vendor database before tendering"],"reg","https://www.kpo.kz/en/suppliers/registration-in-the-kpo-database-for-potential-suppliers"],
- ["North Caspian Operating Company (NCOC)",["卡沙甘作业者，定期办本地供应商论坛；供应商入口在官网，具体页面待核实","Оператор Кашагана, проводит форумы местных поставщиков; вход для поставщиков — на сайте, страницу нужно уточнить","Kashagan operator; holds local supplier forums. The supplier entry is on its website; the exact page still needs checking"],"man","https://www.ncoc.kz/"]]],
-["ind",[
- ["KIOGE (Алматы, сентябрь–октябрь)",["国际油气展，设有地球物理服务展区","Международная выставка «Нефть и газ», есть раздел геофизических услуг","International oil and gas exhibition with a geophysical services section"],"man","https://kioge.kz/"],
- ["Atyrau Oil & Gas (Атырау, апрель)",["北里海地区油气展，展品范围包括地球物理服务","Региональная выставка в Атырау, в тематике — геофизические услуги","Regional show in Atyrau; geophysical services are among its sections"],"man","https://oil-gas.kz/"],
- ["KazDrilling: Upstream of Kazakhstan",["钻井与油服年度会议，国家公司和三大作业者参加","Ежегодная конференция по бурению и нефтесервису с участием нацкомпаний и операторов","Annual drilling and oilfield services conference attended by national companies and the major operators"],"man","https://tengizchevroil.com/kazakhstani-content/2026/09/04/tco-highlights-progress-in-developing-kazakhstani-content-in-drilling-operations"],
- ["KAZENERGY",["哈萨克斯坦油气与能源协会：行业活动与政策讨论","Ассоциация KAZENERGY: отраслевые мероприятия и обсуждение политики","KAZENERGY association: industry events and policy discussion"],"man","https://kazenergy.com/"]]]
-];
-const LCATS=["integrated","openhole","cased","welltest","mudlog","interp","eqp"];
+// ---- sectors other than gas share these views; their hand-compiled signals and sources come from sec/<key>.js
 const host=u=>{try{return new URL(u).hostname.replace(/^www\./,"")}catch(e){return u}};
 const todayS=()=>new Date().toISOString().slice(0,10);
 const isOpen=i=>!!i.deadline&&i.deadline>=todayS()&&/Опубликов/.test(i.status||"");
 const normOrg=o=>String(o||"").replace(/Товарищество с ограниченной ответственностью|Акционерное общество|АКЦИОНЕРНОЕ ОБЩЕСТВО|жауапкершілігі шектеулі серіктестігі|акционерлік қоғамы|Филиал компании|Частная компания|Дочернее|^\s*(ТОО|АО)\s+/gi,"").replace(/[«»"“”]/g,"").replace(/\s+/g," ").trim();
-const secItems=()=>RJ?RJ.items.filter(i=>(i.sector||"gas_turbine")===(SEC==="log"?"well_logging":"gas_turbine")):[];
+const secItems=()=>RJ?RJ.items.filter(i=>(i.sector||"gas_turbine")===cur().id):[];
+const srcShort=u=>String(u||"").replace(/\.(gov\.)?kz$/,"");
 const wd=()=>String(RJ&&RJ.window_days||400);
 function lgToday(){const it=secItems(),box=document.getElementById("lgToday");if(!RJ){box.innerHTML="";return}
  const td=it.filter(i=>isToday(i)&&isOpen(i)).sort((a,b)=>cmpS(a.deadline,b.deadline,1)),wk=it.filter(i=>i.is_new&&isOpen(i)).length;
  const amt=v=>v?nf(Math.round(v/1e6))+" "+t().mkzt:"";const safeUrl=u=>/^https:\/\//.test(u||"")?u:"#";
  box.innerHTML=`<h2>${esc(t().todayT)} · ${td.length}</h2>`+(td.length?`<ul>${td.slice(0,8).map(i=>`<li><a href="${esc(safeUrl(i.url))}" target="_blank" rel="noopener">${esc(ttl(i))}</a>${ttlOrig(i)}<br><span class="sm mut">${esc(normOrg(i.org))}${i.amount_kzt?" · "+esc(amt(i.amount_kzt)):""} · ${esc(t().dl)} ${esc(i.deadline)}${i.ref?" · № "+esc(i.ref):""}</span></li>`).join("")}</ul>`:`<p class="sm mut">${esc(t().todayNone.replace("{n}",wk))}</p>`)
-  +`<p class="sm" style="margin:10px 0 0"><a href="#lg-radar" id="todayGo">${esc(t().todayAll)}</a> · <a href="feeds/well_logging.xml" target="_blank" rel="noopener">${esc(t().rssL)}</a></p>`;
+  +`<p class="sm" style="margin:10px 0 0"><a href="#${cur().pre}radar" id="todayGo">${esc(t().todayAll)}</a> · <a href="feeds/${esc(cur().id)}.xml" target="_blank" rel="noopener">${esc(t().rssL)}</a></p>`;
  const g=document.getElementById("todayGo");if(g)g.onclick=()=>{FIDS.forEach(k=>$v(k).value="");FPEND={rCat:"",rF:td.length?"today":"fresh",rS:"dlA",rDF:"date"};setTimeout(autoR,0)}}
-function lgOv(){lgToday();const it=secItems(),k=t().lgK,open=it.filter(isOpen),buyers=new Set(it.map(i=>normOrg(i.org)).filter(Boolean)),sum=it.reduce((a,i)=>a+(i.amount_kzt||0),0);
+function lgOv(){if(SEC==="gas")return;lgToday();const it=secItems(),k=tk("lgK"),open=it.filter(isOpen),buyers=new Set(it.map(i=>normOrg(i.org)).filter(Boolean)),sum=it.reduce((a,i)=>a+(i.amount_kzt||0),0);
  document.getElementById("lgK").innerHTML=[[open.length,k[0]],[it.length,k[1].replace("{d}",wd())],[buyers.size,k[2]],[nf(Math.round(sum/1e9)),k[3]]].map(([v,l])=>`<div><b>${esc(v)}</b><span>${esc(l)}</span></div>`).join("");
  const row=(a)=>{const m=Math.max(...a.map(x=>x[1]),1);return a.map(([l,v])=>`<div class="r"><span>${esc(l)}</span><div class="t"><i style="width:${v/m*100}%"></i></div><span class="n">${nf(v)}</span></div>`).join("")};
- const cats=LCATS.map(c=>[t().rc[c]||c,it.filter(i=>i.category===c).reduce((a,i)=>a+1+(i.repeats||0),0)]).filter(x=>x[1]);
+ const cats=(cur().cats||[]).map(c=>[t().rc[c]||c,it.filter(i=>i.category===c).reduce((a,i)=>a+1+(i.repeats||0),0)]).filter(x=>x[1]);
  document.getElementById("lgCat").innerHTML=it.length?row(cats):`<p class="mut">${esc(t().none2)}</p>`;
  const ms=[];const d=new Date();for(let j=11;j>=0;j--){const x=new Date(d.getFullYear(),d.getMonth()-j,1);ms.push(x.getFullYear()+"-"+String(x.getMonth()+1).padStart(2,"0"))}
  document.getElementById("lgMon").innerHTML=it.length?row(ms.map(m=>[m,it.filter(i=>(i.date||"").startsWith(m)).length])):"";
- document.getElementById("lgSig").innerHTML=LSIG.map(([x,u])=>`<div class="ev"><p>${esc(x[li()])}</p><span class="sm">${u.map(v=>`<a href="${esc(v)}" target="_blank" rel="noopener">${esc(host(v))}</a>`).join(" · ")}</span></div>`).join("")}
-function lgClients(){const h=t().clH,q=document.getElementById("cq").value.trim().toLowerCase(),g={};
- document.getElementById("cq").placeholder=t().clQ;document.getElementById("clD").textContent=t().clD.replace("{d}",wd());
- for(const i of secItems()){const k=normOrg(i.org);if(!k)continue;const x=g[k]=g[k]||{n:0,o:0,a:0,l:"",p:new Set(),c:{}};x.n+=1+(i.repeats||0);if(isOpen(i))x.o++;x.a+=i.amount_kzt||0;if((i.date||"")>x.l)x.l=i.date;x.p.add(i.source==="tizilim.gov.kz"?"tizilim":"zakup");x.c[i.category]=(x.c[i.category]||0)+1}
+ document.getElementById("lgSig").innerHTML=(cur().sig||[]).map(([x,u])=>`<div class="ev"><p>${esc(x[li()])}</p><span class="sm">${u.map(v=>`<a href="${esc(v)}" target="_blank" rel="noopener">${esc(host(v))}</a>`).join(" · ")}</span></div>`).join("")}
+function lgClients(){if(SEC==="gas")return;const h=tk("clH"),q=document.getElementById("cq").value.trim().toLowerCase(),g={};
+ document.getElementById("cq").placeholder=t().clQ;document.getElementById("clD").textContent=tk("clD").replace("{d}",wd());
+ for(const i of secItems()){const k=normOrg(i.org);if(!k)continue;const x=g[k]=g[k]||{n:0,o:0,a:0,l:"",p:new Set(),c:{}};x.n+=1+(i.repeats||0);if(isOpen(i))x.o++;x.a+=i.amount_kzt||0;if((i.date||"")>x.l)x.l=i.date;x.p.add(srcShort(i.source));x.c[i.category]=(x.c[i.category]||0)+1}
  const rows=Object.entries(g).filter(([k])=>!q||k.toLowerCase().includes(q)).sort((a,b)=>b[1].o-a[1].o||b[1].a-a[1].a);
  document.getElementById("tCl").innerHTML=`<thead><tr><th>${esc(h.b)}</th><th style="text-align:right">${esc(h.n)}</th><th style="text-align:right">${esc(h.o)}</th><th style="text-align:right">${esc(h.a)}</th><th>${esc(h.l)}</th><th>${esc(h.p)}</th><th>${esc(h.c)}</th></tr></thead><tbody>${rows.map(([k,x])=>`<tr data-org="${esc(k)}" tabindex="0"><td><b>${esc(k)}</b></td><td class="num">${x.n}</td><td class="num">${x.o?`<span class="tag new">${x.o}</span>`:"0"}</td><td class="num">${nf(Math.round(x.a/1e6))}</td><td style="white-space:nowrap">${esc(x.l)}</td><td class="sm">${esc([...x.p].join(", "))}</td><td>${Object.entries(x.c).sort((a,b)=>b[1]-a[1]).slice(0,2).map(([c])=>`<span class="tag s">${esc(t().rc[c]||c)}</span>`).join("")}</td></tr>`).join("")||`<tr><td colspan="7" class="mut">${esc(t().none2)}</td></tr>`}</tbody>`}
-function lgSources(){document.getElementById("lgSrc").innerHTML=LSRC.map(([gk,arr])=>`<h2 class="h2" style="margin:26px 0 12px">${esc(t().srcG[gk])}</h2><div class="pl">${arr.map(([n,d,hw,u,ex])=>`<div><b>${esc(n)}</b><span class="sm mut">${esc(d[li()])}</span><br><span class="tag${hw==="auto"?"":" s"}">${esc(t().how[hw])}</span> <a class="sm" href="${esc(u)}" target="_blank" rel="noopener">${esc(host(u))}</a>${(ex||[]).map(([l,v])=>` · <a class="sm" href="${esc(v)}" target="_blank" rel="noopener">${esc(l)}</a>`).join("")}</div>`).join("")}</div>`).join("")}
-function openOrg(k){FIDS.forEach(x=>$v(x).value="");$v("rq").value=k;FPEND={rCat:"",rF:"",rS:"date",rDF:"date"};location.hash="#lg-radar";autoR()}
+function lgSources(){if(SEC==="gas")return;document.getElementById("lgSrc").innerHTML=(cur().src||[]).map(([gk,arr])=>`<h2 class="h2" style="margin:26px 0 12px">${esc(t().srcG[gk])}</h2><div class="pl">${arr.map(([n,d,hw,u,ex])=>`<div><b>${esc(n)}</b><span class="sm mut">${esc(d[li()])}</span><br><span class="tag${hw==="auto"?"":" s"}">${esc(t().how[hw])}</span> <a class="sm" href="${esc(u)}" target="_blank" rel="noopener">${esc(host(u))}</a>${(ex||[]).map(([l,v])=>` · <a class="sm" href="${esc(v)}" target="_blank" rel="noopener">${esc(l)}</a>`).join("")}</div>`).join("")}</div>`).join("")}
+function openOrg(k){FIDS.forEach(x=>$v(x).value="");$v("rq").value=k;FPEND={rCat:"",rF:"",rS:"date",rDF:"date"};location.hash="#"+cur().pre+"radar";autoR()}
 document.addEventListener("click",e=>{const r=e.target.closest("tr[data-org]");if(r)openOrg(r.dataset.org)});
 document.addEventListener("keydown",e=>{const r=e.target.closest&&e.target.closest("tr[data-org]");if(r&&e.key==="Enter")openOrg(r.dataset.org)});
 document.getElementById("cq").addEventListener("input",lgClients);
 
-const PLN={"i:ktets":["克孜勒奥尔达市热电厂","Кызылординская ТЭЦ","Kyzylorda city CHP"],"i:uralsk_tets":["乌拉尔斯克热电厂","Уральская ТЭЦ","Uralsk CHP"],"i:kalamkas":["卡拉姆卡斯燃机电站","ГТЭС Каламкас","Kalamkas GTPP"],"i:maek":["MAEK 阿克套","МАЭК","MAEK"],"lead:emba_gpu":["Эмбамунайгаз 燃气内燃机电站","ГПЭС Эмбамунайгаз","Embamunaigas gas-engine plants"]};
 // Chinese titles: site/i18n/titles_zh.json, keyed by the original title (translated by Claude, filled daily)
 let TZ={};
 const ttl=i=>L==="zh"&&TZ[i.title]?TZ[i.title]:i.title;
 const ttlOrig=i=>L==="zh"&&TZ[i.title]?`<br><span class="sm mut orig" lang="ru">${esc(i.title)}</span>`:"";
 async function loadRadar(){try{const z=await fetch("i18n/titles_zh.json",{cache:"no-store"});if(z.ok)TZ=await z.json()}catch(e){}
- try{const r=await fetch("radar.json",{cache:"no-store"});if(r.ok){RJ=await r.json();autoR();lgOv();lgClients()}}catch(e){}if(!RJ){document.getElementById("rMeta").textContent="radar.json —"}}
+ // one data file per sector (data/<sector>.json); a client build contains only its own sectors
+ try{const parts=(await Promise.all(SECS.map(s=>fetch("data/"+s.id+".json",{cache:"no-store"}).then(r=>r.ok?r.json():null).catch(()=>null)))).filter(Boolean);
+  if(parts.length){RJ={...parts[0],items:parts.flatMap(x=>x.items||[]),errors:[...new Set(parts.flatMap(x=>x.errors||[]))]};autoR();lgOv();lgClients()}}catch(e){}
+ if(!RJ){document.getElementById("rMeta").textContent="data —"}}
 function linkLbl(k){if(!k)return"";if(k.startsWith("p:")&&byId[k.slice(2)])return `<button class="it" style="display:inline-block;width:auto;padding:4px 10px;margin:0" data-id="${esc(k.slice(2))}">${esc(nm(byId[k.slice(2)]))}</button>`;const n=PLN[k];if(!n)return esc(k);return (k.startsWith("lead:")?`<span class="tag">${esc(t().lead)}</span> `:"")+esc(n[li()])}
 const FIDS=["rq","rCat","rF","rS","rA1","rA2","rDF","rD1","rD2"];let FPEND=null;
 // pagination: page resets to the first on any filter/sort/search change; page size is remembered
@@ -501,17 +364,17 @@ const isToday=i=>!!i.is_new&&!!RJ&&(i.first_seen||"").slice(0,10)===String(RJ.ge
 const by=(f,dir)=>(a,b)=>{const x=a[f],y=b[f],nx=x==null||x==="",ny=y==null||y==="";if(nx||ny)return nx-ny;return (x<y?-1:x>y?1:0)*dir};
 const SORTS={date:by("date",-1),amtD:by("amount_kzt",-1),amtA:by("amount_kzt",1),openA:by("open_date",1),openD:by("open_date",-1),dlA:by("deadline",1),dlD:by("deadline",-1)};
 const cmpS=(x,y)=>by("v",1)({v:x},{v:y});
-function autoR(){if(!RJ)return;if(!RKEEP)RPAGE=0;RKEEP=false;const c=document.getElementById("rCat"),f=document.getElementById("rF"),so=$v("rS"),dfs=$v("rDF"),P=FPEND||{rCat:c.value,rF:f.value,rS:so.value,rDF:dfs.value};FPEND=null;const cv=P.rCat,fv=P.rF,LOG=SEC==="log",SI=secItems();
+function autoR(){if(!RJ)return;if(!RKEEP)RPAGE=0;RKEEP=false;const c=document.getElementById("rCat"),f=document.getElementById("rF"),so=$v("rS"),dfs=$v("rDF"),P=FPEND||{rCat:c.value,rF:f.value,rS:so.value,rDF:dfs.value};FPEND=null;const cv=P.rCat,fv=P.rF,LOG=SEC!=="gas",SI=secItems();
  so.innerHTML=Object.keys(SORTS).map(k=>`<option value="${k}">${esc(t().sorts[k])}</option>`).join("");so.value=SORTS[P.rS]?P.rS:"date";so.setAttribute("aria-label",t().sortL);
  dfs.innerHTML=["date","open_date","deadline"].map(k=>`<option value="${k}">${esc(t().dfs[k])}</option>`).join("");dfs.value=["date","open_date","deadline"].includes(P.rDF)?P.rDF:"date";
  $v("lAmt").textContent=t().amtL;$v("rA1").placeholder=t().amtMin;$v("rA2").placeholder=t().amtMax;$v("rA1").setAttribute("aria-label",t().amtL+" "+t().amtMin);$v("rA2").setAttribute("aria-label",t().amtL+" "+t().amtMax);
  $v("rD1").setAttribute("aria-label",t().dfs[dfs.value]+" ≥");$v("rD2").setAttribute("aria-label",t().dfs[dfs.value]+" ≤");$v("rReset").textContent=t().reset;
- const rss=$v("rRss");rss.textContent=t().rssL;rss.href="feeds/"+(LOG?"well_logging":"gas_turbine")+".xml";
+ const rss=$v("rRss");rss.textContent=t().rssL;rss.href="feeds/"+cur().id+".xml";
  const cats=[...new Set(SI.map(i=>i.category))];
  c.innerHTML=`<option value="">${esc(t().rf.all)}</option>`+cats.map(k=>`<option value="${esc(k)}">${esc(t().rc[k]||k)}</option>`).join("");
  f.innerHTML=`<option value="">—</option>`+(LOG?`<option value="open">${esc(t().rfOpen)}</option>`:`<option value="linked">${esc(t().rf.linked)}</option>`)+`<option value="today">${esc(t().today)}</option><option value="fresh">${esc(t().rf.fresh)}</option>`;c.value=cats.includes(cv)?cv:"";f.value=[...f.options].some(o=>o.value===fv)?fv:"";
  document.getElementById("rq").placeholder=t().search;
- const g=new Date(RJ.generated);document.getElementById("rMeta").innerHTML=`${esc(t().gen)}: ${esc(g.toLocaleString(L==="zh"?"zh-CN":L))} · ${esc(SI.length)} · ${esc((LOG?["zakup","tizilim"]:(RJ.sources||[]).filter(x=>x!=="tizilim")).join(", "))}${RJ.mode==="fixtures"?` · <span class="tag">${esc(t().fx)}</span>`:""}${RJ.errors&&RJ.errors.length?` · <span class="tag">${esc(RJ.errors.join("; "))}</span>`:""}`;
+ const g=new Date(RJ.generated);document.getElementById("rMeta").innerHTML=`${esc(t().gen)}: ${esc(g.toLocaleString(L==="zh"?"zh-CN":L))} · ${esc(SI.length)} · ${esc((LOG?[...new Set(SI.map(i=>srcShort(i.source)))]:(RJ.sources||[]).filter(x=>x!=="tizilim")).join(", "))}${RJ.mode==="fixtures"?` · <span class="tag">${esc(t().fx)}</span>`:""}${RJ.errors&&RJ.errors.length?` · <span class="tag">${esc(RJ.errors.join("; "))}</span>`:""}`;
  const q=document.getElementById("rq").value.trim().toLowerCase(),h=t().h,cv2=c.value,fv2=f.value;
  const a1=parseFloat($v("rA1").value),a2=parseFloat($v("rA2").value),df=dfs.value,d1=$v("rD1").value,d2=$v("rD2").value;
  const rows=SI.filter(i=>(!cv2||i.category===cv2)&&(fv2!=="linked"||i.link)&&(fv2!=="open"||isOpen(i))&&(fv2!=="fresh"||i.is_new)&&(fv2!=="today"||isToday(i))&&(!q||[i.title,TZ[i.title]||"",i.org,i.system,normOrg(i.org),i.ref].join(" ").toLowerCase().includes(q))
@@ -538,22 +401,26 @@ dlg.addEventListener("click",e=>{if(e.target===dlg)dlg.close()});
 document.addEventListener("click",e=>{const b=e.target.closest("tr[data-id],.it[data-id],a[data-id]");if(b){e.preventDefault();openP(b.dataset.id)}});
 document.addEventListener("keydown",e=>{const r=e.target.closest&&e.target.closest("tr[data-id]");if(r&&e.key==="Enter")openP(r.dataset.id)});
 document.querySelectorAll(".seg button").forEach(b=>b.onclick=()=>{side=b.dataset.v;match()});
-["q","fStage","fOpp"].forEach(i=>document.getElementById(i).addEventListener("input",projTable));
-document.getElementById("fRole").addEventListener("input",companies);
+["q","fStage","fOpp"].forEach(i=>document.getElementById(i)?.addEventListener("input",projTable));
+document.getElementById("fRole")?.addEventListener("input",companies);
 
-function route(){const hv=location.hash.slice(1),v=[...VIEWS,...VLOG].includes(hv)?hv:(SEC==="log"?"lg-overview":"overview"),s=v.startsWith("lg-")?"log":"gas";
- if(s!==SEC){SEC=s;try{localStorage.setItem("kzgt-sec",SEC)}catch(e){}render();return}
- const el=v==="lg-radar"?"radar":v;document.querySelectorAll("main>.view").forEach(x=>x.hidden=x.id!=="v-"+el);
+function route(){const hv=location.hash.slice(1),own=SECS.find(x=>viewsOf(x).includes(hv));
+ if(own&&own.key!==SEC){SEC=own.key;try{localStorage.setItem("kzgt-sec",SEC)}catch(e){}render();return}
+ const vs=viewsOf(cur()),v=vs.includes(hv)?hv:vs[0],b=v.slice(cur().pre.length),el=SEC==="gas"||b==="radar"?b:"lg-"+b;
+ document.querySelectorAll("main>.view").forEach(x=>x.hidden=x.id!=="v-"+el);
  document.querySelectorAll("#tabs a").forEach(a=>{if(a.dataset.v===v)a.setAttribute("aria-current","page");else a.removeAttribute("aria-current")});
- if(v==="overview")requestAnimationFrame(drawMap)}
-function render(){document.documentElement.lang=L==="zh"?"zh":L;document.title=t().title;
- document.querySelectorAll("[data-i]").forEach(el=>{let k=el.dataset.i;if(SEC==="log"&&typeof t()[k+"Lg"]==="string")k+="Lg";if(typeof t()[k]==="string")el.textContent=t()[k]});
- document.title=SEC==="log"?t().titleLg:t().title;document.getElementById("rGas").hidden=SEC==="log";
- document.querySelectorAll("#sec button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.s===SEC));
+ if(v==="overview"&&SEC==="gas")requestAnimationFrame(drawMap)}
+function render(){document.documentElement.lang=L==="zh"?"zh":L;const sf=cur().suf;
+ document.querySelectorAll("[data-i]").forEach(el=>{let k=el.dataset.i;if(sf&&typeof t()[k+sf]==="string")k+=sf;if(typeof t()[k]==="string")el.textContent=t()[k]});
+ document.title=tk("title");const rg=document.getElementById("rGas");if(rg)rg.hidden=SEC!=="gas";
+ const sb=document.getElementById("sec");sb.hidden=SECS.length<2;
+ sb.innerHTML=SECS.map(x=>`<button type="button" data-s="${esc(x.key)}" aria-pressed="${x.key===SEC}">${esc(x.labels[L]||x.key)}</button>`).join("");
  document.querySelectorAll(".lang button[data-l]").forEach(b=>b.setAttribute("aria-pressed",b.dataset.l===L));
- document.getElementById("tabs").innerHTML=(SEC==="log"?VLOG:VIEWS).map((v,i)=>`<a href="#${v}" data-v="${v}">${esc(t()[SEC==="log"?"tabsLg":"tabs"][i])}</a>`).join("");
- filters();kpis();bars();legend();projTable();match();installed();companies();radar();restoreF();autoR();lgOv();lgClients();lgSources();route();drawMap()}
-document.querySelectorAll("#sec button").forEach(b=>b.onclick=()=>{if(b.dataset.s!==SEC){location.hash=b.dataset.s==="log"?"#lg-overview":"#overview"}});
+ document.getElementById("clSrc").href="#"+cur().pre+"sources";
+ document.getElementById("tabs").innerHTML=viewsOf(cur()).map((v,i)=>`<a href="#${v}" data-v="${v}">${esc(tk("tabs")[i])}</a>`).join("");
+ if(KS.gas){filters();kpis();bars();legend();projTable();match();installed();companies();radar()}
+ restoreF();autoR();lgOv();lgClients();lgSources();route();drawMap()}
+document.getElementById("sec").addEventListener("click",e=>{const b=e.target.closest("button[data-s]");if(b&&b.dataset.s!==SEC&&SK[b.dataset.s])location.hash="#"+viewsOf(SK[b.dataset.s])[0]});
 document.querySelectorAll(".lang button[data-l]").forEach(b=>b.onclick=()=>{L=b.dataset.l;try{localStorage.setItem("kzgt-lang",L)}catch(e){}render()});
 window.addEventListener("hashchange",route);
 render();loadRadar();
