@@ -118,6 +118,29 @@ class Offline(unittest.TestCase):
                 self.assertIn(k, sc, f"{name}: {k}")
             self.assertEqual(set(sc["labels"]), {"zh", "ru", "en"}, name)
 
+    def test_failed_source_keeps_previous_items(self):
+        import tempfile, argparse
+        with tempfile.TemporaryDirectory() as d:
+            out = Path(d) / "radar.json"
+            out.write_text(json.dumps(self.out, ensure_ascii=False), "utf-8")
+            before = {i["key"] for i in self.out["items"] if i["source"] == "zakup.gov.kz"}
+            real = radar.SOURCES["zakup"]
+            def broken(*a, **k):
+                raise RuntimeError("fetch failed: name resolution")
+            radar.SOURCES["zakup"] = broken
+            try:
+                args = argparse.Namespace(fixtures=str(HERE / "fixtures"), db=str(Path(d) / "t.sqlite"),
+                                          out=str(out), days=None, limit=1000, only=None)
+                res = radar.run(args)
+            finally:
+                radar.SOURCES["zakup"] = real
+            after = {i["key"] for i in res["items"] if i["source"] == "zakup.gov.kz"}
+            self.assertTrue(before)
+            self.assertEqual(before, after)
+            self.assertTrue(any(e.startswith("zakup:") for e in res["errors"]))
+            self.assertTrue(any("previous run" in e for e in res["errors"]))
+            self.assertFalse(any("_rep" in i for i in res["items"]))
+
     def test_boilerplate_removed(self):
         self.assertFalse(self.has("Внимание!"))
 

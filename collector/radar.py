@@ -229,6 +229,28 @@ def sector_queries(cfg: dict, source: str) -> list[str]:
 
 
 SOURCES = {"zakup": src_zakup, "tizilim": src_tizilim, "korem": src_korem, "govkz": src_govkz}
+SOURCE_HOST = {"zakup": "zakup.gov.kz", "tizilim": "tizilim.gov.kz", "korem": "korem.kz", "govkz": "gov.kz"}
+DERIVED = ("score", "why", "link", "sector", "category", "first_seen", "is_new", "repeats")
+
+
+def carry_forward(previous: Path, failed: list[str], since: datetime) -> list[dict]:
+    """A source that failed outright this run keeps its items from the last run
+    (still inside the window), so a network hiccup does not empty the site."""
+    if not failed or not previous.exists():
+        return []
+    try:
+        old = json.loads(previous.read_text("utf-8")).get("items", [])
+    except (OSError, ValueError):
+        return []
+    hosts = {SOURCE_HOST[n] for n in failed}
+    cut = since.date().isoformat()
+    out = []
+    for it in old:
+        if it.get("source") in hosts and (it.get("date") or "") >= cut:
+            raw = {k: v for k, v in it.items() if k not in DERIVED}
+            raw["_rep"] = it.get("repeats", 0)
+            out.append(raw)
+    return out
 
 
 # --------------------------------------------------------------------------- scoring / linking
@@ -389,7 +411,7 @@ def run(args) -> dict:
     if fixtures:
         since = datetime(2019, 1, 1, tzinfo=timezone.utc)
 
-    collected, errors = [], []
+    collected, errors, failed = [], [], []
     for name, fn in SOURCES.items():
         if not cfg["sources"][name]["enabled"] or (args.only and name not in args.only):
             continue
@@ -399,7 +421,13 @@ def run(args) -> dict:
             collected += got
         except Exception as e:  # one broken source must not stop the others
             errors.append(f"{name}: {e}")
+            failed.append(name)
             print(f"  ! {name}: {e}", file=sys.stderr)
+    carried = carry_forward(Path(args.out), failed, since)
+    if carried:
+        collected += carried
+        errors.append(f"kept {len(carried)} items from the previous run for: {', '.join(failed)}")
+        print(f"  kept {len(carried)} previous items for {failed}", file=sys.stderr)
 
     db = open_db(Path(args.db))
     stamp = now.isoformat(timespec="seconds")
@@ -424,6 +452,8 @@ def run(args) -> dict:
         kept.append(it)
     db.commit()
     kept = merge_repeats(kept)
+    for it in kept:  # a carried item keeps the repeat count it had
+        it["repeats"] = max(it["repeats"], it.pop("_rep", 0) or 0)
 
     new_cut = (now - timedelta(days=7)).isoformat()
     for it in kept:
