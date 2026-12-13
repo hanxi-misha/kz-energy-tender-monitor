@@ -596,6 +596,45 @@
    "name": "Солнечный водонагреватель для бани",
    "organizer_name": "ТОО \"Санаторий\"",
    "total_price": 900000
+  },
+  {
+   "system_id": 3,
+   "publish_date": "2026-11-20T10:00:00+05:00",
+   "offer_start_date": "2026-11-21T09:00:00+05:00",
+   "offer_end_date": "2026-12-15T18:00:00+05:00",
+   "purchase_method_name": "Открытый тендер",
+   "status_name": "Опубликовано",
+   "id": 25400016,
+   "announcement_number": "N-SES1",
+   "name": "Услуги СЭС (Вокзал) на 2027 год",
+   "organizer_name": "Ф-л АО \"Национальная компания \"Қазақстан темір жолы\"",
+   "total_price": 5000000
+  },
+  {
+   "system_id": 3,
+   "publish_date": "2026-11-20T10:00:00+05:00",
+   "offer_start_date": "2026-11-21T09:00:00+05:00",
+   "offer_end_date": "2026-12-15T18:00:00+05:00",
+   "purchase_method_name": "Открытый тендер",
+   "status_name": "Опубликовано",
+   "id": 25400017,
+   "announcement_number": "N-SES2",
+   "name": "Медосмотр СЭС (анализы) сотрудников 2 раза в год",
+   "organizer_name": "КГП на ПХВ \"Многопрофильная больница\"",
+   "total_price": 5000000
+  },
+  {
+   "system_id": 3,
+   "publish_date": "2026-11-20T10:00:00+05:00",
+   "offer_start_date": "2026-11-21T09:00:00+05:00",
+   "offer_end_date": "2026-12-15T18:00:00+05:00",
+   "purchase_method_name": "Открытый тендер",
+   "status_name": "Опубликовано",
+   "id": 25400018,
+   "announcement_number": "G-SES3",
+   "name": "Услуги по полному техническому обслуживанию СЭС мощностью 67.2 кВт на кровле АБК",
+   "organizer_name": "ТОО \"Энергосервис\"",
+   "total_price": 5000000
   }
  ]
 }

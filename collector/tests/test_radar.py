@@ -115,7 +115,8 @@ class Offline(unittest.TestCase):
             got = self.has(frag)
             self.assertTrue(got, frag)
             self.assertEqual((got[0]["sector"], got[0]["category"]), ("storage_grid", cat), frag)
-        for frag in ["Светильники уличного освещения", "Солнечный водонагреватель"]:
+        self.assertTrue(self.has("СЭС мощностью 67.2 кВт"))
+        for frag in ["Светильники уличного освещения", "Солнечный водонагреватель", "Услуги СЭС (Вокзал)", "Медосмотр СЭС"]:
             self.assertFalse(self.has(frag), frag)
 
     def test_grid_batteries_only_from_power_buyers(self):
