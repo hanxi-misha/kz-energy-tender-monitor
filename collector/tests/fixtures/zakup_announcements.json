@@ -531,6 +531,71 @@
    "name": "Услуги по передаче данных GPRS для АСДУ телемеханика на 2027 год",
    "organizer_name": "АО \"Астана - РЭК\"",
    "total_price": 5000000
+  },
+  {
+   "system_id": 3,
+   "publish_date": "2026-11-20T10:00:00+05:00",
+   "offer_start_date": "2026-11-21T09:00:00+05:00",
+   "offer_end_date": "2026-12-15T18:00:00+05:00",
+   "purchase_method_name": "Открытый тендер",
+   "status_name": "Опубликовано",
+   "id": 25400011,
+   "announcement_number": "G-PVS",
+   "name": "Строительство солнечной электростанции мощностью 10 МВт с системой накопления электроэнергии",
+   "organizer_name": "ТОО \"Solar Steppe\"",
+   "total_price": 3500000000
+  },
+  {
+   "system_id": 3,
+   "publish_date": "2026-11-20T10:00:00+05:00",
+   "offer_start_date": "2026-11-21T09:00:00+05:00",
+   "offer_end_date": "2026-12-15T18:00:00+05:00",
+   "purchase_method_name": "Открытый тендер",
+   "status_name": "Опубликовано",
+   "id": 25400012,
+   "announcement_number": "G-MTR",
+   "name": "Поставка счетчиков электрической энергии с модемом",
+   "organizer_name": "АО \"Астана - РЭК\"",
+   "total_price": 420000000
+  },
+  {
+   "system_id": 3,
+   "publish_date": "2026-11-20T10:00:00+05:00",
+   "offer_start_date": "2026-11-21T09:00:00+05:00",
+   "offer_end_date": "2026-12-15T18:00:00+05:00",
+   "purchase_method_name": "Открытый тендер",
+   "status_name": "Опубликовано",
+   "id": 25400013,
+   "announcement_number": "G-HYB",
+   "name": "Гибридная энергоустановка для автономного электроснабжения вахтового поселка",
+   "organizer_name": "ТОО \"Каракудукмунай\"",
+   "total_price": 95000000
+  },
+  {
+   "system_id": 3,
+   "publish_date": "2026-11-20T10:00:00+05:00",
+   "offer_start_date": "2026-11-21T09:00:00+05:00",
+   "offer_end_date": "2026-12-15T18:00:00+05:00",
+   "purchase_method_name": "Открытый тендер",
+   "status_name": "Опубликовано",
+   "id": 25400014,
+   "announcement_number": "N-LMP",
+   "name": "Светильники уличного освещения на солнечных панелях",
+   "organizer_name": "ГУ \"Отдел ЖКХ\"",
+   "total_price": 6000000
+  },
+  {
+   "system_id": 3,
+   "publish_date": "2026-11-20T10:00:00+05:00",
+   "offer_start_date": "2026-11-21T09:00:00+05:00",
+   "offer_end_date": "2026-12-15T18:00:00+05:00",
+   "purchase_method_name": "Открытый тендер",
+   "status_name": "Опубликовано",
+   "id": 25400015,
+   "announcement_number": "N-WTR",
+   "name": "Солнечный водонагреватель для бани",
+   "organizer_name": "ТОО \"Санаторий\"",
+   "total_price": 900000
   }
  ]
 }

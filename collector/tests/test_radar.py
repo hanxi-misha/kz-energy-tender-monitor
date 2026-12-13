@@ -107,6 +107,17 @@ class Offline(unittest.TestCase):
             s, _ = g.score(it)
             self.assertTrue(g.passes(it, s), title)
 
+    def test_grid_storage_projects_and_metering(self):
+        want = {"солнечной электростанции мощностью 10 МВт с системой накопления": "bess",
+                "Поставка счетчиков электрической энергии": "metering",
+                "Гибридная энергоустановка для автономного": "res"}
+        for frag, cat in want.items():
+            got = self.has(frag)
+            self.assertTrue(got, frag)
+            self.assertEqual((got[0]["sector"], got[0]["category"]), ("storage_grid", cat), frag)
+        for frag in ["Светильники уличного освещения", "Солнечный водонагреватель"]:
+            self.assertFalse(self.has(frag), frag)
+
     def test_grid_batteries_only_from_power_buyers(self):
         g = radar.Rules(radar.load_config(), json.loads((HERE.parent / "targets.json").read_text("utf-8")), "storage_grid")
         for title, org in [("2026-255-198 Аккумуляторные батареи (12V200Ah)", "АО \"Кселл\""),
