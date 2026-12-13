@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-13T15:07:30+00:00",
+ "generated": "2026-12-13T15:17:53+00:00",
  "mode": "live",
  "sources": [
   "zakup",
@@ -8,10 +8,7 @@
   "korem",
   "govkz"
  ],
- "errors": [
-  "tizilim: fetch failed: https://api.tizilim.gov.kz/api/public/tenders?per_page=50&page=1&search=%D0%BA%D0%B0%D1%80%D0%BE%D1%82%D0%B0%D0%B6: <urlopen error [Errno -3] Temporary failure in name resolution>",
-  "kept 271 items from the previous run for: tizilim"
- ],
+ "errors": [],
  "window_days": 400,
  "sector": "storage_grid",
  "count": 155,
