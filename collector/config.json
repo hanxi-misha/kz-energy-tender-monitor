@@ -57,9 +57,9 @@
       "enabled": true,
       "base": "https://ccx.kz/corporate-procurement",
       "page_size": 200,
-      "max_pages": 15,
+      "max_pages": 5,
       "accumulate": true,
-      "_note": "Caspy Tender (Caspy Commodity Exchange): procurement of natural monopolies (regional grid companies, CHPs), quasi-state bodies outside Samruk-Kazyna, and subsoil users. Public list, no login, newest first by ID; no title search, so we page and filter locally, keeping earlier items (accumulate)."
+      "_note": "Caspy Tender (Caspy Commodity Exchange): procurement of natural monopolies (regional grid companies, CHPs), quasi-state bodies outside Samruk-Kazyna, and subsoil users. Public list, no login, newest first by ID; no title search, so we page and filter locally, keeping earlier items (accumulate). First run (2026-12-13) read 15 pages back to Aug 2026; routine runs read 5 pages (~5 weeks) and keep earlier items."
     }
   },
   "_sectors": "Each sector lives in collector/sectors/<id>.json (keyword rules, categories, feed and site labels). Add a sector by adding a file."
