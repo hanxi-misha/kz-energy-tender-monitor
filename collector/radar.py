@@ -311,6 +311,11 @@ def src_caspy(cfg: dict, since: datetime, fixtures: Path | None) -> list[dict]:
                                          "sort_by": "id", "sort_dir": "desc", "limit": c["page_size"]})
             page = fetch(f'{c["base"]}?{qs}')
         recs = parse_ccx(page)
+        if not recs and p == 0 and not fixtures:
+            # say what came back instead of failing silently (a challenge page, an empty list...)
+            t = re.search(r"<title>\s*([^<]*)", page or "", re.I)
+            hint = "records" if "corporate-procurement-container-list-item" in (page or "") else "no record markup"
+            raise RuntimeError(f"no notices parsed ({len(page or '')} bytes, title {t.group(1).strip()[:60] if t else '?'!r}, {hint})")
         oldest = None
         for r in recs:
             start, end = ccx_date(r.get("Начало приёма заявок")), ccx_date(r.get("Окончание приёма заявок"))
