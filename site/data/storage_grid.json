@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-13T15:17:53+00:00",
+ "generated": "2026-12-13T15:29:19+00:00",
  "mode": "live",
  "sources": [
   "zakup",
@@ -11,8 +11,35 @@
  "errors": [],
  "window_days": 400,
  "sector": "storage_grid",
- "count": 155,
+ "count": 171,
  "items": [
+  {
+   "key": "caspy:CASPY.2026.ОК-50748",
+   "source": "ccx.kz",
+   "system": "Caspy Tender",
+   "title": "Обслуживанию системы диспетчерского и технологического управления (техническое и эксплуатационное обслуживание СДТУ, ВОЛС и ВЧ связи)",
+   "org": "АО Батыс транзит",
+   "date": "2026-12-11",
+   "open_date": "2026-12-11",
+   "deadline": "2026-12-29",
+   "amount_kzt": 84966000.0,
+   "method": "Открытый конкурс",
+   "status": "Опубликован",
+   "ref": "CASPY.2026.ОК-50748",
+   "url": "https://ccx.kz/corporate-procurement?organization_like=%D0%90%D0%9E+%D0%91%D0%B0%D1%82%D1%8B%D1%81+%D1%82%D1%80%D0%B0%D0%BD%D0%B7%D0%B8%D1%82&sort_by=id&sort_dir=desc&limit=50&lang=ru",
+   "score": 12,
+   "why": [
+    "\\bSCADA\\b|\\bEMS\\b|\\bАСДУ\\b|\\bОИК\\b|оперативно-информационн|диспетчерск\\w* (управлен|центр|пункт|щит)|\\bСДТУ\\b|диспетчерск\\w*(-| и )технологическ\\w* управлен",
+    "\\bРЗА\\b|\\bРЗиА\\b|релейн\\w* защит|противоаварийн|\\bАЧР\\b|\\bССПИ\\b|телемехани|\\bВЧ[ -]?(связ|канал)|высокочастотн\\w* (связ|канал)",
+    "org"
+   ],
+   "link": null,
+   "sector": "storage_grid",
+   "category": "ems",
+   "first_seen": "2026-12-13T15:29:19+00:00",
+   "repeats": 0,
+   "is_new": true
+  },
   {
    "key": "zakup:1:18075526-1",
    "source": "zakup.gov.kz",
@@ -36,6 +63,32 @@
    "category": "protect",
    "first_seen": "2026-12-12T16:18:49+00:00",
    "repeats": 1,
+   "is_new": true
+  },
+  {
+   "key": "caspy:CASPY.2026.ЗЦП-50684",
+   "source": "ccx.kz",
+   "system": "Caspy Tender",
+   "title": "Услуга на предоставление сотовой связи и сопутствующие с ними сервисы, а также существующей системы АСКУЭ ТОО «Оңтүстік Жарық Транзит».",
+   "org": "ТОО Оңтүстік Жарық Транзит",
+   "date": "2026-12-10",
+   "open_date": "2026-12-10",
+   "deadline": "2026-12-23",
+   "amount_kzt": 13348791.0,
+   "method": "Запрос ценовых предложений",
+   "status": "Опубликован",
+   "ref": "CASPY.2026.ЗЦП-50684",
+   "url": "https://ccx.kz/corporate-procurement?organization_like=%D0%A2%D0%9E%D0%9E+%D0%9E%D2%A3%D1%82%D2%AF%D1%81%D1%82%D1%96%D0%BA+%D0%96%D0%B0%D1%80%D1%8B%D2%9B+%D0%A2%D1%80%D0%B0%D0%BD%D0%B7%D0%B8%D1%82&sort_by=id&sort_dir=desc&limit=50&lang=ru",
+   "score": 7,
+   "why": [
+    "АСКУЭ|АИИС ?КУЭ|АСТУЭ|интеллектуальн\\w* (систем\\w* )?учет|прибор\\w* (коммерческ\\w* )?учета? электр|счетчик\\w* (электрическ|электроэнерг|активн|э/?э)|электросчетчик|учет\\w* электр\\w*энерги|smart meter",
+    "org"
+   ],
+   "link": null,
+   "sector": "storage_grid",
+   "category": "metering",
+   "first_seen": "2026-12-13T15:29:19+00:00",
+   "repeats": 0,
    "is_new": true
   },
   {
@@ -163,6 +216,34 @@
    "is_new": true
   },
   {
+   "key": "caspy:CASPY.2026.ОИ-49420",
+   "source": "ccx.kz",
+   "system": "Caspy Tender",
+   "title": "Работы по восстановлению ячеек 1-2 СШ 10кВ ЗТП 110/10-10кВ «Нурсат», пусконаладочные работы устройств релейной защиты и автоматики (РЗА), средств диспетчерского технологического управления (СДТУ). (2 этап )",
+   "org": "ТОО Оңтүстік Жарық Транзит",
+   "date": "2026-12-03",
+   "open_date": "2026-12-03",
+   "deadline": "2026-12-08",
+   "amount_kzt": 163323000.0,
+   "method": "Закуп из одного источника (с приглашением)",
+   "status": "Завершен",
+   "ref": "CASPY.2026.ОИ-49420",
+   "url": "https://ccx.kz/corporate-procurement?organization_like=%D0%A2%D0%9E%D0%9E+%D0%9E%D2%A3%D1%82%D2%AF%D1%81%D1%82%D1%96%D0%BA+%D0%96%D0%B0%D1%80%D1%8B%D2%9B+%D0%A2%D1%80%D0%B0%D0%BD%D0%B7%D0%B8%D1%82&sort_by=id&sort_dir=desc&limit=50&lang=ru",
+   "score": 14,
+   "why": [
+    "подстанц|\\bПС\\b|\\d+ ?кВ\\b|электросет|электрическ\\w* сет|энергосистем|ВИЭ|ветров|солнечн",
+    "\\bSCADA\\b|\\bEMS\\b|\\bАСДУ\\b|\\bОИК\\b|оперативно-информационн|диспетчерск\\w* (управлен|центр|пункт|щит)|\\bСДТУ\\b|диспетчерск\\w*(-| и )технологическ\\w* управлен",
+    "\\bРЗА\\b|\\bРЗиА\\b|релейн\\w* защит|противоаварийн|\\bАЧР\\b|\\bССПИ\\b|телемехани|\\bВЧ[ -]?(связ|канал)|высокочастотн\\w* (связ|канал)",
+    "org"
+   ],
+   "link": null,
+   "sector": "storage_grid",
+   "category": "ems",
+   "first_seen": "2026-12-13T15:29:19+00:00",
+   "repeats": 2,
+   "is_new": true
+  },
+  {
    "key": "zakup:4:18052876-1",
    "source": "zakup.gov.kz",
    "system": "ЕПЗ (квазигоссектор)",
@@ -287,6 +368,84 @@
    "is_new": true
   },
   {
+   "key": "caspy:CASPY.2026.ОК-50317",
+   "source": "ccx.kz",
+   "system": "Caspy Tender",
+   "title": "Капитальный ремонт аккумуляторной батареи с заменой аккумуляторов",
+   "org": "ТОО Усть-Каменогорская ТЭЦ",
+   "date": "2026-12-01",
+   "open_date": "2026-12-01",
+   "deadline": "2026-12-15",
+   "amount_kzt": 54376000.0,
+   "method": "Открытый конкурс",
+   "status": "Допуск",
+   "ref": "CASPY.2026.ОК-50317",
+   "url": "https://ccx.kz/corporate-procurement?organization_like=%D0%A2%D0%9E%D0%9E+%D0%A3%D1%81%D1%82%D1%8C-%D0%9A%D0%B0%D0%BC%D0%B5%D0%BD%D0%BE%D0%B3%D0%BE%D1%80%D1%81%D0%BA%D0%B0%D1%8F+%D0%A2%D0%AD%D0%A6&sort_by=id&sort_dir=desc&limit=50&lang=ru",
+   "score": 7,
+   "why": [
+    "аккумуляторн\\w* (батаре|систем|станц)|литий-?ионн|\\bLFP\\b|\\bАКБ\\b",
+    "батаре\\w* аккумулятор|аккумуляторн\\w* батаре",
+    "org"
+   ],
+   "link": null,
+   "sector": "storage_grid",
+   "category": "dcups",
+   "first_seen": "2026-12-13T15:29:19+00:00",
+   "repeats": 1,
+   "is_new": true
+  },
+  {
+   "key": "caspy:CASPY.2026.ОК-50310",
+   "source": "ccx.kz",
+   "system": "Caspy Tender",
+   "title": "Приборная продукция и материалы релейной защиты и автоматики (РЗА) (2 - этап)",
+   "org": "ТОО Оңтүстік Жарық Транзит",
+   "date": "2026-12-01",
+   "open_date": "2026-12-01",
+   "deadline": "2026-12-15",
+   "amount_kzt": 12683622.0,
+   "method": "Открытый конкурс",
+   "status": "Допуск",
+   "ref": "CASPY.2026.ОК-50310",
+   "url": "https://ccx.kz/corporate-procurement?organization_like=%D0%A2%D0%9E%D0%9E+%D0%9E%D2%A3%D1%82%D2%AF%D1%81%D1%82%D1%96%D0%BA+%D0%96%D0%B0%D1%80%D1%8B%D2%9B+%D0%A2%D1%80%D0%B0%D0%BD%D0%B7%D0%B8%D1%82&sort_by=id&sort_dir=desc&limit=50&lang=ru",
+   "score": 7,
+   "why": [
+    "\\bРЗА\\b|\\bРЗиА\\b|релейн\\w* защит|противоаварийн|\\bАЧР\\b|\\bССПИ\\b|телемехани|\\bВЧ[ -]?(связ|канал)|высокочастотн\\w* (связ|канал)",
+    "org"
+   ],
+   "link": null,
+   "sector": "storage_grid",
+   "category": "protect",
+   "first_seen": "2026-12-13T15:29:19+00:00",
+   "repeats": 2,
+   "is_new": true
+  },
+  {
+   "key": "caspy:CASPY.2026.ОИ-50290",
+   "source": "ccx.kz",
+   "system": "Caspy Tender",
+   "title": "Шкаф учета электроэнергии",
+   "org": "ТОО ЭПК Atica\" (ЭПК Атика)",
+   "date": "2026-12-01",
+   "open_date": "2026-12-01",
+   "deadline": "2026-12-07",
+   "amount_kzt": 8645000.0,
+   "method": "Закуп из одного источника (с приглашением)",
+   "status": "Завершен",
+   "ref": "CASPY.2026.ОИ-50290",
+   "url": "https://ccx.kz/corporate-procurement?organization_like=%D0%A2%D0%9E%D0%9E+%D0%AD%D0%9F%D0%9A+Atica%22+%28%D0%AD%D0%9F%D0%9A+%D0%90%D1%82%D0%B8%D0%BA%D0%B0%29&sort_by=id&sort_dir=desc&limit=50&lang=ru",
+   "score": 5,
+   "why": [
+    "АСКУЭ|АИИС ?КУЭ|АСТУЭ|интеллектуальн\\w* (систем\\w* )?учет|прибор\\w* (коммерческ\\w* )?учета? электр|счетчик\\w* (электрическ|электроэнерг|активн|э/?э)|электросчетчик|учет\\w* электр\\w*энерги|smart meter"
+   ],
+   "link": null,
+   "sector": "storage_grid",
+   "category": "metering",
+   "first_seen": "2026-12-13T15:29:19+00:00",
+   "repeats": 1,
+   "is_new": true
+  },
+  {
    "key": "zakup:4:18036660-1",
    "source": "zakup.gov.kz",
    "system": "ЕПЗ (квазигоссектор)",
@@ -361,6 +520,32 @@
    "first_seen": "2026-12-12T18:46:57+00:00",
    "repeats": 0,
    "is_new": true
+  },
+  {
+   "key": "caspy:CASPY.2026.ОИ-50232",
+   "source": "ccx.kz",
+   "system": "Caspy Tender",
+   "title": "Услуга передачи сигналов телемеханики (ТИ и ТС) для ТОО Оңтүстік Жарық Транзит».",
+   "org": "ТОО Оңтүстік Жарық Транзит",
+   "date": "2026-11-27",
+   "open_date": "2026-11-27",
+   "deadline": "2026-12-02",
+   "amount_kzt": 4479600.0,
+   "method": "Закуп из одного источника (с приглашением)",
+   "status": "Завершен",
+   "ref": "CASPY.2026.ОИ-50232",
+   "url": "https://ccx.kz/corporate-procurement?organization_like=%D0%A2%D0%9E%D0%9E+%D0%9E%D2%A3%D1%82%D2%AF%D1%81%D1%82%D1%96%D0%BA+%D0%96%D0%B0%D1%80%D1%8B%D2%9B+%D0%A2%D1%80%D0%B0%D0%BD%D0%B7%D0%B8%D1%82&sort_by=id&sort_dir=desc&limit=50&lang=ru",
+   "score": 7,
+   "why": [
+    "\\bРЗА\\b|\\bРЗиА\\b|релейн\\w* защит|противоаварийн|\\bАЧР\\b|\\bССПИ\\b|телемехани|\\bВЧ[ -]?(связ|канал)|высокочастотн\\w* (связ|канал)",
+    "org"
+   ],
+   "link": null,
+   "sector": "storage_grid",
+   "category": "protect",
+   "first_seen": "2026-12-13T15:29:19+00:00",
+   "repeats": 2,
+   "is_new": false
   },
   {
    "key": "tizilim:2026.ОК-46012",
@@ -659,6 +844,32 @@
    "category": "ems",
    "first_seen": "2026-12-12T18:46:57+00:00",
    "repeats": 0,
+   "is_new": false
+  },
+  {
+   "key": "caspy:CASPY.2026.ОК-49978",
+   "source": "ccx.kz",
+   "system": "Caspy Tender",
+   "title": "Приборная продукция и материалы релейной защиты и автоматики (РЗА) (1 - этап конкурс среди отечественных товаропроизводителей)",
+   "org": "ТОО Оңтүстік Жарық Транзит",
+   "date": "2026-11-19",
+   "open_date": "2026-11-19",
+   "deadline": "2026-12-05",
+   "amount_kzt": 12683622.0,
+   "method": "Открытый конкурс",
+   "status": "Не состоялся",
+   "ref": "CASPY.2026.ОК-49978",
+   "url": "https://ccx.kz/corporate-procurement?organization_like=%D0%A2%D0%9E%D0%9E+%D0%9E%D2%A3%D1%82%D2%AF%D1%81%D1%82%D1%96%D0%BA+%D0%96%D0%B0%D1%80%D1%8B%D2%9B+%D0%A2%D1%80%D0%B0%D0%BD%D0%B7%D0%B8%D1%82&sort_by=id&sort_dir=desc&limit=50&lang=ru",
+   "score": 7,
+   "why": [
+    "\\bРЗА\\b|\\bРЗиА\\b|релейн\\w* защит|противоаварийн|\\bАЧР\\b|\\bССПИ\\b|телемехани|\\bВЧ[ -]?(связ|канал)|высокочастотн\\w* (связ|канал)",
+    "org"
+   ],
+   "link": null,
+   "sector": "storage_grid",
+   "category": "protect",
+   "first_seen": "2026-12-13T15:29:19+00:00",
+   "repeats": 1,
    "is_new": false
   },
   {
@@ -982,6 +1193,32 @@
    "is_new": false
   },
   {
+   "key": "caspy:CASPY.2026.ОК-49748",
+   "source": "ccx.kz",
+   "system": "Caspy Tender",
+   "title": "Шкаф для релейной защиты и автоматики (РЗА) (1 этап - конкурс среди казахстанских товаропроизводителей)",
+   "org": "ТОО Оңтүстік Жарық Транзит",
+   "date": "2026-11-10",
+   "open_date": "2026-11-10",
+   "deadline": "2026-11-24",
+   "amount_kzt": 10065000.0,
+   "method": "Открытый конкурс",
+   "status": "Завершен",
+   "ref": "CASPY.2026.ОК-49748",
+   "url": "https://ccx.kz/corporate-procurement?organization_like=%D0%A2%D0%9E%D0%9E+%D0%9E%D2%A3%D1%82%D2%AF%D1%81%D1%82%D1%96%D0%BA+%D0%96%D0%B0%D1%80%D1%8B%D2%9B+%D0%A2%D1%80%D0%B0%D0%BD%D0%B7%D0%B8%D1%82&sort_by=id&sort_dir=desc&limit=50&lang=ru",
+   "score": 7,
+   "why": [
+    "\\bРЗА\\b|\\bРЗиА\\b|релейн\\w* защит|противоаварийн|\\bАЧР\\b|\\bССПИ\\b|телемехани|\\bВЧ[ -]?(связ|канал)|высокочастотн\\w* (связ|канал)",
+    "org"
+   ],
+   "link": null,
+   "sector": "storage_grid",
+   "category": "protect",
+   "first_seen": "2026-12-13T15:29:19+00:00",
+   "repeats": 0,
+   "is_new": false
+  },
+  {
    "key": "zakup:3:1268519",
    "source": "zakup.gov.kz",
    "system": "Самрук-Казына",
@@ -1154,6 +1391,33 @@
    "is_new": false
   },
   {
+   "key": "caspy:CASPY.2026.ОИ-49525",
+   "source": "ccx.kz",
+   "system": "Caspy Tender",
+   "title": "Аккумуляторная батарея",
+   "org": "ТОО Оңтүстік Жарық Транзит",
+   "date": "2026-11-02",
+   "open_date": "2026-11-02",
+   "deadline": "2026-11-07",
+   "amount_kzt": 7741391.0,
+   "method": "Закуп из одного источника (с приглашением)",
+   "status": "Завершен",
+   "ref": "CASPY.2026.ОИ-49525",
+   "url": "https://ccx.kz/corporate-procurement?organization_like=%D0%A2%D0%9E%D0%9E+%D0%9E%D2%A3%D1%82%D2%AF%D1%81%D1%82%D1%96%D0%BA+%D0%96%D0%B0%D1%80%D1%8B%D2%9B+%D0%A2%D1%80%D0%B0%D0%BD%D0%B7%D0%B8%D1%82&sort_by=id&sort_dir=desc&limit=50&lang=ru",
+   "score": 7,
+   "why": [
+    "аккумуляторн\\w* (батаре|систем|станц)|литий-?ионн|\\bLFP\\b|\\bАКБ\\b",
+    "батаре\\w* аккумулятор|аккумуляторн\\w* батаре",
+    "org"
+   ],
+   "link": null,
+   "sector": "storage_grid",
+   "category": "dcups",
+   "first_seen": "2026-12-13T15:29:19+00:00",
+   "repeats": 1,
+   "is_new": false
+  },
+  {
    "key": "zakup:1:17885462-1",
    "source": "zakup.gov.kz",
    "system": "ЭГЗ (госзакупки)",
@@ -1255,6 +1519,59 @@
    "is_new": false
   },
   {
+   "key": "caspy:CASPY.2026.ЗЦП-49240",
+   "source": "ccx.kz",
+   "system": "Caspy Tender",
+   "title": "Принадлежности для РЗА",
+   "org": "АО Мангистауская региональная электросетевая компания",
+   "date": "2026-10-19",
+   "open_date": "2026-10-19",
+   "deadline": "2026-10-28",
+   "amount_kzt": 1625825.0,
+   "method": "Запрос ценовых предложений",
+   "status": "Завершен",
+   "ref": "CASPY.2026.ЗЦП-49240",
+   "url": "https://ccx.kz/corporate-procurement?organization_like=%D0%90%D0%9E+%D0%9C%D0%B0%D0%BD%D0%B3%D0%B8%D1%81%D1%82%D0%B0%D1%83%D1%81%D0%BA%D0%B0%D1%8F+%D1%80%D0%B5%D0%B3%D0%B8%D0%BE%D0%BD%D0%B0%D0%BB%D1%8C%D0%BD%D0%B0%D1%8F+%D1%8D%D0%BB%D0%B5%D0%BA%D1%82%D1%80%D0%BE%D1%81%D0%B5%D1%82%D0%B5%D0%B2%D0%B0%D1%8F+%D0%BA%D0%BE%D0%BC%D0%BF%D0%B0%D0%BD%D0%B8%D1%8F&sort_by=id&sort_dir=desc&limit=50&lang=ru",
+   "score": 7,
+   "why": [
+    "\\bРЗА\\b|\\bРЗиА\\b|релейн\\w* защит|противоаварийн|\\bАЧР\\b|\\bССПИ\\b|телемехани|\\bВЧ[ -]?(связ|канал)|высокочастотн\\w* (связ|канал)",
+    "org"
+   ],
+   "link": null,
+   "sector": "storage_grid",
+   "category": "protect",
+   "first_seen": "2026-12-13T15:29:19+00:00",
+   "repeats": 0,
+   "is_new": false
+  },
+  {
+   "key": "caspy:CASPY.2026.ЗЦП-49239",
+   "source": "ccx.kz",
+   "system": "Caspy Tender",
+   "title": "Аккумуляторные батареи для служб",
+   "org": "АО Мангистауская региональная электросетевая компания",
+   "date": "2026-10-19",
+   "open_date": "2026-10-19",
+   "deadline": "2026-10-28",
+   "amount_kzt": 8710880.0,
+   "method": "Запрос ценовых предложений",
+   "status": "Завершен",
+   "ref": "CASPY.2026.ЗЦП-49239",
+   "url": "https://ccx.kz/corporate-procurement?organization_like=%D0%90%D0%9E+%D0%9C%D0%B0%D0%BD%D0%B3%D0%B8%D1%81%D1%82%D0%B0%D1%83%D1%81%D0%BA%D0%B0%D1%8F+%D1%80%D0%B5%D0%B3%D0%B8%D0%BE%D0%BD%D0%B0%D0%BB%D1%8C%D0%BD%D0%B0%D1%8F+%D1%8D%D0%BB%D0%B5%D0%BA%D1%82%D1%80%D0%BE%D1%81%D0%B5%D1%82%D0%B5%D0%B2%D0%B0%D1%8F+%D0%BA%D0%BE%D0%BC%D0%BF%D0%B0%D0%BD%D0%B8%D1%8F&sort_by=id&sort_dir=desc&limit=50&lang=ru",
+   "score": 7,
+   "why": [
+    "аккумуляторн\\w* (батаре|систем|станц)|литий-?ионн|\\bLFP\\b|\\bАКБ\\b",
+    "батаре\\w* аккумулятор|аккумуляторн\\w* батаре",
+    "org"
+   ],
+   "link": null,
+   "sector": "storage_grid",
+   "category": "dcups",
+   "first_seen": "2026-12-13T15:29:19+00:00",
+   "repeats": 0,
+   "is_new": false
+  },
+  {
    "key": "zakup:3:1255588",
    "source": "zakup.gov.kz",
    "system": "Самрук-Казына",
@@ -1304,6 +1621,32 @@
    "is_new": false
   },
   {
+   "key": "caspy:CASPY.2026.ОИ-48817",
+   "source": "ccx.kz",
+   "system": "Caspy Tender",
+   "title": "Ремонт приборов учета электрической энергии",
+   "org": "ТОО Қарағанды Жарық",
+   "date": "2026-10-01",
+   "open_date": "2026-10-01",
+   "deadline": "2026-10-06",
+   "amount_kzt": 31006952.0,
+   "method": "Закуп из одного источника (с приглашением)",
+   "status": "Завершен",
+   "ref": "CASPY.2026.ОИ-48817",
+   "url": "https://ccx.kz/corporate-procurement?organization_like=%D0%A2%D0%9E%D0%9E+%D2%9A%D0%B0%D1%80%D0%B0%D2%93%D0%B0%D0%BD%D0%B4%D1%8B+%D0%96%D0%B0%D1%80%D1%8B%D2%9B&sort_by=id&sort_dir=desc&limit=50&lang=ru",
+   "score": 7,
+   "why": [
+    "АСКУЭ|АИИС ?КУЭ|АСТУЭ|интеллектуальн\\w* (систем\\w* )?учет|прибор\\w* (коммерческ\\w* )?учета? электр|счетчик\\w* (электрическ|электроэнерг|активн|э/?э)|электросчетчик|учет\\w* электр\\w*энерги|smart meter",
+    "org"
+   ],
+   "link": null,
+   "sector": "storage_grid",
+   "category": "metering",
+   "first_seen": "2026-12-13T15:29:19+00:00",
+   "repeats": 2,
+   "is_new": false
+  },
+  {
    "key": "tizilim:2026.ОК-40261",
    "source": "tizilim.gov.kz",
    "system": "Реестр ТРУ недропользователей",
@@ -1327,6 +1670,33 @@
    "category": "protect",
    "first_seen": "2026-12-12T18:46:57+00:00",
    "repeats": 0,
+   "is_new": false
+  },
+  {
+   "key": "caspy:CASPY.2026.ОИ-48725",
+   "source": "ccx.kz",
+   "system": "Caspy Tender",
+   "title": "Реконструкция оборудования АСКУЭ 2,3 этапы ПС «Астаховка»",
+   "org": "ТОО Қарағанды Жарық",
+   "date": "2026-09-29",
+   "open_date": "2026-09-29",
+   "deadline": "2026-10-04",
+   "amount_kzt": 53520919.0,
+   "method": "Закуп из одного источника (с приглашением)",
+   "status": "Завершен",
+   "ref": "CASPY.2026.ОИ-48725",
+   "url": "https://ccx.kz/corporate-procurement?organization_like=%D0%A2%D0%9E%D0%9E+%D2%9A%D0%B0%D1%80%D0%B0%D2%93%D0%B0%D0%BD%D0%B4%D1%8B+%D0%96%D0%B0%D1%80%D1%8B%D2%9B&sort_by=id&sort_dir=desc&limit=50&lang=ru",
+   "score": 9,
+   "why": [
+    "подстанц|\\bПС\\b|\\d+ ?кВ\\b|электросет|электрическ\\w* сет|энергосистем|ВИЭ|ветров|солнечн",
+    "АСКУЭ|АИИС ?КУЭ|АСТУЭ|интеллектуальн\\w* (систем\\w* )?учет|прибор\\w* (коммерческ\\w* )?учета? электр|счетчик\\w* (электрическ|электроэнерг|активн|э/?э)|электросчетчик|учет\\w* электр\\w*энерги|smart meter",
+    "org"
+   ],
+   "link": null,
+   "sector": "storage_grid",
+   "category": "metering",
+   "first_seen": "2026-12-13T15:29:19+00:00",
+   "repeats": 2,
    "is_new": false
   },
   {
@@ -1529,6 +1899,32 @@
    "is_new": false
   },
   {
+   "key": "caspy:CASPY.2026.ОИ-47887",
+   "source": "ccx.kz",
+   "system": "Caspy Tender",
+   "title": "Проверка РЗА блока ТГ-12",
+   "org": "ТОО Усть-Каменогорская ТЭЦ",
+   "date": "2026-08-27",
+   "open_date": "2026-08-27",
+   "deadline": "2026-09-01",
+   "amount_kzt": 17300000.0,
+   "method": "Закуп из одного источника (с приглашением)",
+   "status": "Завершен",
+   "ref": "CASPY.2026.ОИ-47887",
+   "url": "https://ccx.kz/corporate-procurement?organization_like=%D0%A2%D0%9E%D0%9E+%D0%A3%D1%81%D1%82%D1%8C-%D0%9A%D0%B0%D0%BC%D0%B5%D0%BD%D0%BE%D0%B3%D0%BE%D1%80%D1%81%D0%BA%D0%B0%D1%8F+%D0%A2%D0%AD%D0%A6&sort_by=id&sort_dir=desc&limit=50&lang=ru",
+   "score": 7,
+   "why": [
+    "\\bРЗА\\b|\\bРЗиА\\b|релейн\\w* защит|противоаварийн|\\bАЧР\\b|\\bССПИ\\b|телемехани|\\bВЧ[ -]?(связ|канал)|высокочастотн\\w* (связ|канал)",
+    "org"
+   ],
+   "link": null,
+   "sector": "storage_grid",
+   "category": "protect",
+   "first_seen": "2026-12-13T15:29:19+00:00",
+   "repeats": 1,
+   "is_new": false
+  },
+  {
    "key": "zakup:1:17509893-1",
    "source": "zakup.gov.kz",
    "system": "ЭГЗ (госзакупки)",
@@ -1676,6 +2072,32 @@
    "category": "protect",
    "first_seen": "2026-12-12T18:46:57+00:00",
    "repeats": 0,
+   "is_new": false
+  },
+  {
+   "key": "caspy:CASPY.2026.ОИ-47800",
+   "source": "ccx.kz",
+   "system": "Caspy Tender",
+   "title": "Техническая поддержка АСКУЭ",
+   "org": "ТОО Усть-Каменогорская ТЭЦ",
+   "date": "2026-08-13",
+   "open_date": "2026-08-13",
+   "deadline": "2026-08-18",
+   "amount_kzt": 1604700.0,
+   "method": "Закуп из одного источника (с приглашением)",
+   "status": "Завершен",
+   "ref": "CASPY.2026.ОИ-47800",
+   "url": "https://ccx.kz/corporate-procurement?organization_like=%D0%A2%D0%9E%D0%9E+%D0%A3%D1%81%D1%82%D1%8C-%D0%9A%D0%B0%D0%BC%D0%B5%D0%BD%D0%BE%D0%B3%D0%BE%D1%80%D1%81%D0%BA%D0%B0%D1%8F+%D0%A2%D0%AD%D0%A6&sort_by=id&sort_dir=desc&limit=50&lang=ru",
+   "score": 7,
+   "why": [
+    "АСКУЭ|АИИС ?КУЭ|АСТУЭ|интеллектуальн\\w* (систем\\w* )?учет|прибор\\w* (коммерческ\\w* )?учета? электр|счетчик\\w* (электрическ|электроэнерг|активн|э/?э)|электросчетчик|учет\\w* электр\\w*энерги|smart meter",
+    "org"
+   ],
+   "link": null,
+   "sector": "storage_grid",
+   "category": "metering",
+   "first_seen": "2026-12-13T15:29:19+00:00",
+   "repeats": 1,
    "is_new": false
   },
   {
