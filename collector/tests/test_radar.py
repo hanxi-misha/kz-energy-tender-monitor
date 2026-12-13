@@ -190,6 +190,15 @@ class Offline(unittest.TestCase):
         self.assertEqual(out[0]["org"], "АО KEGOC")
         self.assertEqual(out[0]["title"], "x")
 
+    def test_caspy_grid_dispatch_tender_collected(self):
+        got = self.has("системы диспетчерского и технологического управления")
+        self.assertTrue(got)
+        it = got[0]
+        self.assertEqual((it["sector"], it["source"], it["ref"]), ("storage_grid", "ccx.kz", "CASPY.2026.ОК-50748"))
+        self.assertEqual((it["org"], it["amount_kzt"], it["deadline"]), ("АО Батыс транзит", 84966000.0, "2026-12-29"))
+        self.assertFalse(self.has("Бензин АИ-92"))
+        self.assertFalse(self.has("Аренда офиса"))
+
     def test_boilerplate_removed(self):
         self.assertFalse(self.has("Внимание!"))
 

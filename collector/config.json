@@ -52,6 +52,14 @@
       "max_pages": 20,
       "accumulate": true,
       "_note": "Public, no-login notice list that the Samruk-Kazyna portal's own home page reads (newest first). Since late Nov 2026 the group's notices reach zakup.gov.kz late or not at all. We read the newest pages twice a day, filter by our keywords locally, and keep items from earlier runs (accumulate) so older notices do not drop off. The list has no buyer name. Disabled 2026-12-13: GitHub's (US) runners time out on zakup.sk.kz, which opens fine from Kazakhstan; enable it on a runner inside Kazakhstan."
+    },
+    "caspy": {
+      "enabled": true,
+      "base": "https://ccx.kz/corporate-procurement",
+      "page_size": 200,
+      "max_pages": 15,
+      "accumulate": true,
+      "_note": "Caspy Tender (Caspy Commodity Exchange): procurement of natural monopolies (regional grid companies, CHPs), quasi-state bodies outside Samruk-Kazyna, and subsoil users. Public list, no login, newest first by ID; no title search, so we page and filter locally, keeping earlier items (accumulate)."
     }
   },
   "_sectors": "Each sector lives in collector/sectors/<id>.json (keyword rules, categories, feed and site labels). Add a sector by adding a file."

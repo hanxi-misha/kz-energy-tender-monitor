@@ -272,6 +272,78 @@ def src_zaksk(cfg: dict, since: datetime, fixtures: Path | None) -> list[dict]:
     return list(rows.values())
 
 
+CCX_ITEM = re.compile(r'class="corporate-procurement-container-list-item"')
+CCX_FIELD = re.compile(r'item-title">\s*([^<]+?)\s*</span>\s*<span[^>]*item-value">\s*([^<]*?)\s*</span>', re.S)
+
+
+def parse_ccx(page: str) -> list[dict]:
+    """Records of the public CCX corporate procurement list (server-rendered HTML)."""
+    out = []
+    for block in CCX_ITEM.split(page)[1:]:
+        num = re.search(r'header-headline">\s*<span>\s*([^<]+?)\s*</span>', block)
+        title = re.search(r'header-title">\s*([^<]+?)\s*</span>', block)
+        if not (num and title):
+            continue
+        rec = {"number": html.unescape(num.group(1)), "title": html.unescape(title.group(1))}
+        rec.update({html.unescape(k): html.unescape(v) for k, v in CCX_FIELD.findall(block)})
+        out.append(rec)
+    return out
+
+
+def ccx_date(s: str | None) -> datetime | None:
+    m = re.match(r"(\d\d)\.(\d\d)\.(\d{4})(?:\s+(\d\d):(\d\d))?", s or "")
+    if not m:
+        return None
+    d, mo, y, hh, mm = m.groups()
+    return datetime(int(y), int(mo), int(d), int(hh or 0), int(mm or 0), tzinfo=timezone(timedelta(hours=5)))
+
+
+def src_caspy(cfg: dict, since: datetime, fixtures: Path | None) -> list[dict]:
+    """Caspy Tender via the public CCX list, newest first; filtered locally by sector rules."""
+    c = cfg["sources"]["caspy"]
+    rows: dict[str, dict] = {}
+    for p in range(c["max_pages"]):
+        if fixtures:
+            page = (fixtures / "ccx_procurement.html").read_text("utf-8")
+        else:
+            qs = urllib.parse.urlencode({"offset": p * c["page_size"], "status": "", "trade_type": "", "organization_like": "",
+                                         "start_from": "", "start_to": "", "min_total": "", "max_total": "",
+                                         "sort_by": "id", "sort_dir": "desc", "limit": c["page_size"]})
+            page = fetch(f'{c["base"]}?{qs}')
+        recs = parse_ccx(page)
+        oldest = None
+        for r in recs:
+            start, end = ccx_date(r.get("Начало приёма заявок")), ccx_date(r.get("Окончание приёма заявок"))
+            ref = start or end
+            if not ref:
+                continue
+            oldest = ref if oldest is None or ref < oldest else oldest
+            if (end or start) < since:
+                continue
+            num = re.sub(r"\s*\(.*?\)\s*$", "", r["number"]).strip()
+            amt = re.sub(r"[^\d,.]", "", r.get("Сумма закупки") or "").replace(",", ".")
+            org = clean(r.get("Организация-создатель"))
+            rows[num] = {
+                "key": "caspy:" + num,
+                "source": "ccx.kz",
+                "system": "Caspy Tender",
+                "title": clean(r["title"]),
+                "org": org,
+                "date": ref.date().isoformat(),
+                "open_date": start.date().isoformat() if start else None,
+                "deadline": end.date().isoformat() if end else None,
+                "amount_kzt": float(amt) if amt else None,
+                "method": r.get("Форма проведения закупки"),
+                "status": r.get("Статус"),
+                "ref": num,
+                # the list has no per-notice page; this opens the buyer's notices on the public list
+                "url": f'{c["base"]}?' + urllib.parse.urlencode({"organization_like": org, "sort_by": "id", "sort_dir": "desc", "limit": 50}),
+            }
+        if fixtures or not recs or (oldest and oldest < since):
+            break
+    return list(rows.values())
+
+
 def sector_queries(cfg: dict, source: str) -> list[str]:
     seen = []
     for sc in cfg["sectors"].values():
@@ -281,8 +353,8 @@ def sector_queries(cfg: dict, source: str) -> list[str]:
     return seen
 
 
-SOURCES = {"zakup": src_zakup, "zaksk": src_zaksk, "tizilim": src_tizilim, "korem": src_korem, "govkz": src_govkz}
-SOURCE_HOST = {"zakup": "zakup.gov.kz", "zaksk": "zakup.sk.kz", "tizilim": "tizilim.gov.kz", "korem": "korem.kz", "govkz": "gov.kz"}
+SOURCES = {"zakup": src_zakup, "zaksk": src_zaksk, "caspy": src_caspy, "tizilim": src_tizilim, "korem": src_korem, "govkz": src_govkz}
+SOURCE_HOST = {"zakup": "zakup.gov.kz", "zaksk": "zakup.sk.kz", "caspy": "ccx.kz", "tizilim": "tizilim.gov.kz", "korem": "korem.kz", "govkz": "gov.kz"}
 DERIVED = ("score", "why", "link", "sector", "category", "first_seen", "is_new", "repeats")
 
 
