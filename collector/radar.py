@@ -308,7 +308,7 @@ def src_caspy(cfg: dict, since: datetime, fixtures: Path | None) -> list[dict]:
         else:
             qs = urllib.parse.urlencode({"offset": p * c["page_size"], "status": "", "trade_type": "", "organization_like": "",
                                          "start_from": "", "start_to": "", "min_total": "", "max_total": "",
-                                         "sort_by": "id", "sort_dir": "desc", "limit": c["page_size"]})
+                                         "sort_by": "id", "sort_dir": "desc", "limit": c["page_size"], "lang": "ru"})
             page = fetch(f'{c["base"]}?{qs}')
         recs = parse_ccx(page)
         if not recs and p == 0 and not fixtures:
@@ -317,8 +317,12 @@ def src_caspy(cfg: dict, since: datetime, fixtures: Path | None) -> list[dict]:
             hint = "records" if "corporate-procurement-container-list-item" in (page or "") else "no record markup"
             raise RuntimeError(f"no notices parsed ({len(page or '')} bytes, title {t.group(1).strip()[:60] if t else '?'!r}, {hint})")
         oldest = None
+        if not fixtures:
+            print(f"    caspy page {p}: {len(recs)} notices", file=sys.stderr)
         for r in recs:
             start, end = ccx_date(r.get("Начало приёма заявок")), ccx_date(r.get("Окончание приёма заявок"))
+            if not (start or end) and p == 0 and r is recs[0] and not fixtures:
+                raise RuntimeError(f"unexpected field names (page not in Russian?): {list(r)[:6]}")
             ref = start or end
             if not ref:
                 continue
@@ -342,7 +346,7 @@ def src_caspy(cfg: dict, since: datetime, fixtures: Path | None) -> list[dict]:
                 "status": r.get("Статус"),
                 "ref": num,
                 # the list has no per-notice page; this opens the buyer's notices on the public list
-                "url": f'{c["base"]}?' + urllib.parse.urlencode({"organization_like": org, "sort_by": "id", "sort_dir": "desc", "limit": 50}),
+                "url": f'{c["base"]}?' + urllib.parse.urlencode({"organization_like": org, "sort_by": "id", "sort_dir": "desc", "limit": 50, "lang": "ru"}),
             }
         if fixtures or not recs or (oldest and oldest < since):
             break
