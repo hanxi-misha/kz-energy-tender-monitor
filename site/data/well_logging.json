@@ -1,13 +1,17 @@
 {
- "generated": "2026-12-13T14:25:44+00:00",
+ "generated": "2026-12-13T15:07:30+00:00",
  "mode": "live",
  "sources": [
   "zakup",
+  "caspy",
   "tizilim",
   "korem",
   "govkz"
  ],
- "errors": [],
+ "errors": [
+  "tizilim: fetch failed: https://api.tizilim.gov.kz/api/public/tenders?per_page=50&page=1&search=%D0%BA%D0%B0%D1%80%D0%BE%D1%82%D0%B0%D0%B6: <urlopen error [Errno -3] Temporary failure in name resolution>",
+  "kept 271 items from the previous run for: tizilim"
+ ],
  "window_days": 400,
  "sector": "well_logging",
  "count": 259,
@@ -63,7 +67,7 @@
    "link": null,
    "sector": "well_logging",
    "category": "welltest",
-   "first_seen": "2026-12-08T04:50:47+00:00",
+   "first_seen": "2026-12-09T12:44:40+00:00",
    "repeats": 2,
    "is_new": true
   },
@@ -89,7 +93,7 @@
    "link": null,
    "sector": "well_logging",
    "category": "welltest",
-   "first_seen": "2026-12-08T04:50:47+00:00",
+   "first_seen": "2026-12-09T12:44:40+00:00",
    "repeats": 1,
    "is_new": true
   },
