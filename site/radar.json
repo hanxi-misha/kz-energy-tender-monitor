@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-13T18:13:38+00:00",
+ "generated": "2026-12-14T02:13:50+00:00",
  "mode": "live",
  "sources": [
   "zakup",
@@ -8,7 +8,10 @@
   "korem",
   "govkz"
  ],
- "errors": [],
+ "errors": [
+  "caspy: fetch failed: https://ccx.kz/corporate-procurement?offset=0&status=&trade_type=&organization_like=&start_from=&start_to=&min_total=&max_total=&sort_by=id&sort_dir=desc&limit=200&lang=ru: Remote end closed connection without response",
+  "kept 15 items from the previous run for: caspy"
+ ],
  "window_days": 400,
  "count": 446,
  "by_sector": {
@@ -617,31 +620,6 @@
    "is_new": true
   },
   {
-   "key": "caspy:CASPY.2026.ОИ-50290",
-   "source": "ccx.kz",
-   "system": "Caspy Tender",
-   "title": "Шкаф учета электроэнергии",
-   "org": "ТОО ЭПК Atica\" (ЭПК Атика)",
-   "date": "2026-12-01",
-   "open_date": "2026-12-01",
-   "deadline": "2026-12-07",
-   "amount_kzt": 8645000.0,
-   "method": "Закуп из одного источника (с приглашением)",
-   "status": "Завершен",
-   "ref": "CASPY.2026.ОИ-50290",
-   "url": "https://ccx.kz/corporate-procurement?organization_like=%D0%A2%D0%9E%D0%9E+%D0%AD%D0%9F%D0%9A+Atica%22+%28%D0%AD%D0%9F%D0%9A+%D0%90%D1%82%D0%B8%D0%BA%D0%B0%29&sort_by=id&sort_dir=desc&limit=50&lang=ru",
-   "score": 5,
-   "why": [
-    "АСКУЭ|АИИС ?КУЭ|АСТУЭ|интеллектуальн\\w* (систем\\w* )?учет|прибор\\w* (коммерческ\\w* )?учета? электр|счетчик\\w* (электрическ|электроэнерг|активн|э/?э)|электросчетчик|учет\\w* электр\\w*энерги|smart meter"
-   ],
-   "link": null,
-   "sector": "storage_grid",
-   "category": "metering",
-   "first_seen": "2026-12-13T15:29:19+00:00",
-   "repeats": 1,
-   "is_new": true
-  },
-  {
    "key": "tizilim:2026.ОКП-46153",
    "source": "tizilim.gov.kz",
    "system": "Реестр ТРУ недропользователей",
@@ -665,6 +643,31 @@
    "category": "cased",
    "first_seen": "2026-12-08T04:50:47+00:00",
    "repeats": 0,
+   "is_new": true
+  },
+  {
+   "key": "caspy:CASPY.2026.ОИ-50290",
+   "source": "ccx.kz",
+   "system": "Caspy Tender",
+   "title": "Шкаф учета электроэнергии",
+   "org": "ТОО ЭПК Atica\" (ЭПК Атика)",
+   "date": "2026-12-01",
+   "open_date": "2026-12-01",
+   "deadline": "2026-12-07",
+   "amount_kzt": 8645000.0,
+   "method": "Закуп из одного источника (с приглашением)",
+   "status": "Завершен",
+   "ref": "CASPY.2026.ОИ-50290",
+   "url": "https://ccx.kz/corporate-procurement?organization_like=%D0%A2%D0%9E%D0%9E+%D0%AD%D0%9F%D0%9A+Atica%22+%28%D0%AD%D0%9F%D0%9A+%D0%90%D1%82%D0%B8%D0%BA%D0%B0%29&sort_by=id&sort_dir=desc&limit=50&lang=ru",
+   "score": 5,
+   "why": [
+    "АСКУЭ|АИИС ?КУЭ|АСТУЭ|интеллектуальн\\w* (систем\\w* )?учет|прибор\\w* (коммерческ\\w* )?учета? электр|счетчик\\w* (электрическ|электроэнерг|активн|э/?э)|электросчетчик|учет\\w* электр\\w*энерги|smart meter"
+   ],
+   "link": null,
+   "sector": "storage_grid",
+   "category": "metering",
+   "first_seen": "2026-12-13T15:29:19+00:00",
+   "repeats": 1,
    "is_new": true
   },
   {

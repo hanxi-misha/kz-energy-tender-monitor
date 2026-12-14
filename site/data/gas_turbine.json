@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-13T18:13:38+00:00",
+ "generated": "2026-12-14T02:13:50+00:00",
  "mode": "live",
  "sources": [
   "zakup",
@@ -8,7 +8,10 @@
   "korem",
   "govkz"
  ],
- "errors": [],
+ "errors": [
+  "caspy: fetch failed: https://ccx.kz/corporate-procurement?offset=0&status=&trade_type=&organization_like=&start_from=&start_to=&min_total=&max_total=&sort_by=id&sort_dir=desc&limit=200&lang=ru: Remote end closed connection without response",
+  "kept 15 items from the previous run for: caspy"
+ ],
  "window_days": 400,
  "sector": "gas_turbine",
  "count": 20,
