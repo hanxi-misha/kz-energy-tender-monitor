@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-14T02:13:50+00:00",
+ "generated": "2026-12-14T15:37:05+00:00",
  "mode": "live",
  "sources": [
   "zakup",
@@ -8,14 +8,35 @@
   "korem",
   "govkz"
  ],
- "errors": [
-  "caspy: fetch failed: https://ccx.kz/corporate-procurement?offset=0&status=&trade_type=&organization_like=&start_from=&start_to=&min_total=&max_total=&sort_by=id&sort_dir=desc&limit=200&lang=ru: Remote end closed connection without response",
-  "kept 15 items from the previous run for: caspy"
- ],
+ "errors": [],
  "window_days": 400,
  "sector": "gas_turbine",
- "count": 20,
+ "count": 21,
  "items": [
+  {
+   "key": "govkz:1348376",
+   "source": "gov.kz",
+   "system": "gov.kz/energo",
+   "title": "В Актау строят парогазовую установку мощностью 160 МВт",
+   "org": "energo",
+   "date": "2026-12-14",
+   "deadline": null,
+   "amount_kzt": null,
+   "method": null,
+   "status": null,
+   "url": "https://www.gov.kz/org/energo/press/news/details/1348376?lang=ru",
+   "score": 6,
+   "why": [
+    "парогазов",
+    "МВт"
+   ],
+   "link": null,
+   "sector": "gas_turbine",
+   "category": "news",
+   "first_seen": "2026-12-14T15:37:05+00:00",
+   "repeats": 0,
+   "is_new": true
+  },
   {
    "key": "zakup:4:17946627-1",
    "source": "zakup.gov.kz",
@@ -28,7 +49,7 @@
    "amount_kzt": 11498104.8,
    "method": "Из одного источника по несостоявшимся закупкам",
    "status": "Завершено",
-   "url": "https://zakup.gov.kz/announcement/41088646",
+   "url": "https://zakup.gov.kz/announcement/41110692",
    "score": 7,
    "why": [
     "газотурбин",

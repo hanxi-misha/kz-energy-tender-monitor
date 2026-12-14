@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-14T02:13:50+00:00",
+ "generated": "2026-12-14T15:37:05+00:00",
  "mode": "live",
  "sources": [
   "zakup",
@@ -8,14 +8,36 @@
   "korem",
   "govkz"
  ],
- "errors": [
-  "caspy: fetch failed: https://ccx.kz/corporate-procurement?offset=0&status=&trade_type=&organization_like=&start_from=&start_to=&min_total=&max_total=&sort_by=id&sort_dir=desc&limit=200&lang=ru: Remote end closed connection without response",
-  "kept 15 items from the previous run for: caspy"
- ],
+ "errors": [],
  "window_days": 400,
  "sector": "storage_grid",
- "count": 167,
+ "count": 165,
  "items": [
+  {
+   "key": "tizilim:2026.ОК-46051 (П)",
+   "source": "tizilim.gov.kz",
+   "system": "Реестр ТРУ недропользователей",
+   "title": "Услуги по обслуживанию системы АСКУЭ на 2027 год",
+   "org": "АКЦИОНЕРНОЕ ОБЩЕСТВО \"СОВМЕСТНОЕ ПРЕДПРИЯТИЕ \"ЗАРЕЧНОЕ\"",
+   "date": "2026-12-14",
+   "open_date": "2026-12-14",
+   "deadline": "2026-12-29",
+   "amount_kzt": 3978336.0,
+   "method": "Открытый конкурс",
+   "status": "Опубликован",
+   "ref": "2026.ОК-46051 (П)",
+   "url": "https://tizilim.gov.kz/",
+   "score": 5,
+   "why": [
+    "АСКУЭ|АИИС ?КУЭ|АСТУЭ|интеллектуальн\\w* (систем\\w* )?учет|прибор\\w* (коммерческ\\w* )?учета? электр|счетчик\\w* (электрическ|электроэнерг|активн|э/?э)|электросчетчик|учет\\w* электр\\w*энерги|smart meter"
+   ],
+   "link": null,
+   "sector": "storage_grid",
+   "category": "metering",
+   "first_seen": "2026-12-12T18:46:57+00:00",
+   "repeats": 1,
+   "is_new": true
+  },
   {
    "key": "caspy:CASPY.2026.ОК-50748",
    "source": "ccx.kz",
@@ -129,8 +151,8 @@
    "deadline": "2026-12-11",
    "amount_kzt": 4741379.31,
    "method": "Запрос ценовых предложений",
-   "status": "Опубликовано (прием ценовых предложений)",
-   "url": "https://zakup.gov.kz/announcement/41351162",
+   "status": "Завершено",
+   "url": "https://zakup.gov.kz/announcement/41824795",
    "score": 5,
    "why": [
     "АСКУЭ|АИИС ?КУЭ|АСТУЭ|интеллектуальн\\w* (систем\\w* )?учет|прибор\\w* (коммерческ\\w* )?учета? электр|счетчик\\w* (электрическ|электроэнерг|активн|э/?э)|электросчетчик|учет\\w* электр\\w*энерги|smart meter"
@@ -231,8 +253,8 @@
    "deadline": "2026-12-07",
    "amount_kzt": 4399704.0,
    "method": "Из одного источника по несостоявшимся закупкам",
-   "status": "Формирование протокола итогов",
-   "url": "https://zakup.gov.kz/announcement/41314923",
+   "status": "Завершено",
+   "url": "https://zakup.gov.kz/announcement/41314938",
    "score": 5,
    "why": [
     "\\bSCADA\\b|\\bEMS\\b|\\bАСДУ\\b|\\bОИК\\b|оперативно-информационн|диспетчерск\\w* (управлен|центр|пункт|щит)|\\bСДТУ\\b|диспетчерск\\w*(-| и )технологическ\\w* управлен"
@@ -256,7 +278,7 @@
    "amount_kzt": 3578400.0,
    "method": "Запрос ценовых предложений",
    "status": "Завершено",
-   "url": "https://zakup.gov.kz/announcement/41306936",
+   "url": "https://zakup.gov.kz/announcement/41803252",
    "score": 5,
    "why": [
     "аккумуляторн\\w* (батаре|систем|станц)|литий-?ионн|\\bLFP\\b|\\bАКБ\\b",
@@ -266,7 +288,7 @@
    "sector": "storage_grid",
    "category": "dcups",
    "first_seen": "2026-12-12T18:46:57+00:00",
-   "repeats": 1,
+   "repeats": 0,
    "is_new": true
   },
   {
@@ -355,7 +377,7 @@
    "deadline": "2026-12-15",
    "amount_kzt": 54376000.0,
    "method": "Открытый конкурс",
-   "status": "Допуск",
+   "status": "Опубликован",
    "ref": "CASPY.2026.ОК-50317",
    "url": "https://ccx.kz/corporate-procurement?organization_like=%D0%A2%D0%9E%D0%9E+%D0%A3%D1%81%D1%82%D1%8C-%D0%9A%D0%B0%D0%BC%D0%B5%D0%BD%D0%BE%D0%B3%D0%BE%D1%80%D1%81%D0%BA%D0%B0%D1%8F+%D0%A2%D0%AD%D0%A6&sort_by=id&sort_dir=desc&limit=50&lang=ru",
    "score": 7,
@@ -382,7 +404,7 @@
    "deadline": "2026-12-15",
    "amount_kzt": 12683622.0,
    "method": "Открытый конкурс",
-   "status": "Допуск",
+   "status": "Не состоялся",
    "ref": "CASPY.2026.ОК-50310",
    "url": "https://ccx.kz/corporate-procurement?organization_like=%D0%A2%D0%9E%D0%9E+%D0%9E%D2%A3%D1%82%D2%AF%D1%81%D1%82%D1%96%D0%BA+%D0%96%D0%B0%D1%80%D1%8B%D2%9B+%D0%A2%D1%80%D0%B0%D0%BD%D0%B7%D0%B8%D1%82&sort_by=id&sort_dir=desc&limit=50&lang=ru",
    "score": 7,
@@ -433,8 +455,8 @@
    "deadline": "2026-12-02",
    "amount_kzt": 5934297.25,
    "method": "Из одного источника по несостоявшимся закупкам",
-   "status": "Рассмотрение заявок",
-   "url": "https://zakup.gov.kz/announcement/41272018",
+   "status": "Завершено",
+   "url": "https://zakup.gov.kz/announcement/41282225",
    "score": 7,
    "why": [
     "АСКУЭ|АИИС ?КУЭ|АСТУЭ|интеллектуальн\\w* (систем\\w* )?учет|прибор\\w* (коммерческ\\w* )?учета? электр|счетчик\\w* (электрическ|электроэнерг|активн|э/?э)|электросчетчик|учет\\w* электр\\w*энерги|smart meter",
@@ -444,7 +466,7 @@
    "sector": "storage_grid",
    "category": "metering",
    "first_seen": "2026-12-12T16:18:49+00:00",
-   "repeats": 2,
+   "repeats": 4,
    "is_new": true
   },
   {
@@ -470,31 +492,6 @@
    "sector": "storage_grid",
    "category": "ems",
    "first_seen": "2026-12-12T16:18:49+00:00",
-   "repeats": 0,
-   "is_new": true
-  },
-  {
-   "key": "tizilim:2026.ОК-46051",
-   "source": "tizilim.gov.kz",
-   "system": "Реестр ТРУ недропользователей",
-   "title": "Услуги по обслуживанию системы АСКУЭ на 2027 год",
-   "org": "АКЦИОНЕРНОЕ ОБЩЕСТВО \"СОВМЕСТНОЕ ПРЕДПРИЯТИЕ \"ЗАРЕЧНОЕ\"",
-   "date": "2026-11-30",
-   "open_date": "2026-11-30",
-   "deadline": "2026-12-14",
-   "amount_kzt": 3978336.0,
-   "method": "Открытый конкурс",
-   "status": "Опубликован",
-   "ref": "2026.ОК-46051",
-   "url": "https://tizilim.gov.kz/",
-   "score": 5,
-   "why": [
-    "АСКУЭ|АИИС ?КУЭ|АСТУЭ|интеллектуальн\\w* (систем\\w* )?учет|прибор\\w* (коммерческ\\w* )?учета? электр|счетчик\\w* (электрическ|электроэнерг|активн|э/?э)|электросчетчик|учет\\w* электр\\w*энерги|smart meter"
-   ],
-   "link": null,
-   "sector": "storage_grid",
-   "category": "metering",
-   "first_seen": "2026-12-12T18:46:57+00:00",
    "repeats": 0,
    "is_new": true
   },
@@ -560,8 +557,8 @@
    "deadline": "2026-11-30",
    "amount_kzt": 7543000.0,
    "method": "Запрос ценовых предложений",
-   "status": "Формирование протокола итогов",
-   "url": "https://zakup.gov.kz/announcement/41264302",
+   "status": "Завершено",
+   "url": "https://zakup.gov.kz/announcement/41279973",
    "score": 7,
    "why": [
     "\\bРЗА\\b|\\bРЗиА\\b|релейн\\w* защит|противоаварийн|\\bАЧР\\b|\\bССПИ\\b|телемехани|\\bВЧ[ -]?(связ|канал)|высокочастотн\\w* (связ|канал)",
@@ -586,7 +583,7 @@
    "amount_kzt": 4370550.0,
    "method": "Запрос ценовых предложений",
    "status": "Завершено",
-   "url": "https://zakup.gov.kz/announcement/41262476",
+   "url": "https://zakup.gov.kz/announcement/41730386",
    "score": 5,
    "why": [
     "АСКУЭ|АИИС ?КУЭ|АСТУЭ|интеллектуальн\\w* (систем\\w* )?учет|прибор\\w* (коммерческ\\w* )?учета? электр|счетчик\\w* (электрическ|электроэнерг|активн|э/?э)|электросчетчик|учет\\w* электр\\w*энерги|smart meter"
@@ -636,7 +633,7 @@
    "amount_kzt": 1775862.07,
    "method": "Запрос ценовых предложений",
    "status": "Завершено",
-   "url": "https://zakup.gov.kz/announcement/41223344",
+   "url": "https://zakup.gov.kz/announcement/41623962",
    "score": 6,
    "why": [
     "подстанц|\\bПС\\b|\\d+ ?кВ\\b|электросет|электрическ\\w* сет|энергосистем|ВИЭ|ветров|солнечн",
@@ -726,31 +723,6 @@
    "is_new": false
   },
   {
-   "key": "zakup:3:1269794",
-   "source": "zakup.gov.kz",
-   "system": "Самрук-Казына",
-   "title": "«Батарея аккумуляторная для филиалов АО «KEGOC»",
-   "org": "АО \"Казахстанская компания по управлению электрическими сетями\" (Кazakhstan Electricity Grid Operating Company) \"KEGOC\"",
-   "date": "2026-11-23",
-   "open_date": "2026-11-24",
-   "deadline": "2026-12-07",
-   "amount_kzt": 219175891.91,
-   "method": "Открытый тендер на понижение",
-   "status": "Опубликовано",
-   "url": "https://zakup.gov.kz/announcement/41048096",
-   "score": 5,
-   "why": [
-    "батаре\\w* аккумулятор|аккумуляторн\\w* батаре",
-    "org"
-   ],
-   "link": null,
-   "sector": "storage_grid",
-   "category": "dcups",
-   "first_seen": "2026-12-12T18:46:57+00:00",
-   "repeats": 0,
-   "is_new": false
-  },
-  {
    "key": "zakup:1:17993952-1",
    "source": "zakup.gov.kz",
    "system": "ЭГЗ (госзакупки)",
@@ -786,7 +758,7 @@
    "amount_kzt": 4350000.0,
    "method": "Запрос ценовых предложений",
    "status": "Отменено",
-   "url": "https://zakup.gov.kz/announcement/41227119",
+   "url": "https://zakup.gov.kz/announcement/41280573",
    "score": 5,
    "why": [
     "АСКУЭ|АИИС ?КУЭ|АСТУЭ|интеллектуальн\\w* (систем\\w* )?учет|прибор\\w* (коммерческ\\w* )?учета? электр|счетчик\\w* (электрическ|электроэнерг|активн|э/?э)|электросчетчик|учет\\w* электр\\w*энерги|smart meter"
@@ -861,7 +833,7 @@
    "amount_kzt": 4000000.0,
    "method": "Запрос ценовых предложений",
    "status": "Завершено",
-   "url": "https://zakup.gov.kz/announcement/41174583",
+   "url": "https://zakup.gov.kz/announcement/41203224",
    "score": 5,
    "why": [
     "АСКУЭ|АИИС ?КУЭ|АСТУЭ|интеллектуальн\\w* (систем\\w* )?учет|прибор\\w* (коммерческ\\w* )?учета? электр|счетчик\\w* (электрическ|электроэнерг|активн|э/?э)|электросчетчик|учет\\w* электр\\w*энерги|smart meter"
@@ -960,7 +932,7 @@
    "amount_kzt": 4000000.0,
    "method": "Запрос ценовых предложений",
    "status": "Отменено",
-   "url": "https://zakup.gov.kz/announcement/41143397",
+   "url": "https://zakup.gov.kz/announcement/41157894",
    "score": 5,
    "why": [
     "АСКУЭ|АИИС ?КУЭ|АСТУЭ|интеллектуальн\\w* (систем\\w* )?учет|прибор\\w* (коммерческ\\w* )?учета? электр|счетчик\\w* (электрическ|электроэнерг|активн|э/?э)|электросчетчик|учет\\w* электр\\w*энерги|smart meter"
@@ -983,8 +955,8 @@
    "deadline": "2026-11-18",
    "amount_kzt": 40000.0,
    "method": "Запрос ценовых предложений",
-   "status": "Формирование протокола итогов",
-   "url": "https://zakup.gov.kz/announcement/41139892",
+   "status": "Завершено",
+   "url": "https://zakup.gov.kz/announcement/41143956",
    "score": 6,
    "why": [
     "АСКУЭ|АИИС ?КУЭ|АСТУЭ|интеллектуальн\\w* (систем\\w* )?учет|прибор\\w* (коммерческ\\w* )?учета? электр|счетчик\\w* (электрическ|электроэнерг|активн|э/?э)|электросчетчик|учет\\w* электр\\w*энерги|smart meter",
@@ -994,7 +966,7 @@
    "sector": "storage_grid",
    "category": "metering",
    "first_seen": "2026-12-13T15:07:30+00:00",
-   "repeats": 1,
+   "repeats": 0,
    "is_new": false
   },
   {
@@ -1219,30 +1191,6 @@
    "is_new": false
   },
   {
-   "key": "zakup:1:17901303-2",
-   "source": "zakup.gov.kz",
-   "system": "ЭГЗ (госзакупки)",
-   "title": "Работы по установке (монтажу) оборудования/приборов учета электроэнергии в здании детского оздоровительного лагеря",
-   "org": "КГУ «Областной детский оздоровительный лагерь» государственного учреждения «Управление образования области Жетісу»",
-   "date": "2026-11-05",
-   "open_date": "2026-11-06",
-   "deadline": "2026-11-13",
-   "amount_kzt": 7888712.07,
-   "method": "Открытый конкурс",
-   "status": "Завершено",
-   "url": "https://zakup.gov.kz/announcement/41009976",
-   "score": 5,
-   "why": [
-    "АСКУЭ|АИИС ?КУЭ|АСТУЭ|интеллектуальн\\w* (систем\\w* )?учет|прибор\\w* (коммерческ\\w* )?учета? электр|счетчик\\w* (электрическ|электроэнерг|активн|э/?э)|электросчетчик|учет\\w* электр\\w*энерги|smart meter"
-   ],
-   "link": null,
-   "sector": "storage_grid",
-   "category": "metering",
-   "first_seen": "2026-12-13T06:28:32+00:00",
-   "repeats": 1,
-   "is_new": false
-  },
-  {
    "key": "zakup:3:1263916",
    "source": "zakup.gov.kz",
    "system": "Самрук-Казына",
@@ -1457,7 +1405,7 @@
    "amount_kzt": 5400000.0,
    "method": "Запрос ценовых предложений",
    "status": "Завершено",
-   "url": "https://zakup.gov.kz/announcement/40851195",
+   "url": "https://zakup.gov.kz/announcement/41629322",
    "score": 7,
    "why": [
     "подстанц|\\bПС\\b|\\d+ ?кВ\\b|электросет|электрическ\\w* сет|энергосистем|ВИЭ|ветров|солнечн",
@@ -3648,7 +3596,7 @@
    "sector": "storage_grid",
    "category": "metering",
    "first_seen": "2026-12-12T18:46:57+00:00",
-   "repeats": 0,
+   "repeats": 1,
    "is_new": false
   },
   {
@@ -4080,7 +4028,7 @@
    "source": "zakup.gov.kz",
    "system": "ЭГЗ (госзакупки)",
    "title": "Работы по текущему ремонту счетчиков АСКУЭ",
-   "org": "ГУ \"Управление государственных закупок Восточно-Казахстанской области\"",
+   "org": "ГУ \"Управление по государственным закупкам и коммунальной собственности Восточно-Казахстанской области\"",
    "date": "2025-11-21",
    "open_date": "2025-11-26",
    "deadline": "2025-12-03",
