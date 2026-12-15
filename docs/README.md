@@ -8,3 +8,4 @@
 | [deployment.md](deployment.md) | 运行与部署 |
 | [hpt-feedback.md](hpt-feedback.md) | HPT 模板在本项目的使用反馈 |
 | [meeting-template.md](meeting-template.md)、[task-template.md](task-template.md) | 会议与任务模板 |
+- [handover.md](handover.md)：2026-12-15 交接说明（现状、数据来源、待办、工作规范）。

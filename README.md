@@ -23,6 +23,10 @@ collector/
 .github/workflows/radar.yml   每日定时运行并提交 radar.json
 ```
 
+## 交接
+
+负责人回国期间改用 ChatGPT 维护，接手前先读 [docs/handover.md](docs/handover.md)（现状、数据来源、待办、规范）。
+
 ## 行业与客户
 
 - **新增行业**：加 `collector/sectors/<id>.json`（采集规则、分类、RSS、三语名称）和 `site/sec/<key>.js`（手工整理的信号、来源、界面文字），再加测试样本。不改采集器和页面代码。
