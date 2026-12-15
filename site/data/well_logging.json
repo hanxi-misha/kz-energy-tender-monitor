@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-14T18:14:08+00:00",
+ "generated": "2026-12-15T02:13:51+00:00",
  "mode": "live",
  "sources": [
   "zakup",
@@ -368,7 +368,7 @@
    "category": "cased",
    "first_seen": "2026-12-08T04:50:47+00:00",
    "repeats": 2,
-   "is_new": true
+   "is_new": false
   },
   {
    "key": "tizilim:2026.ОК-45751",

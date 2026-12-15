@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-14T18:14:08+00:00",
+ "generated": "2026-12-15T02:13:51+00:00",
  "mode": "live",
  "sources": [
   "zakup",
@@ -467,7 +467,7 @@
    "category": "metering",
    "first_seen": "2026-12-12T16:18:49+00:00",
    "repeats": 4,
-   "is_new": true
+   "is_new": false
   },
   {
    "key": "tizilim:2026.ОКП-46170",
@@ -493,7 +493,7 @@
    "category": "ems",
    "first_seen": "2026-12-12T16:18:49+00:00",
    "repeats": 0,
-   "is_new": true
+   "is_new": false
   },
   {
    "key": "caspy:CASPY.2026.ОИ-50232",
