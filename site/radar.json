@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-15T17:45:40+00:00",
+ "generated": "2026-12-15T18:13:59+00:00",
  "mode": "live",
  "sources": [
   "zakup",
@@ -10,7 +10,8 @@
   "govkz"
  ],
  "errors": [
-  "zaksk: fetch failed: https://zakup.sk.kz/eprocsearch/api/external/4dv3rts/filter?size=100&page=0&sort=lastModifiedDate%2Cdesc: <urlopen error timed out>"
+  "zaksk: fetch failed: https://zakup.sk.kz/eprocsearch/api/external/4dv3rts/filter?size=100&page=0&sort=lastModifiedDate%2Cdesc: <urlopen error timed out>",
+  "kept 7 items from the previous run for: zaksk"
  ],
  "window_days": 400,
  "count": 462,
