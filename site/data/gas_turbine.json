@@ -1,14 +1,17 @@
 {
- "generated": "2026-12-15T15:44:26+00:00",
+ "generated": "2026-12-15T17:45:40+00:00",
  "mode": "live",
  "sources": [
   "zakup",
+  "zaksk",
   "caspy",
   "tizilim",
   "korem",
   "govkz"
  ],
- "errors": [],
+ "errors": [
+  "zaksk: fetch failed: https://zakup.sk.kz/eprocsearch/api/external/4dv3rts/filter?size=100&page=0&sort=lastModifiedDate%2Cdesc: <urlopen error timed out>"
+ ],
  "window_days": 400,
  "sector": "gas_turbine",
  "count": 21,

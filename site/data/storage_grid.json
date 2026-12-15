@@ -1,17 +1,20 @@
 {
- "generated": "2026-12-15T15:44:26+00:00",
+ "generated": "2026-12-15T17:45:40+00:00",
  "mode": "live",
  "sources": [
   "zakup",
+  "zaksk",
   "caspy",
   "tizilim",
   "korem",
   "govkz"
  ],
- "errors": [],
+ "errors": [
+  "zaksk: fetch failed: https://zakup.sk.kz/eprocsearch/api/external/4dv3rts/filter?size=100&page=0&sort=lastModifiedDate%2Cdesc: <urlopen error timed out>"
+ ],
  "window_days": 400,
  "sector": "storage_grid",
- "count": 174,
+ "count": 175,
  "items": [
   {
    "key": "caspy:CASPY.2026.ОИ-50835",
@@ -263,6 +266,34 @@
    "sector": "storage_grid",
    "category": "protect",
    "first_seen": "2026-12-12T18:46:57+00:00",
+   "repeats": 0,
+   "is_new": true
+  },
+  {
+   "ref": "1268670",
+   "title": "Услуги по техническому обслуживанию систем SCADA",
+   "org": "Товарищество с ограниченной ответственностью \"Урал Ойл энд Газ\"",
+   "open_date": "2026-12-07",
+   "deadline": "2026-12-18",
+   "amount_kzt": 32700999.96,
+   "method": "Открытый тендер",
+   "status": "Опубликовано · 10:00 UTC+5 (окончание)",
+   "url": "https://zakup.sk.kz/#/ext(popup:item/1268670/advert)?tabs=advert&q=SCADA&adst=PUBLISHED&lst=PUBLISHED&page=1",
+   "verified_on": "2026-12-15",
+   "opens_at": "2026-12-07T10:00:00+05:00",
+   "closes_at": "2026-12-18T10:00:00+05:00",
+   "key": "zakup:3:1268670",
+   "source": "zakup.sk.kz",
+   "system": "Самрук-Казына",
+   "date": "2026-12-07",
+   "score": 5,
+   "why": [
+    "\\bSCADA\\b|\\bEMS\\b|\\bАСДУ\\b|\\bОИК\\b|оперативно-информационн|диспетчерск\\w* (управлен|центр|пункт|щит)|\\bСДТУ\\b|диспетчерск\\w*(-| и )технологическ\\w* управлен"
+   ],
+   "link": null,
+   "sector": "storage_grid",
+   "category": "ems",
+   "first_seen": "2026-12-15T17:45:40+00:00",
    "repeats": 0,
    "is_new": true
   },
