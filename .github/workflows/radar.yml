@@ -40,4 +40,5 @@ jobs:
           git config user.email "radar-bot@users.noreply.github.com"
           git add site/radar.json site/data site/feeds
           git diff --cached --quiet || git commit -m "radar: $(date -u +%F)"
-          git push
+          # another commit (a translation, a code change) may have landed meanwhile: rebase and retry
+          for i in 1 2 3; do git push && break; git pull --rebase -q origin main; sleep 5; done
