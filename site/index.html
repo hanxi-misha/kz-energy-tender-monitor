@@ -302,7 +302,7 @@ let RJ=null;
 // ---- sectors other than gas share these views; their hand-compiled signals and sources come from sec/<key>.js
 const host=u=>{try{return new URL(u).hostname.replace(/^www\./,"")}catch(e){return u}};
 const todayS=()=>new Date().toISOString().slice(0,10);
-const isOpen=i=>!!i.deadline&&i.deadline>=todayS()&&/Опубликов/.test(i.status||"");
+const isOpen=i=>(!i.opens_at||Date.parse(i.opens_at)<=Date.now())&&(!i.closes_at||Date.now()<Date.parse(i.closes_at))&&!!i.deadline&&i.deadline>=todayS()&&/Опубликов/.test(i.status||"");
 const normOrg=o=>String(o||"").replace(/Товарищество с ограниченной ответственностью|Акционерное общество|АКЦИОНЕРНОЕ ОБЩЕСТВО|жауапкершілігі шектеулі серіктестігі|акционерлік қоғамы|Филиал компании|Частная компания|Дочернее|^\s*(ТОО|АО)\s+/gi,"").replace(/[«»"“”]/g,"").replace(/\s+/g," ").trim();
 const secItems=()=>RJ?RJ.items.filter(i=>(i.sector||"gas_turbine")===cur().id):[];
 const srcShort=u=>String(u||"").replace(/\.(gov\.)?kz$/,"");

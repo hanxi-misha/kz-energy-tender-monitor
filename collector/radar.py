@@ -228,6 +228,14 @@ SK_METHOD = {"OT": "Открытый тендер", "OTP": "Открытый т�
 SK_STATUS = {"PUBLISHED": "Опубликовано", "ACCEPTANCE": "Приём заявок", "COMPLETED": "Завершено", "CANCELED": "Отменено"}
 
 
+def verified_samruk(since):
+    """Public detail pages checked separately. Never replace a newer live result."""
+    data = json.loads((HERE / "samruk_verified.json").read_text("utf-8"))
+    return [dict(row, key="zakup:3:" + row["ref"], source="zakup.sk.kz",
+                 system="Самрук-Казына", date=row["open_date"])
+            for row in data if row["open_date"] >= since.date().isoformat()]
+
+
 def src_zaksk(cfg: dict, since: datetime, fixtures: Path | None) -> list[dict]:
     """Samruk-Kazyna portal: the public notice list its home page reads, newest first.
     No keyword search here: we page through the newest notices and filter locally."""
@@ -238,9 +246,11 @@ def src_zaksk(cfg: dict, since: datetime, fixtures: Path | None) -> list[dict]:
             res = json.loads((fixtures / "zaksk_adverts.json").read_text("utf-8"))
         else:
             qs = urllib.parse.urlencode({"size": c["page_size"], "page": p, "sort": "lastModifiedDate,desc"})
-            res = fetch(f'{c["base"]}?{qs}', as_json=True, post={})
+            res = fetch(f'{c["base"]}?{qs}', as_json=True, post={}, tries=1, pause=1.5)
             if isinstance(res, dict):  # a paged envelope instead of a bare list
-                res = res.get("content") or []
+                res = res.get("content")
+            if not isinstance(res, list) or (not p and not res):
+                raise ValueError("empty or invalid Samruk page")
         for r in res:
             start = parse_iso(r.get("acceptanceBeginDateTime"))
             end = parse_iso(r.get("acceptanceEndDateTime"))
@@ -256,13 +266,15 @@ def src_zaksk(cfg: dict, since: datetime, fixtures: Path | None) -> list[dict]:
                 "title": clean(r.get("nameRu") or r.get("nameKk")),
                 "org": "",
                 "date": ref.date().isoformat(),
+                "opens_at": start.isoformat() if start else None,
+                "closes_at": end.isoformat() if end else None,
                 "open_date": start.date().isoformat() if start else None,
                 "deadline": end.date().isoformat() if end else None,
                 "amount_kzt": r.get("sumTruNoNds"),
                 "method": SK_METHOD.get(r.get("tenderType"), r.get("tenderType")),
                 "status": SK_STATUS.get(r.get("advertStatus"), r.get("advertStatus")),
                 "ref": num,
-                "url": c["web"],
+                "url": c["web"] + "(popup:item/" + str(r.get("id") or num) + "/advert)",
             }
         if fixtures or not res:
             break
@@ -587,6 +599,21 @@ def run(args) -> dict:
         if len(carried) > sticky_n:
             errors.append(f"kept {len(carried) - sticky_n} items from the previous run for: {', '.join(failed)}")
         print(f"  kept {len(carried)} previous items for {failed + sticky}", file=sys.stderr)
+    if not fixtures and (not args.only or "zaksk" in args.only):
+        # Prefer live entries, then carried ones, then the reviewed backfill.
+        reviewed = {r["key"]: r for r in verified_samruk(since)}
+        for item in collected:
+            record = reviewed.get(item["key"])
+            if record:
+                item["org"] = item.get("org") or record["org"]
+                if item.get("status") == "Опубликовано" and item.get("deadline") == record["deadline"]:
+                    if not item.get("closes_at") or parse_iso(item["closes_at"]) == parse_iso(record["closes_at"]):
+                        item["status"] = record["status"]
+                        item["closes_at"] = record["closes_at"]
+                        if not item.get("opens_at") and item.get("open_date") == record["open_date"]:
+                            item["opens_at"] = record["opens_at"]
+        present = {r["key"] for r in collected}
+        collected.extend(row for key, row in reviewed.items() if key not in present)
     collected = dedupe(collected)
 
     db = open_db(Path(args.db))
@@ -611,6 +638,7 @@ def run(args) -> dict:
         it["first_seen"] = upsert(db, it, stamp)
         kept.append(it)
     db.commit()
+    db.close()
     kept = merge_repeats(kept)
     for it in kept:  # a carried item keeps the repeat count it had
         it["repeats"] = max(it["repeats"], it.pop("_rep", 0) or 0)
@@ -649,7 +677,11 @@ def write_sector_files(cfg: dict, out: dict, folder: Path) -> None:
         (folder / f"{name}.json").write_text(json.dumps(part, ensure_ascii=False, indent=1), "utf-8")
 
 
-def is_open(it: dict, today: str) -> bool:
+def is_open(it: dict, today: str, now=None) -> bool:
+    if now and it.get("opens_at") and now < parse_iso(it["opens_at"]):
+        return False
+    if now and it.get("closes_at") and now >= parse_iso(it["closes_at"]):
+        return False
     return bool(it.get("deadline")) and it["deadline"] >= today and "Опубликов" in (it.get("status") or "")
 
 
@@ -664,7 +696,7 @@ def write_feeds(cfg: dict, items: list[dict], folder: Path, now: datetime) -> No
     for name, sc in cfg["sectors"].items():
         fd = sc.get("feed", {})
         rows = [i for i in items if i.get("sector") == name and i.get("is_new")
-                and (not fd.get("open_only") or is_open(i, today))]
+                and (not fd.get("open_only") or is_open(i, today, now))]
         rows.sort(key=lambda i: (i.get("first_seen") or "", i.get("date") or ""), reverse=True)
         out = ['<?xml version="1.0" encoding="UTF-8"?>', '<rss version="2.0"><channel>',
                f"<title>{x(fd.get('title', name))}</title>",

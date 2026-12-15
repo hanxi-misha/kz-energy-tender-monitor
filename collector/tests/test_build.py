@@ -22,7 +22,7 @@ class ClientBuild(unittest.TestCase):
         t = json.loads((ROOT / "tenants" / f"{tid}.json").read_text("utf-8"))
         own = set(t["sectors"])
         keys = {self.sectors[s]["site_key"] for s in own}
-        files = {str(p.relative_to(d)) for p in d.rglob("*") if p.is_file()}
+        files = {p.relative_to(d).as_posix() for p in d.rglob("*") if p.is_file()}
         self.assertNotIn("radar.json", files)
         self.assertEqual({f for f in files if f.startswith("sec/")}, {f"sec/{k}.js" for k in keys})
         self.assertTrue({f for f in files if f.startswith("data/")} <= {f"data/{s}.json" for s in own})
