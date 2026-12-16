@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-15T20:18:29+00:00",
+ "generated": "2026-12-16T02:13:40+00:00",
  "mode": "live",
  "sources": [
   "zakup",
@@ -475,7 +475,7 @@
    "category": "dcups",
    "first_seen": "2026-12-13T15:29:19+00:00",
    "repeats": 1,
-   "is_new": true
+   "is_new": false
   },
   {
    "key": "caspy:CASPY.2026.ОК-50310",
@@ -501,7 +501,7 @@
    "category": "protect",
    "first_seen": "2026-12-13T15:29:19+00:00",
    "repeats": 0,
-   "is_new": true
+   "is_new": false
   },
   {
    "key": "caspy:CASPY.2026.ОИ-50290",
@@ -526,7 +526,7 @@
    "category": "metering",
    "first_seen": "2026-12-13T15:29:19+00:00",
    "repeats": 1,
-   "is_new": true
+   "is_new": false
   },
   {
    "key": "zakup:4:18036660-1",
