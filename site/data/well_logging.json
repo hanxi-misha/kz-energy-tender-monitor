@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-16T02:13:40+00:00",
+ "generated": "2026-12-16T12:21:17+00:00",
  "mode": "live",
  "sources": [
   "zakup",
@@ -15,7 +15,7 @@
  ],
  "window_days": 400,
  "sector": "well_logging",
- "count": 266,
+ "count": 265,
  "items": [
   {
    "ref": "1277827",
@@ -75,9 +75,9 @@
    "link": null,
    "sector": "well_logging",
    "category": "cased",
-   "first_seen": "2026-12-08T04:50:47+00:00",
-   "repeats": 1,
-   "is_new": false
+   "first_seen": "2026-12-15T15:44:26+00:00",
+   "repeats": 0,
+   "is_new": true
   },
   {
    "key": "tizilim:2026.ОИ (П)-47746",
@@ -753,7 +753,7 @@
    "sector": "well_logging",
    "category": "welltest",
    "first_seen": "2026-12-08T04:50:47+00:00",
-   "repeats": 1,
+   "repeats": 0,
    "is_new": false
   },
   {
@@ -1964,7 +1964,7 @@
    "sector": "well_logging",
    "category": "welltest",
    "first_seen": "2026-12-08T04:50:47+00:00",
-   "repeats": 3,
+   "repeats": 2,
    "is_new": false
   },
   {
@@ -6497,7 +6497,7 @@
    "sector": "well_logging",
    "category": "cased",
    "first_seen": "2026-12-08T04:50:47+00:00",
-   "repeats": 1,
+   "repeats": 0,
    "is_new": false
   },
   {
@@ -7311,33 +7311,6 @@
    "link": null,
    "sector": "well_logging",
    "category": "cased",
-   "first_seen": "2026-12-08T04:50:47+00:00",
-   "repeats": 0,
-   "is_new": false
-  },
-  {
-   "key": "tizilim:2025.ОИ-8519",
-   "source": "tizilim.gov.kz",
-   "system": "Реестр ТРУ недропользователей",
-   "title": "«Геолого-Технологические Исследования (ГТИ) в поисковой скважине К-1 расположенного на участке Кокбулак, расположенного в области Ұлытау»",
-   "org": "Товарищество с ограниченной ответственностью \"KAZPETROL GROUP (КАЗПЕТРОЛ ГРУП)\"",
-   "date": "2025-11-11",
-   "open_date": "2025-11-11",
-   "deadline": "2025-11-11",
-   "amount_kzt": 2600000.0,
-   "method": "Из одного источника",
-   "status": "Завершен",
-   "ref": "2025.ОИ-8519",
-   "url": "https://tizilim.gov.kz/",
-   "score": 7,
-   "why": [
-    "геолого-технологическ|\\bГТИ\\b",
-    "скважин",
-    "месторожден|контрактн\\w* территори|участк"
-   ],
-   "link": null,
-   "sector": "well_logging",
-   "category": "mudlog",
    "first_seen": "2026-12-08T04:50:47+00:00",
    "repeats": 0,
    "is_new": false
