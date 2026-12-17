@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-17T07:14:29+00:00",
+ "generated": "2026-12-17T18:13:53+00:00",
  "mode": "live",
  "sources": [
   "zakup",
@@ -10,39 +10,13 @@
   "govkz"
  ],
  "errors": [
-  "zakup: fetch failed: https://zakup.gov.kz/api/core/api/public/announcements/?limit=50&offset=0&q=%D0%BF%D0%B0%D1%80%D0%BE%D0%B3%D0%B0%D0%B7%D0%BE%D0%B2: <urlopen error timed out>",
-  "zaksk: fetch failed: https://zakup.sk.kz/eprocsearch/api/external/4dv3rts/filter?size=100&page=0&sort=lastModifiedDate%2Cdesc: <urlopen error timed out>",
-  "tizilim: fetch failed: https://api.tizilim.gov.kz/api/public/tenders?per_page=50&page=1&search=%D0%BA%D0%B0%D1%80%D0%BE%D1%82%D0%B0%D0%B6: <urlopen error [Errno -3] Temporary failure in name resolution>",
-  "kept 440 items from the previous run for: zakup, zaksk, tizilim"
+  "zaksk: fetch failed: https://zakup.sk.kz/eprocsearch/api/external/4dv3rts/filter?size=100&page=0&sort=lastModifiedDate%2Cdesc: HTTP Error 418: Unknown",
+  "kept 7 items from the previous run for: zaksk"
  ],
  "window_days": 400,
  "sector": "gas_turbine",
- "count": 21,
+ "count": 19,
  "items": [
-  {
-   "key": "govkz:1348376",
-   "source": "gov.kz",
-   "system": "gov.kz/energo",
-   "title": "В Актау строят парогазовую установку мощностью 160 МВт",
-   "org": "energo",
-   "date": "2026-12-14",
-   "deadline": null,
-   "amount_kzt": null,
-   "method": null,
-   "status": null,
-   "url": "https://www.gov.kz/org/energo/press/news/details/1348376?lang=ru",
-   "score": 6,
-   "why": [
-    "парогазов",
-    "МВт"
-   ],
-   "link": null,
-   "sector": "gas_turbine",
-   "category": "news",
-   "first_seen": "2026-12-14T15:37:05+00:00",
-   "repeats": 0,
-   "is_new": true
-  },
   {
    "key": "zakup:4:17946627-1",
    "source": "zakup.gov.kz",
@@ -520,32 +494,6 @@
    "sector": "gas_turbine",
    "category": "eqp",
    "first_seen": "2026-12-06T08:09:36+00:00",
-   "repeats": 0,
-   "is_new": false
-  },
-  {
-   "key": "tizilim:2025.ОКП-8553",
-   "source": "tizilim.gov.kz",
-   "system": "Реестр ТРУ недропользователей",
-   "title": "Техническое обслуживание АСУ ТП программно-технического комплекса ТГ4, ТГ5 и котлов, Сервисное обслуживание MARK-VI ГТЭС-45, Сервисное обслуживание и обеспечение бесперебойной работы ИБП",
-   "org": "Акционерное общество \"СНПС - Актобемунайгаз\"",
-   "date": "2025-11-12",
-   "open_date": "2025-11-12",
-   "deadline": "2025-11-26",
-   "amount_kzt": 38433000.0,
-   "method": "Открытый конкурс на понижение",
-   "status": "Завершен",
-   "ref": "2025.ОКП-8553",
-   "url": "https://tizilim.gov.kz/",
-   "score": 6,
-   "why": [
-    "ГТЭС",
-    "org"
-   ],
-   "link": null,
-   "sector": "gas_turbine",
-   "category": "svc",
-   "first_seen": "2026-12-12T16:18:49+00:00",
    "repeats": 0,
    "is_new": false
   }
