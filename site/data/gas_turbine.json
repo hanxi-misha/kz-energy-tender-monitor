@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-16T18:13:50+00:00",
+ "generated": "2026-12-17T02:13:41+00:00",
  "mode": "live",
  "sources": [
   "zakup",
@@ -10,9 +10,9 @@
   "govkz"
  ],
  "errors": [
-  "zakup: fetch failed: https://zakup.gov.kz/api/core/api/public/announcements/?limit=50&offset=0&q=%D0%9F%D0%93%D0%A3: <urlopen error timed out>",
   "zaksk: fetch failed: https://zakup.sk.kz/eprocsearch/api/external/4dv3rts/filter?size=100&page=0&sort=lastModifiedDate%2Cdesc: <urlopen error timed out>",
-  "kept 169 items from the previous run for: zakup, zaksk"
+  "tizilim: fetch failed: https://api.tizilim.gov.kz/api/public/tenders?per_page=50&page=1&search=%D0%BA%D0%B0%D1%80%D0%BE%D1%82%D0%B0%D0%B6: <urlopen error [Errno -3] Temporary failure in name resolution>",
+  "kept 278 items from the previous run for: zaksk, tizilim"
  ],
  "window_days": 400,
  "sector": "gas_turbine",
