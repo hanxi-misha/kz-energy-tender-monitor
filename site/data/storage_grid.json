@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-18T02:13:48+00:00",
+ "generated": "2026-12-18T06:32:24+00:00",
  "mode": "live",
  "sources": [
   "zakup",
@@ -10,7 +10,7 @@
   "govkz"
  ],
  "errors": [
-  "zakup: fetch failed: https://zakup.gov.kz/api/core/api/public/announcements/?limit=50&offset=0&q=%D0%9F%D0%93%D0%A3: <urlopen error timed out>",
+  "zakup: fetch failed: https://zakup.gov.kz/api/core/api/public/announcements/?limit=50&offset=0&q=%D0%93%D0%A2%D0%A3: HTTP Error 503: Service Temporarily Unavailable",
   "zaksk: fetch failed: https://zakup.sk.kz/eprocsearch/api/external/4dv3rts/filter?size=100&page=0&sort=lastModifiedDate%2Cdesc: HTTP Error 418: Unknown",
   "kept 168 items from the previous run for: zakup, zaksk"
  ],
@@ -362,7 +362,7 @@
    "deadline": "2026-12-18",
    "amount_kzt": 30000000.0,
    "method": "Открытый конкурс",
-   "status": "Опубликован",
+   "status": "Рассмотрение заявок",
    "ref": "2026.ОК-46222",
    "url": "https://tizilim.gov.kz/",
    "score": 5,
@@ -387,7 +387,7 @@
    "deadline": "2026-12-18",
    "amount_kzt": 8800510.6,
    "method": "Открытый конкурс на понижение",
-   "status": "Опубликован",
+   "status": "Рассмотрение заявок",
    "ref": "2026.ОКП-46324",
    "url": "https://tizilim.gov.kz/",
    "score": 5,
@@ -412,7 +412,7 @@
    "deadline": "2026-12-18",
    "amount_kzt": 15339743.91,
    "method": "Открытый конкурс на понижение",
-   "status": "Опубликован",
+   "status": "Рассмотрение заявок",
    "ref": "2026.ОКП-46311",
    "url": "https://tizilim.gov.kz/",
    "score": 5,
@@ -942,7 +942,7 @@
    "deadline": "2026-12-04",
    "amount_kzt": 141166035.0,
    "method": "Открытый конкурс",
-   "status": "Рассмотрение заявок",
+   "status": "Завершен",
    "ref": "2026.ОК-44982",
    "url": "https://tizilim.gov.kz/",
    "score": 5,
