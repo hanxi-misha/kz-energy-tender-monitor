@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-17T18:13:53+00:00",
+ "generated": "2026-12-18T02:13:48+00:00",
  "mode": "live",
  "sources": [
   "zakup",
@@ -10,8 +10,9 @@
   "govkz"
  ],
  "errors": [
+  "zakup: fetch failed: https://zakup.gov.kz/api/core/api/public/announcements/?limit=50&offset=0&q=%D0%9F%D0%93%D0%A3: <urlopen error timed out>",
   "zaksk: fetch failed: https://zakup.sk.kz/eprocsearch/api/external/4dv3rts/filter?size=100&page=0&sort=lastModifiedDate%2Cdesc: HTTP Error 418: Unknown",
-  "kept 7 items from the previous run for: zaksk"
+  "kept 168 items from the previous run for: zakup, zaksk"
  ],
  "window_days": 400,
  "sector": "well_logging",
@@ -1668,32 +1669,6 @@
    "is_new": false
   },
   {
-   "key": "zakup:3:1262168",
-   "source": "zakup.gov.kz",
-   "system": "Самрук-Казына",
-   "title": "Услуги исследований скважин/месторождений",
-   "org": "ТОО \"КАЗАХТУРКМУНАЙ\"",
-   "date": "2026-10-21",
-   "open_date": "2026-10-22",
-   "deadline": "2026-11-02",
-   "amount_kzt": 594380496.0,
-   "method": "Открытый тендер на понижение",
-   "status": "Завершено",
-   "url": "https://zakup.gov.kz/announcement/40796726",
-   "score": 7,
-   "why": [
-    "гидродинамическ\\w* исследовани|\\bГДИС\\b|исследовани\\w* скважин",
-    "скважин",
-    "месторожден|контрактн\\w* территори|участк"
-   ],
-   "link": null,
-   "sector": "well_logging",
-   "category": "openhole",
-   "first_seen": "2026-12-08T04:50:47+00:00",
-   "repeats": 0,
-   "is_new": false
-  },
-  {
    "key": "tizilim:2026.ОК-41780",
    "source": "tizilim.gov.kz",
    "system": "Реестр ТРУ недропользователей",
@@ -1716,6 +1691,32 @@
    "link": null,
    "sector": "well_logging",
    "category": "mudlog",
+   "first_seen": "2026-12-08T04:50:47+00:00",
+   "repeats": 0,
+   "is_new": false
+  },
+  {
+   "key": "zakup:3:1262168",
+   "source": "zakup.gov.kz",
+   "system": "Самрук-Казына",
+   "title": "Услуги исследований скважин/месторождений",
+   "org": "ТОО \"КАЗАХТУРКМУНАЙ\"",
+   "date": "2026-10-21",
+   "open_date": "2026-10-22",
+   "deadline": "2026-11-02",
+   "amount_kzt": 594380496.0,
+   "method": "Открытый тендер на понижение",
+   "status": "Завершено",
+   "url": "https://zakup.gov.kz/announcement/40796726",
+   "score": 7,
+   "why": [
+    "гидродинамическ\\w* исследовани|\\bГДИС\\b|исследовани\\w* скважин",
+    "скважин",
+    "месторожден|контрактн\\w* территори|участк"
+   ],
+   "link": null,
+   "sector": "well_logging",
+   "category": "openhole",
    "first_seen": "2026-12-08T04:50:47+00:00",
    "repeats": 0,
    "is_new": false
@@ -3356,31 +3357,6 @@
    "is_new": false
   },
   {
-   "key": "zakup:3:1226684",
-   "source": "zakup.gov.kz",
-   "system": "Самрук-Казына",
-   "title": "Услуги по проведению кросс-дипольного акустического каротажа",
-   "org": "Акционерное общество \"Каражанбасмунай\"",
-   "date": "2026-06-15",
-   "open_date": "2026-06-16",
-   "deadline": "2026-06-29",
-   "amount_kzt": 25000000.0,
-   "method": null,
-   "status": "Завершено",
-   "url": "https://zakup.gov.kz/announcement/40083152",
-   "score": 7,
-   "why": [
-    "каротаж",
-    "org"
-   ],
-   "link": null,
-   "sector": "well_logging",
-   "category": "openhole",
-   "first_seen": "2026-12-08T04:50:47+00:00",
-   "repeats": 1,
-   "is_new": false
-  },
-  {
    "key": "tizilim:2026.ОИ-29901",
    "source": "tizilim.gov.kz",
    "system": "Реестр ТРУ недропользователей",
@@ -3405,6 +3381,31 @@
    "category": "welltest",
    "first_seen": "2026-12-08T04:50:47+00:00",
    "repeats": 2,
+   "is_new": false
+  },
+  {
+   "key": "zakup:3:1226684",
+   "source": "zakup.gov.kz",
+   "system": "Самрук-Казына",
+   "title": "Услуги по проведению кросс-дипольного акустического каротажа",
+   "org": "Акционерное общество \"Каражанбасмунай\"",
+   "date": "2026-06-15",
+   "open_date": "2026-06-16",
+   "deadline": "2026-06-29",
+   "amount_kzt": 25000000.0,
+   "method": null,
+   "status": "Завершено",
+   "url": "https://zakup.gov.kz/announcement/40083152",
+   "score": 7,
+   "why": [
+    "каротаж",
+    "org"
+   ],
+   "link": null,
+   "sector": "well_logging",
+   "category": "openhole",
+   "first_seen": "2026-12-08T04:50:47+00:00",
+   "repeats": 1,
    "is_new": false
   },
   {
@@ -5554,33 +5555,6 @@
    "is_new": false
   },
   {
-   "key": "zakup:3:1187286",
-   "source": "zakup.gov.kz",
-   "system": "Самрук-Казына",
-   "title": "Услуги исследований скважин/месторождений",
-   "org": "АО \"Озенмунайгаз\"",
-   "date": "2026-02-05",
-   "open_date": "2026-02-06",
-   "deadline": "2026-02-17",
-   "amount_kzt": 13986481.6,
-   "method": null,
-   "status": "Завершено",
-   "url": "https://zakup.gov.kz/announcement/3913557",
-   "score": 9,
-   "why": [
-    "гидродинамическ\\w* исследовани|\\bГДИС\\b|исследовани\\w* скважин",
-    "скважин",
-    "месторожден|контрактн\\w* территори|участк",
-    "org"
-   ],
-   "link": null,
-   "sector": "well_logging",
-   "category": "openhole",
-   "first_seen": "2026-12-08T04:50:47+00:00",
-   "repeats": 0,
-   "is_new": false
-  },
-  {
    "key": "tizilim:2026.ОК-15878",
    "source": "tizilim.gov.kz",
    "system": "Реестр ТРУ недропользователей",
@@ -5603,6 +5577,33 @@
    "link": null,
    "sector": "well_logging",
    "category": "integrated",
+   "first_seen": "2026-12-08T04:50:47+00:00",
+   "repeats": 0,
+   "is_new": false
+  },
+  {
+   "key": "zakup:3:1187286",
+   "source": "zakup.gov.kz",
+   "system": "Самрук-Казына",
+   "title": "Услуги исследований скважин/месторождений",
+   "org": "АО \"Озенмунайгаз\"",
+   "date": "2026-02-05",
+   "open_date": "2026-02-06",
+   "deadline": "2026-02-17",
+   "amount_kzt": 13986481.6,
+   "method": null,
+   "status": "Завершено",
+   "url": "https://zakup.gov.kz/announcement/3913557",
+   "score": 9,
+   "why": [
+    "гидродинамическ\\w* исследовани|\\bГДИС\\b|исследовани\\w* скважин",
+    "скважин",
+    "месторожден|контрактн\\w* территори|участк",
+    "org"
+   ],
+   "link": null,
+   "sector": "well_logging",
+   "category": "openhole",
    "first_seen": "2026-12-08T04:50:47+00:00",
    "repeats": 0,
    "is_new": false
