@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-18T06:32:24+00:00",
+ "generated": "2026-12-18T18:13:40+00:00",
  "mode": "live",
  "sources": [
   "zakup",
@@ -10,9 +10,8 @@
   "govkz"
  ],
  "errors": [
-  "zakup: fetch failed: https://zakup.gov.kz/api/core/api/public/announcements/?limit=50&offset=0&q=%D0%93%D0%A2%D0%A3: HTTP Error 503: Service Temporarily Unavailable",
   "zaksk: fetch failed: https://zakup.sk.kz/eprocsearch/api/external/4dv3rts/filter?size=100&page=0&sort=lastModifiedDate%2Cdesc: HTTP Error 418: Unknown",
-  "kept 168 items from the previous run for: zakup, zaksk"
+  "kept 7 items from the previous run for: zaksk"
  ],
  "window_days": 400,
  "sector": "gas_turbine",
@@ -145,7 +144,7 @@
    "sector": "gas_turbine",
    "category": "svc",
    "first_seen": "2026-12-06T08:09:36+00:00",
-   "repeats": 1,
+   "repeats": 0,
    "is_new": false
   },
   {
