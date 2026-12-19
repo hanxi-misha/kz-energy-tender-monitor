@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-19T06:09:32+00:00",
+ "generated": "2026-12-19T18:13:56+00:00",
  "mode": "live",
  "sources": [
   "zakup",
@@ -15,10 +15,10 @@
   "kept 168 items from the previous run for: zakup, zaksk"
  ],
  "window_days": 400,
- "count": 454,
+ "count": 452,
  "by_sector": {
   "gas_turbine": 19,
-  "well_logging": 261,
+  "well_logging": 259,
   "storage_grid": 174
  },
  "items": [
@@ -589,7 +589,7 @@
    "category": "protect",
    "first_seen": "2026-12-12T16:18:49+00:00",
    "repeats": 1,
-   "is_new": true
+   "is_new": false
   },
   {
    "key": "tizilim:2026.ОК-47183",
@@ -11989,62 +11989,6 @@
    "sector": "storage_grid",
    "category": "metering",
    "first_seen": "2026-12-12T16:18:49+00:00",
-   "repeats": 0,
-   "is_new": false
-  },
-  {
-   "key": "tizilim:2025.ОКП-8861",
-   "source": "tizilim.gov.kz",
-   "system": "Реестр ТРУ недропользователей",
-   "title": "У/ЭТ/01/2026/039 - Геофизические исследования по контролю за разработкой месторождения в нагнетательных скважинах",
-   "org": "Филиал компании \"Buzachi Operating Ltd\" (Бузачи Оперейтинг Лтд)",
-   "date": "2025-11-14",
-   "open_date": "2025-11-14",
-   "deadline": "2025-12-01",
-   "amount_kzt": 71014920.0,
-   "method": "Открытый конкурс на понижение",
-   "status": "Завершен",
-   "ref": "2025.ОКП-8861",
-   "url": "https://tizilim.gov.kz/",
-   "score": 8,
-   "why": [
-    "геофизическ\\w* исследовани\\w*",
-    "скважин",
-    "месторожден|контрактн\\w* территори|участк",
-    "org"
-   ],
-   "link": null,
-   "sector": "well_logging",
-   "category": "cased",
-   "first_seen": "2026-12-08T04:50:47+00:00",
-   "repeats": 0,
-   "is_new": false
-  },
-  {
-   "key": "tizilim:2025.ОКП-8860",
-   "source": "tizilim.gov.kz",
-   "system": "Реестр ТРУ недропользователей",
-   "title": "У/ЭТ/01/2026/036 - Геофизические исследования по контролю за разработкой месторождения при текущем и капитальном ремонте скважин",
-   "org": "Филиал компании \"Buzachi Operating Ltd\" (Бузачи Оперейтинг Лтд)",
-   "date": "2025-11-14",
-   "open_date": "2025-11-14",
-   "deadline": "2025-12-15",
-   "amount_kzt": 102780000.0,
-   "method": "Открытый конкурс на понижение",
-   "status": "Завершен",
-   "ref": "2025.ОКП-8860",
-   "url": "https://tizilim.gov.kz/",
-   "score": 8,
-   "why": [
-    "геофизическ\\w* исследовани\\w*",
-    "скважин",
-    "месторожден|контрактн\\w* территори|участк",
-    "org"
-   ],
-   "link": null,
-   "sector": "well_logging",
-   "category": "cased",
-   "first_seen": "2026-12-08T04:50:47+00:00",
    "repeats": 0,
    "is_new": false
   }
