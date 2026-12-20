@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-20T06:15:35+00:00",
+ "generated": "2026-12-20T18:13:53+00:00",
  "mode": "live",
  "sources": [
   "zakup",
@@ -505,7 +505,7 @@
    "category": "ems",
    "first_seen": "2026-12-13T15:29:19+00:00",
    "repeats": 0,
-   "is_new": true
+   "is_new": false
   },
   {
    "key": "tizilim:2026.ОК-47340",
@@ -715,7 +715,7 @@
    "category": "metering",
    "first_seen": "2026-12-13T06:28:32+00:00",
    "repeats": 0,
-   "is_new": true
+   "is_new": false
   },
   {
    "key": "tizilim:2026.ОК-47160",
