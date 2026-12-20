@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-19T18:13:56+00:00",
+ "generated": "2026-12-20T02:13:50+00:00",
  "mode": "live",
  "sources": [
   "zakup",
@@ -12,7 +12,9 @@
  "errors": [
   "zakup: fetch failed: https://zakup.gov.kz/api/core/api/public/announcements/?limit=50&offset=0&q=%D0%9F%D0%93%D0%A3: HTTP Error 503: Service Unavailable",
   "zaksk: fetch failed: https://zakup.sk.kz/eprocsearch/api/external/4dv3rts/filter?size=100&page=0&sort=lastModifiedDate%2Cdesc: HTTP Error 418: Unknown",
-  "kept 168 items from the previous run for: zakup, zaksk"
+  "caspy: fetch failed: https://ccx.kz/corporate-procurement?offset=0&status=&trade_type=&organization_like=&start_from=&start_to=&min_total=&max_total=&sort_by=id&sort_dir=desc&limit=200&lang=ru: <urlopen error timed out>",
+  "tizilim: fetch failed: https://api.tizilim.gov.kz/api/public/tenders?per_page=50&page=1&search=%D0%BA%D0%B0%D1%80%D0%BE%D1%82%D0%B0%D0%B6: <urlopen error timed out>",
+  "kept 448 items from the previous run for: zakup, zaksk, caspy, tizilim"
  ],
  "window_days": 400,
  "sector": "well_logging",
@@ -44,9 +46,9 @@
    "link": null,
    "sector": "well_logging",
    "category": "cased",
-   "first_seen": "2026-12-08T04:50:47+00:00",
+   "first_seen": "2026-12-18T18:13:40+00:00",
    "repeats": 1,
-   "is_new": false
+   "is_new": true
   },
   {
    "key": "tizilim:2026.ОК-48057",
@@ -72,9 +74,9 @@
    "link": null,
    "sector": "well_logging",
    "category": "integrated",
-   "first_seen": "2026-12-08T04:50:47+00:00",
+   "first_seen": "2026-12-18T18:13:40+00:00",
    "repeats": 2,
-   "is_new": false
+   "is_new": true
   },
   {
    "ref": "1277827",
@@ -162,9 +164,9 @@
    "link": null,
    "sector": "well_logging",
    "category": "cased",
-   "first_seen": "2026-12-08T04:50:47+00:00",
+   "first_seen": "2026-12-15T15:44:26+00:00",
    "repeats": 2,
-   "is_new": false
+   "is_new": true
   },
   {
    "ref": "1277820",
@@ -371,9 +373,9 @@
    "link": null,
    "sector": "well_logging",
    "category": "cased",
-   "first_seen": "2026-12-08T04:50:47+00:00",
+   "first_seen": "2026-12-14T15:37:05+00:00",
    "repeats": 3,
-   "is_new": false
+   "is_new": true
   },
   {
    "key": "tizilim:2026.ОК-47340",
@@ -456,7 +458,7 @@
    "link": null,
    "sector": "well_logging",
    "category": "welltest",
-   "first_seen": "2026-12-08T04:50:47+00:00",
+   "first_seen": "2026-12-09T12:44:40+00:00",
    "repeats": 2,
    "is_new": false
   },
@@ -482,7 +484,7 @@
    "link": null,
    "sector": "well_logging",
    "category": "welltest",
-   "first_seen": "2026-12-08T04:50:47+00:00",
+   "first_seen": "2026-12-09T12:44:40+00:00",
    "repeats": 1,
    "is_new": false
   },
