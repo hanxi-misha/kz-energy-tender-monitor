@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-22T02:13:43+00:00",
+ "generated": "2026-12-22T07:30:24+00:00",
  "mode": "live",
  "sources": [
   "zakup",
@@ -10,8 +10,9 @@
   "govkz"
  ],
  "errors": [
+  "zakup: fetch failed: https://zakup.gov.kz/api/core/api/public/announcements/?limit=50&offset=0&q=%D0%9F%D0%93%D0%A3: <urlopen error timed out>",
   "zaksk: fetch failed: https://zakup.sk.kz/eprocsearch/api/external/4dv3rts/filter?size=100&page=0&sort=lastModifiedDate%2Cdesc: HTTP Error 418: Unknown",
-  "kept 7 items from the previous run for: zaksk"
+  "kept 167 items from the previous run for: zakup, zaksk"
  ],
  "window_days": 400,
  "sector": "gas_turbine",
