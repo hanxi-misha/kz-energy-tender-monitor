@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-21T18:13:51+00:00",
+ "generated": "2026-12-22T02:13:43+00:00",
  "mode": "live",
  "sources": [
   "zakup",
@@ -348,7 +348,7 @@
    "category": "ems",
    "first_seen": "2026-12-15T17:45:40+00:00",
    "repeats": 0,
-   "is_new": true
+   "is_new": false
   },
   {
    "key": "caspy:CASPY.2026.ОИ-49420",
