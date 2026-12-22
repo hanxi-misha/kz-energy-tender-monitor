@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-22T07:30:24+00:00",
+ "generated": "2026-12-22T18:13:42+00:00",
  "mode": "live",
  "sources": [
   "zakup",
@@ -10,13 +10,12 @@
   "govkz"
  ],
  "errors": [
-  "zakup: fetch failed: https://zakup.gov.kz/api/core/api/public/announcements/?limit=50&offset=0&q=%D0%9F%D0%93%D0%A3: <urlopen error timed out>",
   "zaksk: fetch failed: https://zakup.sk.kz/eprocsearch/api/external/4dv3rts/filter?size=100&page=0&sort=lastModifiedDate%2Cdesc: HTTP Error 418: Unknown",
-  "kept 167 items from the previous run for: zakup, zaksk"
+  "kept 7 items from the previous run for: zaksk"
  ],
  "window_days": 400,
  "sector": "gas_turbine",
- "count": 19,
+ "count": 25,
  "items": [
   {
    "key": "zakup:4:17946627-1",
@@ -69,32 +68,6 @@
    "category": "epc",
    "first_seen": "2026-12-06T08:09:36+00:00",
    "repeats": 0,
-   "is_new": false
-  },
-  {
-   "key": "zakup:3:1264414",
-   "source": "zakup.gov.kz",
-   "system": "Самрук-Казына",
-   "title": "Выполнение комплекса работ по проектированию и строительству газопоршневой электростанции месторождений Гран НГДУ «Жайыкмунайгаз», Актобе НГДУ «Жылыоймунайгаз», Восточный Макат НГДУ «Доссормунайгаз», Забурунье НГДУ «Жайыкмунайгаз», С. Котыртас НГДУ «Кайнармунайгаз», ЮЗК НГДУ «Жайыкмунайгаз»",
-   "org": "АО \"Эмбамунайгаз\"",
-   "date": "2026-11-09",
-   "open_date": "2026-11-11",
-   "deadline": "2026-11-24",
-   "amount_kzt": 1380000000.0,
-   "method": "Открытый тендер",
-   "status": "Рассмотрение заявок",
-   "url": "https://zakup.gov.kz/announcement/40865388",
-   "score": 11,
-   "why": [
-    "газопоршнев\\w* электростанц",
-    "электростанц",
-    "org"
-   ],
-   "link": "lead:emba_gpu",
-   "sector": "gas_turbine",
-   "category": "epc",
-   "first_seen": "2026-12-06T08:09:36+00:00",
-   "repeats": 1,
    "is_new": false
   },
   {
@@ -253,32 +226,6 @@
    "is_new": false
   },
   {
-   "key": "zakup:3:1243302",
-   "source": "zakup.gov.kz",
-   "system": "Самрук-Казына",
-   "title": "Услуги по обеспечению пожарной безопасности на производственных объектах газопоршневой электростанции",
-   "org": "АО \"Национальная компания \"КазМунайГаз\"",
-   "date": "2026-08-19",
-   "open_date": "2026-08-20",
-   "deadline": "2026-08-31",
-   "amount_kzt": 1800000.0,
-   "method": "Открытый тендер",
-   "status": "Завершено",
-   "url": "https://zakup.gov.kz/announcement/40279401",
-   "score": 6,
-   "why": [
-    "газопоршнев\\w* электростанц",
-    "электростанц",
-    "org"
-   ],
-   "link": null,
-   "sector": "gas_turbine",
-   "category": "other",
-   "first_seen": "2026-12-06T08:09:36+00:00",
-   "repeats": 0,
-   "is_new": false
-  },
-  {
    "key": "zakup:3:1243188",
    "source": "zakup.gov.kz",
    "system": "Самрук-Казына",
@@ -300,6 +247,181 @@
    "sector": "gas_turbine",
    "category": "epc",
    "first_seen": "2026-12-06T08:09:36+00:00",
+   "repeats": 0,
+   "is_new": false
+  },
+  {
+   "key": "zakup:3:1226035",
+   "source": "zakup.gov.kz",
+   "system": "Самрук-Казына",
+   "title": "Работы по ремонту газокомпрессорной установки ГК-1 и ГК-2 «ГТЭС 2x45 Каламкас»",
+   "org": "АО \"Мангистаумунайгаз\"",
+   "date": "2026-06-05",
+   "open_date": "2026-06-08",
+   "deadline": "2026-06-19",
+   "amount_kzt": 144987378.0,
+   "method": null,
+   "status": "Завершено",
+   "url": "https://zakup.gov.kz/announcement/40082574",
+   "score": 8,
+   "why": [
+    "ГТЭС",
+    "org"
+   ],
+   "link": "i:kalamkas",
+   "sector": "gas_turbine",
+   "category": "svc",
+   "first_seen": "2026-12-22T18:13:42+00:00",
+   "repeats": 0,
+   "is_new": false
+  },
+  {
+   "key": "zakup:3:1190675",
+   "source": "zakup.gov.kz",
+   "system": "Самрук-Казына",
+   "title": "\"Услуги по аренде с сервисным и техническим обслуживанием ГПЭС/ГТЭС в блочно-модульном исполнении для выработки электрической энергии для м/р \"С.Котыртас\" НГДУ «Кайнармунайгаз»\"",
+   "org": "АО \"Эмбамунайгаз\"",
+   "date": "2026-02-20",
+   "open_date": "2026-02-23",
+   "deadline": "2026-03-10",
+   "amount_kzt": 1340280000.0,
+   "method": null,
+   "status": "Завершено",
+   "url": "https://zakup.gov.kz/announcement/3914657",
+   "score": 8,
+   "why": [
+    "ГТЭС",
+    "org"
+   ],
+   "link": null,
+   "sector": "gas_turbine",
+   "category": "svc",
+   "first_seen": "2026-12-22T18:13:42+00:00",
+   "repeats": 0,
+   "is_new": false
+  },
+  {
+   "key": "zakup:3:1190664",
+   "source": "zakup.gov.kz",
+   "system": "Самрук-Казына",
+   "title": "Услуги по аренде с сервисным и техническим обслуживанием ГПЭС/ГТЭС в блочно-модульном исполнении для выработки электрической энергии для м/р \"В.Макат\" НГДУ «Доссормунайгаз»\"",
+   "org": "АО \"Эмбамунайгаз\"",
+   "date": "2026-02-20",
+   "open_date": "2026-02-23",
+   "deadline": "2026-03-06",
+   "amount_kzt": 1790018400.0,
+   "method": null,
+   "status": "Завершено",
+   "url": "https://zakup.gov.kz/announcement/3893594",
+   "score": 8,
+   "why": [
+    "ГТЭС",
+    "org"
+   ],
+   "link": null,
+   "sector": "gas_turbine",
+   "category": "svc",
+   "first_seen": "2026-12-22T18:13:42+00:00",
+   "repeats": 0,
+   "is_new": false
+  },
+  {
+   "key": "zakup:3:1190680",
+   "source": "zakup.gov.kz",
+   "system": "Самрук-Казына",
+   "title": "\"Услуги по аренде с сервисным и техническим обслуживанием ГПЭС/ГТЭС в блочно-модульном исполнении для выработки электрической энергии для м/р \"ЮЗК\" НГДУ «Жайыкмунайгаз»\"",
+   "org": "АО \"Эмбамунайгаз\"",
+   "date": "2026-02-20",
+   "open_date": "2026-02-23",
+   "deadline": "2026-03-06",
+   "amount_kzt": 4467600000.0,
+   "method": null,
+   "status": "Завершено",
+   "url": "https://zakup.gov.kz/announcement/3914656",
+   "score": 8,
+   "why": [
+    "ГТЭС",
+    "org"
+   ],
+   "link": null,
+   "sector": "gas_turbine",
+   "category": "svc",
+   "first_seen": "2026-12-22T18:13:42+00:00",
+   "repeats": 0,
+   "is_new": false
+  },
+  {
+   "key": "zakup:3:1190681",
+   "source": "zakup.gov.kz",
+   "system": "Самрук-Казына",
+   "title": "\"Услуги по аренде с сервисным и техническим обслуживанием ГПЭС/ГТЭС в блочно-модульном исполнении для выработки электрической энергии для м/р \"Актобе\" НГДУ «Жылыоймунайгаз»\"",
+   "org": "АО \"Эмбамунайгаз\"",
+   "date": "2026-02-20",
+   "open_date": "2026-02-23",
+   "deadline": "2026-03-06",
+   "amount_kzt": 1503800000.0,
+   "method": null,
+   "status": "Завершено",
+   "url": "https://zakup.gov.kz/announcement/3879541",
+   "score": 8,
+   "why": [
+    "ГТЭС",
+    "org"
+   ],
+   "link": null,
+   "sector": "gas_turbine",
+   "category": "svc",
+   "first_seen": "2026-12-22T18:13:42+00:00",
+   "repeats": 0,
+   "is_new": false
+  },
+  {
+   "key": "zakup:3:1190678",
+   "source": "zakup.gov.kz",
+   "system": "Самрук-Казына",
+   "title": "\"Услуги по аренде с сервисным и техническим обслуживанием ГПЭС/ГТЭС в блочно-модульном исполнении для выработки электрической энергии для объектов м/р \"Гран\" НГДУ «Жайыкмунайгаз»\"",
+   "org": "АО \"Эмбамунайгаз\"",
+   "date": "2026-02-20",
+   "open_date": "2026-02-23",
+   "deadline": "2026-03-10",
+   "amount_kzt": 719896666.67,
+   "method": null,
+   "status": "Завершено",
+   "url": "https://zakup.gov.kz/announcement/3907605",
+   "score": 6,
+   "why": [
+    "ГТЭС",
+    "org"
+   ],
+   "link": null,
+   "sector": "gas_turbine",
+   "category": "svc",
+   "first_seen": "2026-12-22T18:13:42+00:00",
+   "repeats": 0,
+   "is_new": false
+  },
+  {
+   "key": "zakup:3:1190677",
+   "source": "zakup.gov.kz",
+   "system": "Самрук-Казына",
+   "title": "Услуги по аренде с сервисным и техническим обслуживанием ГПЭС/ГТЭС в блочно-модульном исполнении для выработки электрической энергии для м/р \"Забурунье\" НГДУ «Жайыкмунайгаз»\"",
+   "org": "АО \"Эмбамунайгаз\"",
+   "date": "2026-02-20",
+   "open_date": "2026-02-23",
+   "deadline": "2026-03-10",
+   "amount_kzt": 824275000.0,
+   "method": null,
+   "status": "Завершено",
+   "url": "https://zakup.gov.kz/announcement/3907606",
+   "score": 6,
+   "why": [
+    "ГТЭС",
+    "org"
+   ],
+   "link": null,
+   "sector": "gas_turbine",
+   "category": "svc",
+   "first_seen": "2026-12-22T18:13:42+00:00",
    "repeats": 0,
    "is_new": false
   },
@@ -397,6 +519,30 @@
    "sector": "gas_turbine",
    "category": "auction",
    "first_seen": "2026-12-06T08:09:36+00:00",
+   "repeats": 0,
+   "is_new": false
+  },
+  {
+   "key": "zakup:3:1175403",
+   "source": "zakup.gov.kz",
+   "system": "Самрук-Казына",
+   "title": "Услуги телекоммуникационные (ГТЭС)",
+   "org": null,
+   "date": "2025-12-15",
+   "open_date": "2025-12-15",
+   "deadline": "2025-12-24",
+   "amount_kzt": 10812000.0,
+   "method": null,
+   "status": "Завершено",
+   "url": "https://zakup.gov.kz/announcement/3871166",
+   "score": 4,
+   "why": [
+    "ГТЭС"
+   ],
+   "link": null,
+   "sector": "gas_turbine",
+   "category": "other",
+   "first_seen": "2026-12-22T18:13:42+00:00",
    "repeats": 0,
    "is_new": false
   },
