@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-23T18:13:55+00:00",
+ "generated": "2026-12-24T02:14:00+00:00",
  "mode": "live",
  "sources": [
   "zakup",
@@ -14,10 +14,10 @@
   "kept 7 items from the previous run for: zaksk"
  ],
  "window_days": 400,
- "count": 480,
+ "count": 478,
  "by_sector": {
   "gas_turbine": 24,
-  "well_logging": 281,
+  "well_logging": 279,
   "storage_grid": 175
  },
  "items": [
@@ -12681,56 +12681,6 @@
    "link": null,
    "sector": "well_logging",
    "category": "openhole",
-   "first_seen": "2026-12-08T04:50:47+00:00",
-   "repeats": 0,
-   "is_new": false
-  },
-  {
-   "key": "zakup:3:1162311",
-   "source": "zakup.gov.kz",
-   "system": "Самрук-Казына",
-   "title": "Работы по перфорации новых скважин (140м)",
-   "org": null,
-   "date": "2025-11-19",
-   "open_date": "2025-11-20",
-   "deadline": "2025-12-01",
-   "amount_kzt": 190577400.0,
-   "method": null,
-   "status": "Завершено",
-   "url": "https://zakup.gov.kz/announcement/3883349",
-   "score": 5,
-   "why": [
-    "перфорац\\w*|прострелочно|\\bПВР\\b|вторичн\\w* вскрыти",
-    "скважин"
-   ],
-   "link": null,
-   "sector": "well_logging",
-   "category": "cased",
-   "first_seen": "2026-12-08T04:50:47+00:00",
-   "repeats": 0,
-   "is_new": false
-  },
-  {
-   "key": "zakup:3:1162376",
-   "source": "zakup.gov.kz",
-   "system": "Самрук-Казына",
-   "title": "Работы по доп. перфорации скважин (30м)",
-   "org": null,
-   "date": "2025-11-18",
-   "open_date": "2025-11-20",
-   "deadline": "2025-12-01",
-   "amount_kzt": 36245640.0,
-   "method": null,
-   "status": "Завершено",
-   "url": "https://zakup.gov.kz/announcement/3876331",
-   "score": 5,
-   "why": [
-    "перфорац\\w*|прострелочно|\\bПВР\\b|вторичн\\w* вскрыти",
-    "скважин"
-   ],
-   "link": null,
-   "sector": "well_logging",
-   "category": "cased",
    "first_seen": "2026-12-08T04:50:47+00:00",
    "repeats": 0,
    "is_new": false
