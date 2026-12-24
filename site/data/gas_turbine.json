@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-24T07:23:59+00:00",
+ "generated": "2026-12-24T18:13:47+00:00",
  "mode": "live",
  "sources": [
   "zakup",
@@ -15,8 +15,32 @@
  ],
  "window_days": 400,
  "sector": "gas_turbine",
- "count": 24,
+ "count": 25,
  "items": [
+  {
+   "key": "govkz:1355929",
+   "source": "gov.kz",
+   "system": "gov.kz/ontustik",
+   "title": "ГЛАВА «САМРУК-ҚАЗЫНА» ПРОВЕРИЛ ХОД СТРОИТЕЛЬСТВА ПАРОГАЗОВОЙ ЭЛЕКТРОСТАНЦИИ В ТУРКЕСТАНСКОЙ ОБЛАСТИ",
+   "org": "ontustik",
+   "date": "2026-12-24",
+   "deadline": null,
+   "amount_kzt": null,
+   "method": null,
+   "status": null,
+   "url": "https://www.gov.kz/org/ontustik/press/news/details/1355929?lang=ru",
+   "score": 5,
+   "why": [
+    "парогазов",
+    "электростанц"
+   ],
+   "link": null,
+   "sector": "gas_turbine",
+   "category": "epc",
+   "first_seen": "2026-12-24T18:13:47+00:00",
+   "repeats": 0,
+   "is_new": true
+  },
   {
    "key": "zakup:4:17946627-1",
    "source": "zakup.gov.kz",
