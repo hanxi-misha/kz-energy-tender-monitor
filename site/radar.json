@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-25T02:13:56+00:00",
+ "generated": "2026-12-25T07:38:54+00:00",
  "mode": "live",
  "sources": [
   "zakup",
@@ -17,10 +17,35 @@
  "count": 482,
  "by_sector": {
   "gas_turbine": 25,
-  "well_logging": 282,
-  "storage_grid": 175
+  "well_logging": 281,
+  "storage_grid": 176
  },
  "items": [
+  {
+   "key": "tizilim:2026.ОК-49046",
+   "source": "tizilim.gov.kz",
+   "system": "Реестр ТРУ недропользователей",
+   "title": "Восстановление работоспособности существующей системы АСКУЭ",
+   "org": "Товарищество с ограниченной ответственностью \"KAZ Minerals Aktogay\" (КАЗ Минералз Актогай)",
+   "date": "2026-12-25",
+   "open_date": "2026-12-25",
+   "deadline": "2027-01-13",
+   "amount_kzt": 27570000.0,
+   "method": "Открытый конкурс",
+   "status": "Опубликован",
+   "ref": "2026.ОК-49046",
+   "url": "https://tizilim.gov.kz/",
+   "score": 5,
+   "why": [
+    "АСКУЭ|АИИС ?КУЭ|АСТУЭ|интеллектуальн\\w* (систем\\w* )?учет|прибор\\w* (коммерческ\\w* )?учета? электр|счетчик\\w* (электрическ|электроэнерг|активн|э/?э)|электросчетчик|учет\\w* электр\\w*энерги|smart meter"
+   ],
+   "link": null,
+   "sector": "storage_grid",
+   "category": "metering",
+   "first_seen": "2026-12-25T07:38:54+00:00",
+   "repeats": 0,
+   "is_new": true
+  },
   {
    "key": "tizilim:2026.ОК-48948",
    "source": "tizilim.gov.kz",
@@ -962,7 +987,7 @@
    "deadline": "2026-12-25",
    "amount_kzt": 50000000.0,
    "method": "Открытый конкурс",
-   "status": "Опубликовано (прием заявок)",
+   "status": "Рассмотрение заявок",
    "url": "https://zakup.gov.kz/announcement/41346469",
    "score": 7,
    "why": [
@@ -987,7 +1012,7 @@
    "deadline": "2026-12-25",
    "amount_kzt": 20000000.0,
    "method": "Открытый конкурс",
-   "status": "Опубликован",
+   "status": "Рассмотрение заявок",
    "ref": "2026.ОК-47183",
    "url": "https://tizilim.gov.kz/",
    "score": 5,
@@ -1012,7 +1037,7 @@
    "deadline": "2026-12-25",
    "amount_kzt": 10145000.0,
    "method": "Открытый конкурс",
-   "status": "Опубликован",
+   "status": "Рассмотрение заявок",
    "ref": "2026.ОК-47178",
    "url": "https://tizilim.gov.kz/",
    "score": 5,
@@ -1037,7 +1062,7 @@
    "deadline": "2026-12-25",
    "amount_kzt": 65225700.0,
    "method": "Открытый конкурс",
-   "status": "Опубликован",
+   "status": "Рассмотрение заявок",
    "ref": "2026.ОК-47263",
    "url": "https://tizilim.gov.kz/",
    "score": 7,
@@ -1823,7 +1848,7 @@
    "deadline": "2026-12-25",
    "amount_kzt": 472861410.0,
    "method": "Открытый конкурс на понижение",
-   "status": "Опубликован",
+   "status": "Рассмотрение заявок",
    "ref": "2026.ОКП-45659",
    "url": "https://tizilim.gov.kz/",
    "score": 8,
@@ -2049,7 +2074,7 @@
    "sector": "storage_grid",
    "category": "res",
    "first_seen": "2026-12-13T06:28:32+00:00",
-   "repeats": 4,
+   "repeats": 3,
    "is_new": false
   },
   {
@@ -12763,34 +12788,6 @@
    "sector": "storage_grid",
    "category": "metering",
    "first_seen": "2026-12-12T18:46:57+00:00",
-   "repeats": 0,
-   "is_new": false
-  },
-  {
-   "key": "tizilim:2025.ОКП-9184",
-   "source": "tizilim.gov.kz",
-   "system": "Реестр ТРУ недропользователей",
-   "title": "Услуги по комплексу геофизических исследований (нефтяных и нагнетательных) скважин месторождения «Айранколь»",
-   "org": "Акционерное общество \"Каспий нефть\"",
-   "date": "2025-11-20",
-   "open_date": "2025-11-20",
-   "deadline": "2025-12-05",
-   "amount_kzt": 56634678.11,
-   "method": "Открытый конкурс на понижение",
-   "status": "Завершен",
-   "ref": "2025.ОКП-9184",
-   "url": "https://tizilim.gov.kz/",
-   "score": 8,
-   "why": [
-    "геофизическ\\w* исследовани\\w*",
-    "скважин",
-    "месторожден|контрактн\\w* территори|участк",
-    "org"
-   ],
-   "link": null,
-   "sector": "well_logging",
-   "category": "openhole",
-   "first_seen": "2026-12-08T04:50:47+00:00",
    "repeats": 0,
    "is_new": false
   }
