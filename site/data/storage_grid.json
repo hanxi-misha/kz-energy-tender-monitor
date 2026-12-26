@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-25T18:14:00+00:00",
+ "generated": "2026-12-26T02:13:41+00:00",
  "mode": "live",
  "sources": [
   "zakup",
@@ -4220,7 +4220,7 @@
    "sector": "storage_grid",
    "category": "metering",
    "first_seen": "2026-12-12T18:46:57+00:00",
-   "repeats": 1,
+   "repeats": 0,
    "is_new": false
   },
   {
