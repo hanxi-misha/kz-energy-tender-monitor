@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-26T07:14:30+00:00",
+ "generated": "2026-12-26T18:13:49+00:00",
  "mode": "live",
  "sources": [
   "zakup",
@@ -10,13 +10,12 @@
   "govkz"
  ],
  "errors": [
-  "zakup: fetch failed: https://zakup.gov.kz/api/core/api/public/announcements/?limit=50&offset=0&q=%D0%9F%D0%93%D0%A3: HTTP Error 503: Service Unavailable",
   "zaksk: fetch failed: https://zakup.sk.kz/eprocsearch/api/external/4dv3rts/filter?size=100&page=0&sort=lastModifiedDate%2Cdesc: HTTP Error 418: Unknown",
-  "kept 190 items from the previous run for: zakup, zaksk"
+  "kept 7 items from the previous run for: zaksk"
  ],
  "window_days": 400,
  "sector": "well_logging",
- "count": 281,
+ "count": 280,
  "items": [
   {
    "key": "tizilim:2026.ОК-49095",
@@ -2252,6 +2251,32 @@
    "is_new": false
   },
   {
+   "key": "zakup:3:1262168",
+   "source": "zakup.gov.kz",
+   "system": "Самрук-Казына",
+   "title": "Услуги исследований скважин/месторождений",
+   "org": "ТОО \"КАЗАХТУРКМУНАЙ\"",
+   "date": "2026-10-21",
+   "open_date": "2026-10-22",
+   "deadline": "2026-11-02",
+   "amount_kzt": 594380496.0,
+   "method": "Открытый тендер на понижение",
+   "status": "Завершено",
+   "url": "https://zakup.gov.kz/announcement/40796726",
+   "score": 7,
+   "why": [
+    "гидродинамическ\\w* исследовани|\\bГДИС\\b|исследовани\\w* скважин",
+    "скважин",
+    "месторожден|контрактн\\w* территори|участк"
+   ],
+   "link": null,
+   "sector": "well_logging",
+   "category": "openhole",
+   "first_seen": "2026-12-08T04:50:47+00:00",
+   "repeats": 0,
+   "is_new": false
+  },
+  {
    "key": "tizilim:2026.ОК-41780",
    "source": "tizilim.gov.kz",
    "system": "Реестр ТРУ недропользователей",
@@ -2274,32 +2299,6 @@
    "link": null,
    "sector": "well_logging",
    "category": "mudlog",
-   "first_seen": "2026-12-08T04:50:47+00:00",
-   "repeats": 0,
-   "is_new": false
-  },
-  {
-   "key": "zakup:3:1262168",
-   "source": "zakup.gov.kz",
-   "system": "Самрук-Казына",
-   "title": "Услуги исследований скважин/месторождений",
-   "org": "ТОО \"КАЗАХТУРКМУНАЙ\"",
-   "date": "2026-10-21",
-   "open_date": "2026-10-22",
-   "deadline": "2026-11-02",
-   "amount_kzt": 594380496.0,
-   "method": "Открытый тендер на понижение",
-   "status": "Завершено",
-   "url": "https://zakup.gov.kz/announcement/40796726",
-   "score": 7,
-   "why": [
-    "гидродинамическ\\w* исследовани|\\bГДИС\\b|исследовани\\w* скважин",
-    "скважин",
-    "месторожден|контрактн\\w* территори|участк"
-   ],
-   "link": null,
-   "sector": "well_logging",
-   "category": "openhole",
    "first_seen": "2026-12-08T04:50:47+00:00",
    "repeats": 0,
    "is_new": false
@@ -3968,6 +3967,31 @@
    "is_new": false
   },
   {
+   "key": "zakup:3:1226684",
+   "source": "zakup.gov.kz",
+   "system": "Самрук-Казына",
+   "title": "Услуги по проведению кросс-дипольного акустического каротажа",
+   "org": "Акционерное общество \"Каражанбасмунай\"",
+   "date": "2026-06-15",
+   "open_date": "2026-06-16",
+   "deadline": "2026-06-29",
+   "amount_kzt": 25000000.0,
+   "method": null,
+   "status": "Завершено",
+   "url": "https://zakup.gov.kz/announcement/40083152",
+   "score": 7,
+   "why": [
+    "каротаж",
+    "org"
+   ],
+   "link": null,
+   "sector": "well_logging",
+   "category": "openhole",
+   "first_seen": "2026-12-08T04:50:47+00:00",
+   "repeats": 1,
+   "is_new": false
+  },
+  {
    "key": "tizilim:2026.ОИ-29901",
    "source": "tizilim.gov.kz",
    "system": "Реестр ТРУ недропользователей",
@@ -3995,28 +4019,30 @@
    "is_new": false
   },
   {
-   "key": "zakup:3:1226684",
+   "key": "zakup:3:1224678",
    "source": "zakup.gov.kz",
    "system": "Самрук-Казына",
-   "title": "Услуги по проведению кросс-дипольного акустического каротажа",
-   "org": "Акционерное общество \"Каражанбасмунай\"",
-   "date": "2026-06-15",
-   "open_date": "2026-06-16",
-   "deadline": "2026-06-29",
-   "amount_kzt": 25000000.0,
+   "title": "Услуги по исследованию скважин на месторождении ПУ \"КМГ\"/ ПУ \"ЖМГ\"",
+   "org": "АО \"Мангистаумунайгаз\"",
+   "date": "2026-06-11",
+   "open_date": "2026-06-12",
+   "deadline": "2026-06-24",
+   "amount_kzt": 529123910.0,
    "method": null,
    "status": "Завершено",
-   "url": "https://zakup.gov.kz/announcement/40083152",
-   "score": 7,
+   "url": "https://zakup.gov.kz/announcement/40081447",
+   "score": 9,
    "why": [
-    "каротаж",
+    "гидродинамическ\\w* исследовани|\\bГДИС\\b|исследовани\\w* скважин",
+    "скважин",
+    "месторожден|контрактн\\w* территори|участк",
     "org"
    ],
    "link": null,
    "sector": "well_logging",
    "category": "openhole",
-   "first_seen": "2026-12-08T04:50:47+00:00",
-   "repeats": 1,
+   "first_seen": "2026-12-22T18:13:42+00:00",
+   "repeats": 0,
    "is_new": false
   },
   {
@@ -4044,33 +4070,6 @@
    "sector": "well_logging",
    "category": "welltest",
    "first_seen": "2026-12-08T04:50:47+00:00",
-   "repeats": 0,
-   "is_new": false
-  },
-  {
-   "key": "zakup:3:1224678",
-   "source": "zakup.gov.kz",
-   "system": "Самрук-Казына",
-   "title": "Услуги по исследованию скважин на месторождении ПУ \"КМГ\"/ ПУ \"ЖМГ\"",
-   "org": "АО \"Мангистаумунайгаз\"",
-   "date": "2026-06-11",
-   "open_date": "2026-06-12",
-   "deadline": "2026-06-24",
-   "amount_kzt": 529123910.0,
-   "method": null,
-   "status": "Завершено",
-   "url": "https://zakup.gov.kz/announcement/40081447",
-   "score": 9,
-   "why": [
-    "гидродинамическ\\w* исследовани|\\bГДИС\\b|исследовани\\w* скважин",
-    "скважин",
-    "месторожден|контрактн\\w* территори|участк",
-    "org"
-   ],
-   "link": null,
-   "sector": "well_logging",
-   "category": "openhole",
-   "first_seen": "2026-12-22T18:13:42+00:00",
    "repeats": 0,
    "is_new": false
   },
@@ -6136,33 +6135,6 @@
    "is_new": false
   },
   {
-   "key": "tizilim:2026.ОК-15878",
-   "source": "tizilim.gov.kz",
-   "system": "Реестр ТРУ недропользователей",
-   "title": "Выполнение комплексных промыслово-геофизических исследований, на месторождении Коныс Северо–Западный ТОО «ГАЛАЗ и Компания»",
-   "org": "Товарищество с ограниченной ответственностью \"Галаз и Компания\"",
-   "date": "2026-02-05",
-   "open_date": "2026-02-05",
-   "deadline": "2026-02-19",
-   "amount_kzt": 8700000.0,
-   "method": "Открытый конкурс",
-   "status": "Завершен",
-   "ref": "2026.ОК-15878",
-   "url": "https://tizilim.gov.kz/",
-   "score": 9,
-   "why": [
-    "геофизическ\\w* исследовани\\w*",
-    "промыслово-?\\s?геофизическ|промыслов\\w* геофизическ|\\bПГИС?\\b",
-    "месторожден|контрактн\\w* территори|участк"
-   ],
-   "link": null,
-   "sector": "well_logging",
-   "category": "integrated",
-   "first_seen": "2026-12-08T04:50:47+00:00",
-   "repeats": 0,
-   "is_new": false
-  },
-  {
    "key": "zakup:3:1187286",
    "source": "zakup.gov.kz",
    "system": "Самрук-Казына",
@@ -6185,6 +6157,33 @@
    "link": null,
    "sector": "well_logging",
    "category": "openhole",
+   "first_seen": "2026-12-08T04:50:47+00:00",
+   "repeats": 0,
+   "is_new": false
+  },
+  {
+   "key": "tizilim:2026.ОК-15878",
+   "source": "tizilim.gov.kz",
+   "system": "Реестр ТРУ недропользователей",
+   "title": "Выполнение комплексных промыслово-геофизических исследований, на месторождении Коныс Северо–Западный ТОО «ГАЛАЗ и Компания»",
+   "org": "Товарищество с ограниченной ответственностью \"Галаз и Компания\"",
+   "date": "2026-02-05",
+   "open_date": "2026-02-05",
+   "deadline": "2026-02-19",
+   "amount_kzt": 8700000.0,
+   "method": "Открытый конкурс",
+   "status": "Завершен",
+   "ref": "2026.ОК-15878",
+   "url": "https://tizilim.gov.kz/",
+   "score": 9,
+   "why": [
+    "геофизическ\\w* исследовани\\w*",
+    "промыслово-?\\s?геофизическ|промыслов\\w* геофизическ|\\bПГИС?\\b",
+    "месторожден|контрактн\\w* территори|участк"
+   ],
+   "link": null,
+   "sector": "well_logging",
+   "category": "integrated",
    "first_seen": "2026-12-08T04:50:47+00:00",
    "repeats": 0,
    "is_new": false
@@ -7727,33 +7726,6 @@
    "sector": "well_logging",
    "category": "cased",
    "first_seen": "2026-12-08T04:50:47+00:00",
-   "repeats": 0,
-   "is_new": false
-  },
-  {
-   "key": "zakup:3:1165960",
-   "source": "zakup.gov.kz",
-   "system": "Самрук-Казына",
-   "title": "Услуги по трассерным исследованиям скважин на месторождении ПУ \"Каламкасмунайгаз\", Услуги по трассерным исследованиям скважин на месторождениях ПУ \"Жетыбаймунайгаз\", Услуги по исследованию скважин на месторождении ПУ \"КМГ\", Услуги по исследованию скважин на месторождениях ПУ \"ЖМГ\"",
-   "org": "АО \"Мангистаумунайгаз\"",
-   "date": "2025-11-21",
-   "open_date": "2025-11-24",
-   "deadline": "2025-12-05",
-   "amount_kzt": 584542366.0,
-   "method": null,
-   "status": "Завершено",
-   "url": "https://zakup.gov.kz/announcement/3891509",
-   "score": 9,
-   "why": [
-    "гидродинамическ\\w* исследовани|\\bГДИС\\b|исследовани\\w* скважин",
-    "скважин",
-    "месторожден|контрактн\\w* территори|участк",
-    "org"
-   ],
-   "link": null,
-   "sector": "well_logging",
-   "category": "openhole",
-   "first_seen": "2026-12-22T18:13:42+00:00",
    "repeats": 0,
    "is_new": false
   }
