@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-28T08:03:27+00:00",
+ "generated": "2026-12-28T18:13:45+00:00",
  "mode": "live",
  "sources": [
   "zakup",
@@ -15,8 +15,34 @@
  ],
  "window_days": 400,
  "sector": "storage_grid",
- "count": 175,
+ "count": 176,
  "items": [
+  {
+   "key": "tizilim:2026.ОКП-48426",
+   "source": "tizilim.gov.kz",
+   "system": "Реестр ТРУ недропользователей",
+   "title": "У/ЭТ/01/2027/087 (П) - Услуги сервисного технического обслуживания SCADA-энергосистемы PLANTCRUISE на месторождении «Северные Бузачи»",
+   "org": "Филиал компании \"Buzachi Operating Ltd\" (Бузачи Оперейтинг Лтд)",
+   "date": "2026-12-28",
+   "open_date": "2026-12-28",
+   "deadline": "2027-01-15",
+   "amount_kzt": 51459400.0,
+   "method": "Открытый конкурс на понижение",
+   "status": "Опубликован",
+   "ref": "2026.ОКП-48426",
+   "url": "https://tizilim.gov.kz/",
+   "score": 7,
+   "why": [
+    "подстанц|\\bПС\\b|\\d+ ?кВ\\b|электросет|электрическ\\w* сет|энергосистем|ВИЭ|ветров|солнечн",
+    "\\bSCADA\\b|\\bEMS\\b|\\bАСДУ\\b|\\bОИК\\b|оперативно-информационн|диспетчерск\\w* (управлен|центр|пункт|щит)|\\bСДТУ\\b|диспетчерск\\w*(-| и )технологическ\\w* управлен"
+   ],
+   "link": null,
+   "sector": "storage_grid",
+   "category": "ems",
+   "first_seen": "2026-12-28T18:13:45+00:00",
+   "repeats": 0,
+   "is_new": true
+  },
   {
    "key": "tizilim:2026.ОК-49046",
    "source": "tizilim.gov.kz",
@@ -358,7 +384,7 @@
    "deadline": "2026-12-23",
    "amount_kzt": 7103828.4,
    "method": "Открытый конкурс на понижение",
-   "status": "Рассмотрение заявок",
+   "status": "Ожидает подписания",
    "ref": "2026.ОКП-46988",
    "url": "https://tizilim.gov.kz/",
    "score": 5,
@@ -704,7 +730,7 @@
    "sector": "storage_grid",
    "category": "protect",
    "first_seen": "2026-12-13T15:29:19+00:00",
-   "repeats": 1,
+   "repeats": 0,
    "is_new": false
   },
   {
