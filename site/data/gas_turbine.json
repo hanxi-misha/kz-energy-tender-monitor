@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-29T08:18:08+00:00",
+ "generated": "2026-12-29T18:13:44+00:00",
  "mode": "live",
  "sources": [
   "zakup",
@@ -10,38 +10,13 @@
   "govkz"
  ],
  "errors": [
-  "zakup: fetch failed: https://zakup.gov.kz/api/core/api/public/announcements/?limit=50&offset=0&q=%D0%9F%D0%93%D0%A3: <urlopen error timed out>",
   "zaksk: fetch failed: https://zakup.sk.kz/eprocsearch/api/external/4dv3rts/filter?size=100&page=0&sort=lastModifiedDate%2Cdesc: HTTP Error 418: Unknown",
-  "kept 188 items from the previous run for: zakup, zaksk"
+  "kept 7 items from the previous run for: zaksk"
  ],
  "window_days": 400,
  "sector": "gas_turbine",
- "count": 25,
+ "count": 24,
  "items": [
-  {
-   "key": "govkz:1355929",
-   "source": "gov.kz",
-   "system": "gov.kz/ontustik",
-   "title": "ГЛАВА «САМРУК-ҚАЗЫНА» ПРОВЕРИЛ ХОД СТРОИТЕЛЬСТВА ПАРОГАЗОВОЙ ЭЛЕКТРОСТАНЦИИ В ТУРКЕСТАНСКОЙ ОБЛАСТИ",
-   "org": "ontustik",
-   "date": "2026-12-24",
-   "deadline": null,
-   "amount_kzt": null,
-   "method": null,
-   "status": null,
-   "url": "https://www.gov.kz/org/ontustik/press/news/details/1355929?lang=ru",
-   "score": 5,
-   "why": [
-    "парогазов",
-    "электростанц"
-   ],
-   "link": null,
-   "sector": "gas_turbine",
-   "category": "epc",
-   "first_seen": "2026-12-24T18:13:47+00:00",
-   "repeats": 0,
-   "is_new": true
-  },
   {
    "key": "zakup:4:17946627-1",
    "source": "zakup.gov.kz",
