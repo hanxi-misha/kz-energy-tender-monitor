@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-30T07:53:31+00:00",
+ "generated": "2026-12-30T23:00:44+00:00",
  "mode": "live",
  "sources": [
   "zakup",
@@ -15,8 +15,36 @@
  ],
  "window_days": 400,
  "sector": "well_logging",
- "count": 280,
+ "count": 281,
  "items": [
+  {
+   "key": "tizilim:2026.ОК-49595",
+   "source": "tizilim.gov.kz",
+   "system": "Реестр ТРУ недропользователей",
+   "title": "Проведение ГИС исследований в колонне и перфорационных работ с установкой сопутствующего оборудования в скважинах на месторождении Комсомольское",
+   "org": "ТОО \"КОМ-МУНАЙ\"",
+   "date": "2026-12-30",
+   "open_date": "2026-12-30",
+   "deadline": "2027-02-01",
+   "amount_kzt": 191222050.0,
+   "method": "Открытый конкурс",
+   "status": "Опубликован",
+   "ref": "2026.ОК-49595",
+   "url": "https://tizilim.gov.kz/",
+   "score": 9,
+   "why": [
+    "\\bГИС\\b",
+    "перфорац\\w*|прострелочно|\\bПВР\\b|вторичн\\w* вскрыти",
+    "скважин",
+    "месторожден|контрактн\\w* территори|участк"
+   ],
+   "link": null,
+   "sector": "well_logging",
+   "category": "integrated",
+   "first_seen": "2026-12-30T23:00:44+00:00",
+   "repeats": 0,
+   "is_new": true
+  },
   {
    "key": "tizilim:2026.ОКП-49239",
    "source": "tizilim.gov.kz",
@@ -350,7 +378,7 @@
    "category": "cased",
    "first_seen": "2026-12-23T18:13:55+00:00",
    "repeats": 0,
-   "is_new": true
+   "is_new": false
   },
   {
    "key": "tizilim:2026.ОК-48619",
@@ -377,7 +405,7 @@
    "category": "cased",
    "first_seen": "2026-12-23T18:13:55+00:00",
    "repeats": 0,
-   "is_new": true
+   "is_new": false
   },
   {
    "key": "tizilim:2026.ОК-48585",
@@ -404,7 +432,7 @@
    "category": "cased",
    "first_seen": "2026-12-23T18:13:55+00:00",
    "repeats": 0,
-   "is_new": true
+   "is_new": false
   },
   {
    "key": "tizilim:2026.ОК-48399",
@@ -1246,7 +1274,7 @@
    "deadline": "2026-12-24",
    "amount_kzt": 110865610.53,
    "method": "Открытый конкурс на понижение",
-   "status": "Опубликовано торги",
+   "status": "Завершен",
    "ref": "2026.ОКП-45497",
    "url": "https://tizilim.gov.kz/",
    "score": 8,
@@ -1273,7 +1301,7 @@
    "deadline": "2026-12-24",
    "amount_kzt": 161762122.67,
    "method": "Открытый конкурс на понижение",
-   "status": "Опубликовано торги",
+   "status": "Завершен",
    "ref": "2026.ОКП-45518",
    "url": "https://tizilim.gov.kz/",
    "score": 7,

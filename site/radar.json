@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-30T07:53:31+00:00",
+ "generated": "2026-12-30T23:00:44+00:00",
  "mode": "live",
  "sources": [
   "zakup",
@@ -14,13 +14,67 @@
   "kept 7 items from the previous run for: zaksk"
  ],
  "window_days": 400,
- "count": 481,
+ "count": 482,
  "by_sector": {
   "gas_turbine": 24,
-  "well_logging": 280,
+  "well_logging": 281,
   "storage_grid": 177
  },
  "items": [
+  {
+   "key": "tizilim:2026.ОК-49595",
+   "source": "tizilim.gov.kz",
+   "system": "Реестр ТРУ недропользователей",
+   "title": "Проведение ГИС исследований в колонне и перфорационных работ с установкой сопутствующего оборудования в скважинах на месторождении Комсомольское",
+   "org": "ТОО \"КОМ-МУНАЙ\"",
+   "date": "2026-12-30",
+   "open_date": "2026-12-30",
+   "deadline": "2027-02-01",
+   "amount_kzt": 191222050.0,
+   "method": "Открытый конкурс",
+   "status": "Опубликован",
+   "ref": "2026.ОК-49595",
+   "url": "https://tizilim.gov.kz/",
+   "score": 9,
+   "why": [
+    "\\bГИС\\b",
+    "перфорац\\w*|прострелочно|\\bПВР\\b|вторичн\\w* вскрыти",
+    "скважин",
+    "месторожден|контрактн\\w* территори|участк"
+   ],
+   "link": null,
+   "sector": "well_logging",
+   "category": "integrated",
+   "first_seen": "2026-12-30T23:00:44+00:00",
+   "repeats": 0,
+   "is_new": true
+  },
+  {
+   "key": "caspy:CASPY.2026.ЗЦП-51459",
+   "source": "ccx.kz",
+   "system": "Caspy Tender",
+   "title": "Техническое обслуживание АСКУЭ",
+   "org": "ТОО Кентау Жылу",
+   "date": "2026-12-30",
+   "open_date": "2026-12-30",
+   "deadline": "2027-01-17",
+   "amount_kzt": 1002425.0,
+   "method": "Запрос ценовых предложений",
+   "status": "Опубликован",
+   "ref": "CASPY.2026.ЗЦП-51459",
+   "url": "https://ccx.kz/corporate-procurement?organization_like=%D0%A2%D0%9E%D0%9E+%D0%9A%D0%B5%D0%BD%D1%82%D0%B0%D1%83+%D0%96%D1%8B%D0%BB%D1%83&sort_by=id&sort_dir=desc&limit=50&lang=ru",
+   "score": 7,
+   "why": [
+    "АСКУЭ|АИИС ?КУЭ|АСТУЭ|интеллектуальн\\w* (систем\\w* )?учет|прибор\\w* (коммерческ\\w* )?учета? электр|счетчик\\w* (электрическ|электроэнерг|активн|э/?э)|электросчетчик|учет\\w* электр\\w*энерги|smart meter",
+    "org"
+   ],
+   "link": null,
+   "sector": "storage_grid",
+   "category": "metering",
+   "first_seen": "2026-12-30T23:00:44+00:00",
+   "repeats": 0,
+   "is_new": true
+  },
   {
    "key": "caspy:CASPY.2026.ОИ-51370",
    "source": "ccx.kz",
@@ -455,7 +509,7 @@
    "category": "cased",
    "first_seen": "2026-12-23T18:13:55+00:00",
    "repeats": 0,
-   "is_new": true
+   "is_new": false
   },
   {
    "key": "tizilim:2026.ОК-48619",
@@ -482,7 +536,7 @@
    "category": "cased",
    "first_seen": "2026-12-23T18:13:55+00:00",
    "repeats": 0,
-   "is_new": true
+   "is_new": false
   },
   {
    "key": "tizilim:2026.ОК-48585",
@@ -509,7 +563,7 @@
    "category": "cased",
    "first_seen": "2026-12-23T18:13:55+00:00",
    "repeats": 0,
-   "is_new": true
+   "is_new": false
   },
   {
    "key": "tizilim:2026.ОК-48399",
@@ -2039,7 +2093,7 @@
    "deadline": "2026-12-24",
    "amount_kzt": 110865610.53,
    "method": "Открытый конкурс на понижение",
-   "status": "Опубликовано торги",
+   "status": "Завершен",
    "ref": "2026.ОКП-45497",
    "url": "https://tizilim.gov.kz/",
    "score": 8,
@@ -2066,7 +2120,7 @@
    "deadline": "2026-12-24",
    "amount_kzt": 161762122.67,
    "method": "Открытый конкурс на понижение",
-   "status": "Опубликовано торги",
+   "status": "Завершен",
    "ref": "2026.ОКП-45518",
    "url": "https://tizilim.gov.kz/",
    "score": 7,
@@ -12609,7 +12663,7 @@
    "sector": "storage_grid",
    "category": "protect",
    "first_seen": "2026-12-12T16:18:49+00:00",
-   "repeats": 1,
+   "repeats": 0,
    "is_new": false
   },
   {
@@ -12737,31 +12791,6 @@
    "sector": "well_logging",
    "category": "welltest",
    "first_seen": "2026-12-08T04:50:47+00:00",
-   "repeats": 0,
-   "is_new": false
-  },
-  {
-   "key": "tizilim:2025.ОК-9608",
-   "source": "tizilim.gov.kz",
-   "system": "Реестр ТРУ недропользователей",
-   "title": "Сервисное обслуживание электросилового оборудования, электронных устройств электрооборудований и оборудований РЗиА",
-   "org": "Товарищество с ограниченной ответственностью \"Тарбагатай Мунай\"",
-   "date": "2025-11-25",
-   "open_date": "2025-11-25",
-   "deadline": "2025-12-25",
-   "amount_kzt": 255553107.0,
-   "method": "Открытый конкурс",
-   "status": "Завершен",
-   "ref": "2025.ОК-9608",
-   "url": "https://tizilim.gov.kz/",
-   "score": 5,
-   "why": [
-    "\\bРЗА\\b|\\bРЗиА\\b|релейн\\w* защит|противоаварийн|\\bАЧР\\b|\\bССПИ\\b|телемехани|\\bВЧ[ -]?(связ|канал)|высокочастотн\\w* (связ|канал)"
-   ],
-   "link": null,
-   "sector": "storage_grid",
-   "category": "protect",
-   "first_seen": "2026-12-12T18:46:57+00:00",
    "repeats": 0,
    "is_new": false
   }
