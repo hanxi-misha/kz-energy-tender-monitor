@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-31T07:56:10+00:00",
+ "generated": "2026-12-31T18:14:07+00:00",
  "mode": "live",
  "sources": [
   "zakup",
@@ -309,7 +309,7 @@
    "deadline": "2026-12-25",
    "amount_kzt": 50000000.0,
    "method": "Открытый конкурс",
-   "status": "Рассмотрение заявок",
+   "status": "Завершено",
    "url": "https://zakup.gov.kz/announcement/41346469",
    "score": 7,
    "why": [
