@@ -1,5 +1,5 @@
 {
- "generated": "2027-01-01T08:12:19+00:00",
+ "generated": "2027-01-01T18:13:45+00:00",
  "mode": "live",
  "sources": [
   "zakup",
@@ -15,7 +15,7 @@
  ],
  "window_days": 400,
  "sector": "well_logging",
- "count": 281,
+ "count": 280,
  "items": [
   {
    "key": "tizilim:2026.ОК-49635",
@@ -7728,33 +7728,6 @@
    "link": null,
    "sector": "well_logging",
    "category": "mudlog",
-   "first_seen": "2026-12-08T04:50:47+00:00",
-   "repeats": 0,
-   "is_new": false
-  },
-  {
-   "key": "tizilim:2025.ОИ-9849",
-   "source": "tizilim.gov.kz",
-   "system": "Реестр ТРУ недропользователей",
-   "title": "Проведение перфорационных работ с установкой сопутствующего оборудования в скважинах на месторождении Комсомольское",
-   "org": "ТОО \"КОМ-МУНАЙ\"",
-   "date": "2025-11-27",
-   "open_date": "2025-11-27",
-   "deadline": "2025-11-27",
-   "amount_kzt": 147155000.0,
-   "method": "Из одного источника",
-   "status": "Завершен",
-   "ref": "2025.ОИ-9849",
-   "url": "https://tizilim.gov.kz/",
-   "score": 6,
-   "why": [
-    "перфорац\\w*|прострелочно|\\bПВР\\b|вторичн\\w* вскрыти",
-    "скважин",
-    "месторожден|контрактн\\w* территори|участк"
-   ],
-   "link": null,
-   "sector": "well_logging",
-   "category": "cased",
    "first_seen": "2026-12-08T04:50:47+00:00",
    "repeats": 0,
    "is_new": false

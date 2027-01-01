@@ -1,5 +1,5 @@
 {
- "generated": "2027-01-01T08:12:19+00:00",
+ "generated": "2027-01-01T18:13:45+00:00",
  "mode": "live",
  "sources": [
   "zakup",
@@ -14,11 +14,11 @@
   "kept 7 items from the previous run for: zaksk"
  ],
  "window_days": 400,
- "count": 479,
+ "count": 477,
  "by_sector": {
   "gas_turbine": 23,
-  "well_logging": 281,
-  "storage_grid": 175
+  "well_logging": 280,
+  "storage_grid": 174
  },
  "items": [
   {
@@ -12667,58 +12667,6 @@
    "sector": "storage_grid",
    "category": "ems",
    "first_seen": "2026-12-12T18:46:57+00:00",
-   "repeats": 0,
-   "is_new": false
-  },
-  {
-   "key": "zakup:1:15765003-1",
-   "source": "zakup.gov.kz",
-   "system": "ЭГЗ (госзакупки)",
-   "title": "Комплекс испытательный для автоматизированной проверки и наладки устройств релейной защиты",
-   "org": "ГКП ПХО \"Лисаковскгоркоммунэнерго\" акимата города Лисаковска",
-   "date": "2025-11-27",
-   "open_date": "2025-11-27",
-   "deadline": "2025-12-01",
-   "amount_kzt": 3300000.0,
-   "method": "Из одного источника по несостоявшимся закупкам",
-   "status": "Завершено",
-   "url": "https://zakup.gov.kz/announcement/9750522",
-   "score": 7,
-   "why": [
-    "\\bРЗА\\b|\\bРЗиА\\b|релейн\\w* защит|противоаварийн|\\bАЧР\\b|\\bССПИ\\b|телемехани|\\bВЧ[ -]?(связ|канал)|высокочастотн\\w* (связ|канал)",
-    "org"
-   ],
-   "link": null,
-   "sector": "storage_grid",
-   "category": "protect",
-   "first_seen": "2026-12-12T16:18:49+00:00",
-   "repeats": 0,
-   "is_new": false
-  },
-  {
-   "key": "tizilim:2025.ОИ-9849",
-   "source": "tizilim.gov.kz",
-   "system": "Реестр ТРУ недропользователей",
-   "title": "Проведение перфорационных работ с установкой сопутствующего оборудования в скважинах на месторождении Комсомольское",
-   "org": "ТОО \"КОМ-МУНАЙ\"",
-   "date": "2025-11-27",
-   "open_date": "2025-11-27",
-   "deadline": "2025-11-27",
-   "amount_kzt": 147155000.0,
-   "method": "Из одного источника",
-   "status": "Завершен",
-   "ref": "2025.ОИ-9849",
-   "url": "https://tizilim.gov.kz/",
-   "score": 6,
-   "why": [
-    "перфорац\\w*|прострелочно|\\bПВР\\b|вторичн\\w* вскрыти",
-    "скважин",
-    "месторожден|контрактн\\w* территори|участк"
-   ],
-   "link": null,
-   "sector": "well_logging",
-   "category": "cased",
-   "first_seen": "2026-12-08T04:50:47+00:00",
    "repeats": 0,
    "is_new": false
   }
