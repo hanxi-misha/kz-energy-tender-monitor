@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-31T18:14:07+00:00",
+ "generated": "2027-01-01T02:13:42+00:00",
  "mode": "live",
  "sources": [
   "zakup",
@@ -10,12 +10,13 @@
   "govkz"
  ],
  "errors": [
+  "zakup: fetch failed: https://zakup.gov.kz/api/core/api/public/announcements/?limit=50&offset=0&q=%D0%9F%D0%93%D0%A3: <urlopen error timed out>",
   "zaksk: fetch failed: https://zakup.sk.kz/eprocsearch/api/external/4dv3rts/filter?size=100&page=0&sort=lastModifiedDate%2Cdesc: HTTP Error 418: Unknown",
-  "kept 7 items from the previous run for: zaksk"
+  "kept 186 items from the previous run for: zakup, zaksk"
  ],
  "window_days": 400,
  "sector": "gas_turbine",
- "count": 24,
+ "count": 23,
  "items": [
   {
    "key": "zakup:4:17946627-1",
@@ -592,29 +593,6 @@
    "link": "i:ktets",
    "sector": "gas_turbine",
    "category": "eqp",
-   "first_seen": "2026-12-06T08:09:36+00:00",
-   "repeats": 0,
-   "is_new": false
-  },
-  {
-   "key": "korem:3320",
-   "source": "korem.kz",
-   "system": "KOREM",
-   "title": "Определены компании, допущенные к аукционным торгам на строительство вновь вводимых в эксплуатацию генерирующих установок с маневренным режимом генерации",
-   "org": "АО «KOREM»",
-   "date": "2025-11-27",
-   "deadline": null,
-   "amount_kzt": null,
-   "method": null,
-   "status": null,
-   "url": "https://korem.kz/ru/news/novosti/3320",
-   "score": 5,
-   "why": [
-    "маневренн\\w* (режим\\w* )?генерац"
-   ],
-   "link": null,
-   "sector": "gas_turbine",
-   "category": "auction",
    "first_seen": "2026-12-06T08:09:36+00:00",
    "repeats": 0,
    "is_new": false
